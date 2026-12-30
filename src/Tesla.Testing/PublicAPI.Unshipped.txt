@@ -1,0 +1,15 @@
+#nullable enable
+const Tesla.Testing.RecordedFixtures.IncorrectRegionJson = "{\"response\":null,\"error\":\"incorrect region\",\"error_description\":\"user is not in this region\"}" -> string!
+const Tesla.Testing.RecordedFixtures.PartnerTokenJson = "{\"access_token\":\"partner-access-token\",\"token_type\":\"Bearer\",\"expires_in\":3600}" -> string!
+const Tesla.Testing.RecordedFixtures.RateLimitedJson = "{\"response\":null,\"error\":\"rate_limited\",\"error_description\":\"too many requests\"}" -> string!
+const Tesla.Testing.RecordedFixtures.ThirdPartyTokenJson = "{\"access_token\":\"user-access-token\",\"refresh_token\":\"user-refresh-token\",\"token_type\":\"Bearer\",\"expires_in\":3600,\"scope\":\"openid offline_access vehicle_device_data vehicle_location\"}" -> string!
+const Tesla.Testing.RecordedFixtures.UnregisteredPartnerJson = "{\"response\":null,\"error\":\"account not registered\",\"error_description\":\"call partner_accounts first\"}" -> string!
+const Tesla.Testing.RecordedFixtures.VehicleAsleepJson = "{\"response\":null,\"error\":\"vehicle unavailable: vehicle is offline or asleep\",\"error_description\":\"\"}" -> string!
+const Tesla.Testing.RecordedFixtures.VehicleListJson = "{\"response\":[{\"id\":1001,\"vehicle_id\":2002,\"vin\":\"5YJ3E1EA0KF000001\",\"display_name\":\"Roadster\",\"state\":\"online\",\"color\":\"Red\",\"access_type\":\"OWNER\",\"in_service\":false,\"api_version\":71,\"granular_access\":{\"hide_private\":false}}],\"count\":1}" -> string!
+Tesla.Testing.FakeHttpMessageHandler
+Tesla.Testing.FakeHttpMessageHandler.Enqueue(System.Func<System.Net.Http.HttpRequestMessage!, System.Net.Http.HttpResponseMessage!>! factory) -> Tesla.Testing.FakeHttpMessageHandler!
+Tesla.Testing.FakeHttpMessageHandler.EnqueueJson(System.Net.HttpStatusCode statusCode, string! json) -> Tesla.Testing.FakeHttpMessageHandler!
+Tesla.Testing.FakeHttpMessageHandler.FakeHttpMessageHandler() -> void
+Tesla.Testing.FakeHttpMessageHandler.RequestBodies.get -> System.Collections.Generic.IList<string!>!
+Tesla.Testing.FakeHttpMessageHandler.Requests.get -> System.Collections.Generic.IList<System.Net.Http.HttpRequestMessage!>!
+Tesla.Testing.RecordedFixtures

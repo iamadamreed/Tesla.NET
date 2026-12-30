@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Tesla.Abstractions/Tesla.Abstractions.csproj" />
+    <ProjectReference Include="../../src/Tesla.Telemetry/Tesla.Telemetry.csproj" />
+  </ItemGroup>
+</Project>

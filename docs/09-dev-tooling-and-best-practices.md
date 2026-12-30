@@ -1,0 +1,7 @@
+# 09 · Developer Tooling & Best Practices
+
+- **Solution & targets:** `Tesla.slnx` multi-targeting `net10.0;net11.0` with `UseArtifactsOutput=true`, `Nullable=enable`, `TreatWarningsAsErrors=true`, `AnalysisLevel=10.0-recommended`, and Central Package Management.
+- **Serialization:** `[JsonSerializable]` source-generated `System.Text.Json` contexts. Reflection serialization is disabled in libraries.
+- **Time:** Inject `TimeProvider`. Tests use `FakeTimeProvider`.
+- **Testing:** TUnit on Microsoft.Testing.Platform. HTTP tests use `FakeHttpMessageHandler` and recorded fixtures. No live Tesla credentials are required.
+- **Packaging:** MinVer, SourceLink, `.snupkg`. Do not publish packages unless a release is explicitly requested.

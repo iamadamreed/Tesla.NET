@@ -1,0 +1,32 @@
+# 06 · Fleet Telemetry
+
+Tesla.NET generates C# types from the official protobufs in [teslamotors/fleet-telemetry/protos](https://github.com/teslamotors/fleet-telemetry/tree/main/protos).
+
+## Configuration builder
+
+`FleetTelemetryConfigBuilder` supports:
+
+- `hostname`, `port`, `ca`
+- per-field `interval_seconds`, `minimum_delta`, `resend_interval_seconds`, `include_fields`
+- `delivery_policy`
+- `prefer_typed` (ignored by vehicles after August 2025; data is always typed)
+- `alert_types`
+
+Location fields require the `vehicle_location` scope.
+
+## Signing
+
+Current vehicles require a signed `fleet_telemetry_config`. `FleetTelemetryJwsSigner.SignForFleet` produces a Tesla.SS256 JWS with audience `com.tesla.fleet.TelemetryClient`. Post the token with `IFleetApiClient.CreateFleetTelemetryConfigJwsAsync`.
+
+The Schnorr implementation is a C# port of `teslamotors/vehicle-command` `internal/schnorr`. Unit tests match the official hello-world and RFC 6979 vectors. Signing against a real vehicle is **untested**.
+
+## Record parser
+
+`FleetTelemetryRecordParser` accepts:
+
+- protobuf payloads (fleet-telemetry default)
+- proto JSON payloads (`transmit_decoded_records`)
+
+Topics: `V`, `alerts`, `errors`, `connectivity`, `metrics`.
+
+The SDK does not host the fleet-telemetry server. Run Tesla's server and feed its output records to the parser.

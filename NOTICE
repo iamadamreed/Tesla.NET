@@ -1,0 +1,13 @@
+Tesla.NET
+Copyright (c) 2026 Tesla.NET Contributors
+
+This product includes software developed for Tesla Fleet Telemetry and Vehicle Command:
+
+- Protobuf definitions from https://github.com/teslamotors/fleet-telemetry (Apache License 2.0)
+- Tesla.SS256 signing behavior from https://github.com/teslamotors/vehicle-command (Apache License 2.0)
+
+The Schnorr P-256 / Tesla.SS256 signing implementation is a C# port of the algorithm in
+teslamotors/vehicle-command (internal/schnorr).
+
+Tesla, the Tesla logo, and related marks are trademarks of Tesla, Inc. Tesla.NET is an independent
+open-source SDK and is not affiliated with or endorsed by Tesla, Inc.

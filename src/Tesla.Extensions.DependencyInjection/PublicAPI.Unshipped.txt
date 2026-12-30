@@ -1,0 +1,9 @@
+#nullable enable
+static Tesla.Extensions.DependencyInjection.TeslaServiceCollectionExtensions.AddTesla(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Tesla.Extensions.DependencyInjection.TeslaOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Tesla.Extensions.DependencyInjection.TeslaOptions
+Tesla.Extensions.DependencyInjection.TeslaOptions.Auth.get -> Tesla.Auth.TeslaAuthOptions!
+Tesla.Extensions.DependencyInjection.TeslaOptions.FleetApi.get -> Tesla.FleetApi.FleetApiOptions!
+Tesla.Extensions.DependencyInjection.TeslaOptions.Region.get -> Tesla.Abstractions.Regions.TeslaRegion
+Tesla.Extensions.DependencyInjection.TeslaOptions.Region.set -> void
+Tesla.Extensions.DependencyInjection.TeslaOptions.TeslaOptions() -> void
+Tesla.Extensions.DependencyInjection.TeslaServiceCollectionExtensions

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Core zero-dependency contracts, strongly-typed identifiers, regions, scopes, token storage, and errors for Tesla.NET.</Description>
+    <PackageTags>tesla;fleet-api;abstractions;oauth</PackageTags>
+  </PropertyGroup>
+</Project>

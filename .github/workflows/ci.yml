@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-format:
+    name: Hygiene, Secrets & Formatting
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Secret scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify OSS hygiene and markdown links
+        run: ./scripts/verify-oss-hygiene.sh
+
+      - name: Setup .NET 10 and 11 SDKs
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+          cache: true
+          cache-dependency-path: Directory.Packages.props
+
+      - name: Restore solution
+        run: dotnet restore Tesla.slnx
+
+      - name: Verify whitespace formatting
+        run: dotnet format whitespace Tesla.slnx --verify-no-changes --no-restore
+
+  build-test-pack:
+    name: Build, Test & Pack (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET 10 and 11 SDKs
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+          cache: true
+          cache-dependency-path: Directory.Packages.props
+
+      - name: Restore local .NET tools
+        run: dotnet tool restore
+
+      - name: Build solution
+        run: dotnet build Tesla.slnx --configuration Release -bl:artifacts/binlogs/build-${{ matrix.os }}.binlog
+
+      - name: Run tests with coverage and TRX reports (Microsoft.Testing.Platform)
+        run: dotnet test --solution Tesla.slnx --configuration Release --no-build -- --coverage --coverage-output-format cobertura --coverage-settings eng/coverage.settings.xml --report-trx --timeout 5m
+
+      - name: Pack NuGet packages and validate API compatibility
+        run: dotnet pack Tesla.slnx --configuration Release --no-build
+
+      - name: Verify package contents and portable symbols
+        shell: bash
+        run: ./scripts/verify-packages.sh artifacts/package/release
+
+      - name: Run Sample CLI smoke test
+        run: dotnet run --project samples/Tesla.Sample.Cli/Tesla.Sample.Cli.csproj --configuration Release --no-build --framework net11.0
+
+      - name: Upload test results and coverage
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.os }}
+          path: artifacts/test/**
+          if-no-files-found: warn
+
+      - name: Upload NuGet packages
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: nuget-packages-${{ matrix.os }}
+          path: |
+            artifacts/package/release/*.nupkg
+            artifacts/package/release/*.snupkg
+          if-no-files-found: error
+
+      - name: Upload MSBuild binlog on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: binlogs-${{ matrix.os }}
+          path: artifacts/binlogs/*.binlog
+          if-no-files-found: ignore
+
+  native-aot-smoke:
+    name: NativeAOT Smoke (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+          cache: true
+          cache-dependency-path: Directory.Packages.props
+
+      - name: Install NativeAOT build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+
+      - name: Publish NativeAOT smoke test
+        run: dotnet publish samples/Tesla.AotSmoke/Tesla.AotSmoke.csproj -c Release -f net11.0 -r linux-x64 -p:PublishAot=true -p:TreatWarningsAsErrors=true -o artifacts/aot-smoke
+
+      - name: Run NativeAOT smoke test
+        run: ./artifacts/aot-smoke/Tesla.AotSmoke

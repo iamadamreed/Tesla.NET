@@ -1,0 +1,135 @@
+#nullable enable
+static Tesla.FleetApi.FleetApiErrorMapper.Create(System.Net.HttpStatusCode statusCode, string? body, System.Net.Http.Headers.HttpResponseHeaders! headers) -> Tesla.Abstractions.Errors.TeslaApiException!
+Tesla.FleetApi.FleetApiClient
+Tesla.FleetApi.FleetApiClient.CreateFleetTelemetryConfigAsync(Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse!>!
+Tesla.FleetApi.FleetApiClient.CreateFleetTelemetryConfigJwsAsync(Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse!>!
+Tesla.FleetApi.FleetApiClient.DeleteFleetTelemetryConfigAsync(Tesla.Abstractions.Identifiers.Vin vin, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.FleetApi.FleetApiClient.FleetApiClient(System.Net.Http.HttpClient! httpClient, Tesla.Abstractions.Auth.IAccessTokenProvider! tokenProvider, Tesla.FleetApi.FleetApiOptions! options, Microsoft.Extensions.Logging.ILogger<Tesla.FleetApi.FleetApiClient!>? logger = null) -> void
+Tesla.FleetApi.FleetApiClient.GetFleetTelemetryConfigAsync(Tesla.Abstractions.Identifiers.Vin vin, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse!>!
+Tesla.FleetApi.FleetApiClient.GetFleetTelemetryErrorsAsync(Tesla.Abstractions.Identifiers.Vin vin, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Tesla.FleetApi.Models.FleetTelemetryError!>!>!
+Tesla.FleetApi.FleetApiClient.GetPartnerFleetTelemetryErrorsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Tesla.FleetApi.Models.FleetTelemetryError!>!>!
+Tesla.FleetApi.FleetApiClient.GetPartnerPublicKeyAsync(string! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.PartnerPublicKeyResponse!>!
+Tesla.FleetApi.FleetApiClient.ListVehiclesAsync(int? page = null, int? perPage = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Tesla.FleetApi.Models.VehicleSummary!>!>!
+Tesla.FleetApi.FleetApiClient.RegisterPartnerAsync(string! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.FleetApi.FleetApiErrorMapper
+Tesla.FleetApi.FleetApiOptions
+Tesla.FleetApi.FleetApiOptions.BaseUrl.get -> string?
+Tesla.FleetApi.FleetApiOptions.BaseUrl.set -> void
+Tesla.FleetApi.FleetApiOptions.FleetApiOptions() -> void
+Tesla.FleetApi.FleetApiOptions.Region.get -> Tesla.Abstractions.Regions.TeslaRegion
+Tesla.FleetApi.FleetApiOptions.Region.set -> void
+Tesla.FleetApi.FleetApiOptions.ResolvedBaseUrl.get -> string!
+Tesla.FleetApi.IFleetApiClient
+Tesla.FleetApi.IFleetApiClient.CreateFleetTelemetryConfigAsync(Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse!>!
+Tesla.FleetApi.IFleetApiClient.CreateFleetTelemetryConfigJwsAsync(Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse!>!
+Tesla.FleetApi.IFleetApiClient.DeleteFleetTelemetryConfigAsync(Tesla.Abstractions.Identifiers.Vin vin, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.FleetApi.IFleetApiClient.GetFleetTelemetryConfigAsync(Tesla.Abstractions.Identifiers.Vin vin, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse!>!
+Tesla.FleetApi.IFleetApiClient.GetFleetTelemetryErrorsAsync(Tesla.Abstractions.Identifiers.Vin vin, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Tesla.FleetApi.Models.FleetTelemetryError!>!>!
+Tesla.FleetApi.IFleetApiClient.GetPartnerFleetTelemetryErrorsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Tesla.FleetApi.Models.FleetTelemetryError!>!>!
+Tesla.FleetApi.IFleetApiClient.GetPartnerPublicKeyAsync(string! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.FleetApi.Models.PartnerPublicKeyResponse!>!
+Tesla.FleetApi.IFleetApiClient.ListVehiclesAsync(int? page = null, int? perPage = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Tesla.FleetApi.Models.VehicleSummary!>!>!
+Tesla.FleetApi.IFleetApiClient.RegisterPartnerAsync(string! domain, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.FleetApi.Models.FleetApiEnvelope<T>
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Count.get -> int?
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Count.set -> void
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Error.get -> string?
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Error.set -> void
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.ErrorDescription.get -> string?
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.ErrorDescription.set -> void
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.ExtensionData.set -> void
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.FleetApiEnvelope() -> void
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Response.get -> T?
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Response.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest.Config.get -> System.Text.Json.JsonElement
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest.Config.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest.FleetTelemetryConfigCreateRequest() -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest.Vins.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest.Vins.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse.ExtensionData.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse.FleetTelemetryConfigCreateResponse() -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse.SkippedVehicles.get -> Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles?
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse.SkippedVehicles.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse.UpdatedVehicles.get -> bool?
+Tesla.FleetApi.Models.FleetTelemetryConfigCreateResponse.UpdatedVehicles.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.Config.get -> System.Text.Json.JsonElement?
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.Config.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.ExtensionData.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.FleetTelemetryConfigGetResponse() -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.LimitReached.get -> bool?
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.LimitReached.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.Synced.get -> bool?
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.Synced.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest
+Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.FleetTelemetryConfigJwsRequest() -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.Token.get -> string!
+Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.Token.set -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.Vins.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.Vins.set -> void
+Tesla.FleetApi.Models.FleetTelemetryError
+Tesla.FleetApi.Models.FleetTelemetryError.Error.get -> string?
+Tesla.FleetApi.Models.FleetTelemetryError.Error.set -> void
+Tesla.FleetApi.Models.FleetTelemetryError.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.FleetTelemetryError.ExtensionData.set -> void
+Tesla.FleetApi.Models.FleetTelemetryError.FleetTelemetryError() -> void
+Tesla.FleetApi.Models.FleetTelemetryError.Name.get -> string?
+Tesla.FleetApi.Models.FleetTelemetryError.Name.set -> void
+Tesla.FleetApi.Models.FleetTelemetryError.Vin.get -> string?
+Tesla.FleetApi.Models.FleetTelemetryError.Vin.set -> void
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.ExtensionData.set -> void
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.FleetTelemetrySkippedVehicles() -> void
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.MaxConfigs.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.MaxConfigs.set -> void
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.MissingKey.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.MissingKey.set -> void
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.UnsupportedFirmware.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.UnsupportedFirmware.set -> void
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.UnsupportedHardware.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.UnsupportedHardware.set -> void
+Tesla.FleetApi.Models.GranularAccess
+Tesla.FleetApi.Models.GranularAccess.GranularAccess() -> void
+Tesla.FleetApi.Models.GranularAccess.HidePrivate.get -> bool
+Tesla.FleetApi.Models.GranularAccess.HidePrivate.set -> void
+Tesla.FleetApi.Models.PartnerPublicKeyResponse
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.AccountName.get -> string?
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.AccountName.set -> void
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.ExtensionData.set -> void
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.PartnerPublicKeyResponse() -> void
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.PublicKey.get -> string?
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.PublicKey.set -> void
+Tesla.FleetApi.Models.PartnerRegisterRequest
+Tesla.FleetApi.Models.PartnerRegisterRequest.Domain.get -> string!
+Tesla.FleetApi.Models.PartnerRegisterRequest.Domain.set -> void
+Tesla.FleetApi.Models.PartnerRegisterRequest.PartnerRegisterRequest() -> void
+Tesla.FleetApi.Models.VehicleSummary
+Tesla.FleetApi.Models.VehicleSummary.AccessType.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.AccessType.set -> void
+Tesla.FleetApi.Models.VehicleSummary.ApiVersion.get -> int?
+Tesla.FleetApi.Models.VehicleSummary.ApiVersion.set -> void
+Tesla.FleetApi.Models.VehicleSummary.Color.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.Color.set -> void
+Tesla.FleetApi.Models.VehicleSummary.DisplayName.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.DisplayName.set -> void
+Tesla.FleetApi.Models.VehicleSummary.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.VehicleSummary.ExtensionData.set -> void
+Tesla.FleetApi.Models.VehicleSummary.GranularAccess.get -> Tesla.FleetApi.Models.GranularAccess?
+Tesla.FleetApi.Models.VehicleSummary.GranularAccess.set -> void
+Tesla.FleetApi.Models.VehicleSummary.Id.get -> long
+Tesla.FleetApi.Models.VehicleSummary.Id.set -> void
+Tesla.FleetApi.Models.VehicleSummary.InService.get -> bool?
+Tesla.FleetApi.Models.VehicleSummary.InService.set -> void
+Tesla.FleetApi.Models.VehicleSummary.State.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.State.set -> void
+Tesla.FleetApi.Models.VehicleSummary.VehicleId.get -> long?
+Tesla.FleetApi.Models.VehicleSummary.VehicleId.set -> void
+Tesla.FleetApi.Models.VehicleSummary.VehicleSummary() -> void
+Tesla.FleetApi.Models.VehicleSummary.Vin.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.Vin.set -> void

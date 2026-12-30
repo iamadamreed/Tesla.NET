@@ -1,0 +1,12 @@
+title = "Tesla.NET Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclude git internals, build outputs, and recorded HTTP fixtures"
+paths = [
+  '''^\.git/''',
+  '''^artifacts/''',
+  '''^tests/.*/Fixtures/''',
+]

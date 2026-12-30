@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Deterministic test doubles, fake HTTP handlers, and recorded Fleet API fixtures for Tesla.NET consumers.</Description>
+    <PackageTags>tesla;testing;fakes;fixtures</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Tesla.Abstractions/Tesla.Abstractions.csproj" />
+    <ProjectReference Include="../Tesla.Auth/Tesla.Auth.csproj" />
+    <ProjectReference Include="../Tesla.FleetApi/Tesla.FleetApi.csproj" />
+  </ItemGroup>
+</Project>

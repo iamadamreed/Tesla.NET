@@ -1,0 +1,112 @@
+#nullable enable
+const Tesla.Abstractions.Auth.TeslaScopes.EnergyCommands = "energy_cmds" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.EnergyDeviceData = "energy_device_data" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.EnterpriseManagement = "enterprise_management" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.OfflineAccess = "offline_access" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.OpenId = "openid" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.UserData = "user_data" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.VehicleChargingCommands = "vehicle_charging_cmds" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.VehicleCommands = "vehicle_cmds" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.VehicleDeviceData = "vehicle_device_data" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.VehicleLocation = "vehicle_location" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.VehiclePricingInfo = "vehicle_pricing_info" -> string!
+const Tesla.Abstractions.Auth.TeslaScopes.VehicleSpecs = "vehicle_specs" -> string!
+const Tesla.Abstractions.Identifiers.IdentifierGuard.VinLength = 17 -> int
+const Tesla.Abstractions.Regions.TeslaEndpoints.AuthorizationEndpoint = "https://auth.tesla.com/oauth2/v3/authorize" -> string!
+const Tesla.Abstractions.Regions.TeslaEndpoints.ChinaBaseUrl = "https://fleet-api.prd.cn.vn.cloud.tesla.cn" -> string!
+const Tesla.Abstractions.Regions.TeslaEndpoints.EuropeBaseUrl = "https://fleet-api.prd.eu.vn.cloud.tesla.com" -> string!
+const Tesla.Abstractions.Regions.TeslaEndpoints.NorthAmericaBaseUrl = "https://fleet-api.prd.na.vn.cloud.tesla.com" -> string!
+const Tesla.Abstractions.Regions.TeslaEndpoints.TokenEndpoint = "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token" -> string!
+const Tesla.Abstractions.Safety.TeslaSafety.VehicleDataPollingWarning = "Never poll GET /api/1/vehicles/{vin}/vehicle_data on a timer. Each call is a live, billable request to the vehicle and can keep it awake. Use Fleet Telemetry for ongoing data. Tesla.NET does not expose vehicle_data or wake_up." -> string!
+override Tesla.Abstractions.Identifiers.Vin.GetHashCode() -> int
+override Tesla.Abstractions.Identifiers.Vin.ToString() -> string!
+override Tesla.Abstractions.Identifiers.VinJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Tesla.Abstractions.Identifiers.Vin
+override Tesla.Abstractions.Identifiers.VinJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Tesla.Abstractions.Identifiers.Vin value, System.Text.Json.JsonSerializerOptions! options) -> void
+static readonly Tesla.Abstractions.Safety.TeslaSafety.TokenRefreshSkew -> System.TimeSpan
+static Tesla.Abstractions.Auth.TeslaScopes.Join(System.Collections.Generic.IEnumerable<string!>! scopes) -> string!
+static Tesla.Abstractions.Auth.TeslaScopes.ReadOnly.get -> System.Collections.Generic.IReadOnlyList<string!>!
+static Tesla.Abstractions.Identifiers.IdentifierGuard.IsValidVin(string? value) -> bool
+static Tesla.Abstractions.Identifiers.IdentifierGuard.ValidateVin(string? value, string! paramName) -> string!
+static Tesla.Abstractions.Identifiers.Vin.operator !=(Tesla.Abstractions.Identifiers.Vin left, Tesla.Abstractions.Identifiers.Vin right) -> bool
+static Tesla.Abstractions.Identifiers.Vin.operator ==(Tesla.Abstractions.Identifiers.Vin left, Tesla.Abstractions.Identifiers.Vin right) -> bool
+static Tesla.Abstractions.Identifiers.Vin.TryParse(string? value, out Tesla.Abstractions.Identifiers.Vin vin) -> bool
+static Tesla.Abstractions.Regions.TeslaEndpoints.GetFleetApiBaseUrl(Tesla.Abstractions.Regions.TeslaRegion region) -> string!
+static Tesla.Abstractions.Regions.TeslaEndpoints.ParseRegionFromBaseUrl(string! baseUrl) -> Tesla.Abstractions.Regions.TeslaRegion
+Tesla.Abstractions.Auth.IAccessTokenProvider
+Tesla.Abstractions.Auth.IAccessTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Tesla.Abstractions.Auth.ITokenStore
+Tesla.Abstractions.Auth.ITokenStore.DeleteAsync(string! accountKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Abstractions.Auth.ITokenStore.GetAsync(string! accountKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet?>!
+Tesla.Abstractions.Auth.ITokenStore.SetAsync(string! accountKey, Tesla.Abstractions.Auth.TokenSet! tokens, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Abstractions.Auth.TeslaScopes
+Tesla.Abstractions.Auth.TokenSet
+Tesla.Abstractions.Auth.TokenSet.AccessToken.get -> string!
+Tesla.Abstractions.Auth.TokenSet.AccessToken.set -> void
+Tesla.Abstractions.Auth.TokenSet.ExpiresAtUtc.get -> System.DateTimeOffset
+Tesla.Abstractions.Auth.TokenSet.ExpiresAtUtc.set -> void
+Tesla.Abstractions.Auth.TokenSet.ExpiresIn.get -> int
+Tesla.Abstractions.Auth.TokenSet.ExpiresIn.set -> void
+Tesla.Abstractions.Auth.TokenSet.IdToken.get -> string?
+Tesla.Abstractions.Auth.TokenSet.IdToken.set -> void
+Tesla.Abstractions.Auth.TokenSet.IsExpired(System.DateTimeOffset utcNow, System.TimeSpan? skew = null) -> bool
+Tesla.Abstractions.Auth.TokenSet.RefreshToken.get -> string?
+Tesla.Abstractions.Auth.TokenSet.RefreshToken.set -> void
+Tesla.Abstractions.Auth.TokenSet.Scope.get -> string?
+Tesla.Abstractions.Auth.TokenSet.Scope.set -> void
+Tesla.Abstractions.Auth.TokenSet.TokenSet() -> void
+Tesla.Abstractions.Auth.TokenSet.TokenType.get -> string!
+Tesla.Abstractions.Auth.TokenSet.TokenType.set -> void
+Tesla.Abstractions.Errors.TeslaApiException
+Tesla.Abstractions.Errors.TeslaApiException.Error.get -> string?
+Tesla.Abstractions.Errors.TeslaApiException.ErrorDescription.get -> string?
+Tesla.Abstractions.Errors.TeslaApiException.ResponseBody.get -> string?
+Tesla.Abstractions.Errors.TeslaApiException.RetryAfter.get -> System.TimeSpan?
+Tesla.Abstractions.Errors.TeslaApiException.StatusCode.get -> System.Net.HttpStatusCode
+Tesla.Abstractions.Errors.TeslaApiException.TeslaApiException(Tesla.Abstractions.Errors.TeslaErrorCode code, bool isTransient, System.Net.HttpStatusCode statusCode, string! message, string? error = null, string? errorDescription = null, System.TimeSpan? retryAfter = null, string? responseBody = null, System.Exception? innerException = null) -> void
+Tesla.Abstractions.Errors.TeslaAuthenticationException
+Tesla.Abstractions.Errors.TeslaAuthenticationException.TeslaAuthenticationException(string! message, System.Exception? innerException = null) -> void
+Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.AuthenticationFailed = 11 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.Configuration = 12 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.Forbidden = 4 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.IncorrectRegion = 8 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.InvalidRequest = 1 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.NotFound = 5 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.PaymentRequired = 3 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.PreconditionFailed = 7 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.RateLimited = 9 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.TelemetrySigning = 13 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.Unauthorized = 2 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.Unknown = 0 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.UpstreamUnavailable = 10 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaErrorCode.VehicleUnavailable = 6 -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaException
+Tesla.Abstractions.Errors.TeslaException.Code.get -> Tesla.Abstractions.Errors.TeslaErrorCode
+Tesla.Abstractions.Errors.TeslaException.IsTransient.get -> bool
+Tesla.Abstractions.Errors.TeslaException.TeslaException(Tesla.Abstractions.Errors.TeslaErrorCode code, bool isTransient, string! message, System.Exception? innerException = null) -> void
+Tesla.Abstractions.Errors.TeslaIncorrectRegionException
+Tesla.Abstractions.Errors.TeslaIncorrectRegionException.TeslaIncorrectRegionException(string! message, string? error = null, string? errorDescription = null, string? responseBody = null) -> void
+Tesla.Abstractions.Errors.TeslaPreconditionFailedException
+Tesla.Abstractions.Errors.TeslaPreconditionFailedException.TeslaPreconditionFailedException(string! message, string? error = null, string? errorDescription = null, string? responseBody = null) -> void
+Tesla.Abstractions.Errors.TeslaRateLimitException
+Tesla.Abstractions.Errors.TeslaRateLimitException.RateLimitLimit.get -> int?
+Tesla.Abstractions.Errors.TeslaRateLimitException.RateLimitRemaining.get -> int?
+Tesla.Abstractions.Errors.TeslaRateLimitException.TeslaRateLimitException(string! message, string? error = null, string? errorDescription = null, System.TimeSpan? retryAfter = null, string? responseBody = null, int? rateLimitLimit = null, int? rateLimitRemaining = null) -> void
+Tesla.Abstractions.Errors.TeslaVehicleUnavailableException
+Tesla.Abstractions.Errors.TeslaVehicleUnavailableException.TeslaVehicleUnavailableException(string! message, string? error = null, string? errorDescription = null, string? responseBody = null) -> void
+Tesla.Abstractions.Identifiers.IdentifierGuard
+Tesla.Abstractions.Identifiers.Vin
+Tesla.Abstractions.Identifiers.Vin.Deconstruct(out string! Value) -> void
+Tesla.Abstractions.Identifiers.Vin.Equals(Tesla.Abstractions.Identifiers.Vin other) -> bool
+Tesla.Abstractions.Identifiers.Vin.Value.get -> string!
+Tesla.Abstractions.Identifiers.Vin.Vin() -> void
+Tesla.Abstractions.Identifiers.Vin.Vin(string! Value) -> void
+Tesla.Abstractions.Identifiers.VinJsonConverter
+Tesla.Abstractions.Identifiers.VinJsonConverter.VinJsonConverter() -> void
+Tesla.Abstractions.Regions.TeslaEndpoints
+Tesla.Abstractions.Regions.TeslaRegion
+Tesla.Abstractions.Regions.TeslaRegion.China = 2 -> Tesla.Abstractions.Regions.TeslaRegion
+Tesla.Abstractions.Regions.TeslaRegion.Europe = 1 -> Tesla.Abstractions.Regions.TeslaRegion
+Tesla.Abstractions.Regions.TeslaRegion.NorthAmerica = 0 -> Tesla.Abstractions.Regions.TeslaRegion
+Tesla.Abstractions.Safety.TeslaSafety
+~override Tesla.Abstractions.Identifiers.Vin.Equals(object obj) -> bool

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Tesla OAuth 2.0 authorization-code with PKCE, refresh tokens, partner client-credentials tokens, and token stores.</Description>
+    <PackageTags>tesla;oauth;pkce;fleet-api</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Tesla.Abstractions/Tesla.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Condition="'$(TargetFramework)' != 'net11.0'" />
+  </ItemGroup>
+</Project>

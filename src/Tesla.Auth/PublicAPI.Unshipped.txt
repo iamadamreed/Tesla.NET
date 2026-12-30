@@ -1,0 +1,80 @@
+#nullable enable
+override Tesla.Auth.PkceChallenge.Equals(object? obj) -> bool
+override Tesla.Auth.PkceChallenge.GetHashCode() -> int
+override Tesla.Auth.PkceChallenge.ToString() -> string!
+static Tesla.Auth.Pkce.Base64UrlEncode(System.ReadOnlySpan<byte> data) -> string!
+static Tesla.Auth.Pkce.ComputeS256Challenge(string! codeVerifier) -> string!
+static Tesla.Auth.Pkce.Create() -> Tesla.Auth.PkceChallenge!
+static Tesla.Auth.PkceChallenge.operator !=(Tesla.Auth.PkceChallenge? left, Tesla.Auth.PkceChallenge? right) -> bool
+static Tesla.Auth.PkceChallenge.operator ==(Tesla.Auth.PkceChallenge? left, Tesla.Auth.PkceChallenge? right) -> bool
+Tesla.Auth.AuthorizationRequestOptions
+Tesla.Auth.AuthorizationRequestOptions.AuthorizationRequestOptions() -> void
+Tesla.Auth.AuthorizationRequestOptions.Locale.get -> string?
+Tesla.Auth.AuthorizationRequestOptions.Locale.set -> void
+Tesla.Auth.AuthorizationRequestOptions.Nonce.get -> string?
+Tesla.Auth.AuthorizationRequestOptions.Nonce.set -> void
+Tesla.Auth.AuthorizationRequestOptions.Prompt.get -> string?
+Tesla.Auth.AuthorizationRequestOptions.Prompt.set -> void
+Tesla.Auth.AuthorizationRequestOptions.PromptMissingScopes.get -> bool
+Tesla.Auth.AuthorizationRequestOptions.PromptMissingScopes.set -> void
+Tesla.Auth.AuthorizationRequestOptions.RequireRequestedScopes.get -> bool
+Tesla.Auth.AuthorizationRequestOptions.RequireRequestedScopes.set -> void
+Tesla.Auth.AuthorizationRequestOptions.ShowKeypairStep.get -> bool
+Tesla.Auth.AuthorizationRequestOptions.ShowKeypairStep.set -> void
+Tesla.Auth.FileTokenStore
+Tesla.Auth.FileTokenStore.DeleteAsync(string! accountKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Auth.FileTokenStore.Dispose() -> void
+Tesla.Auth.FileTokenStore.FileTokenStore(string! path) -> void
+Tesla.Auth.FileTokenStore.GetAsync(string! accountKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet?>!
+Tesla.Auth.FileTokenStore.SetAsync(string! accountKey, Tesla.Abstractions.Auth.TokenSet! tokens, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Auth.InMemoryTokenStore
+Tesla.Auth.InMemoryTokenStore.DeleteAsync(string! accountKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Auth.InMemoryTokenStore.GetAsync(string! accountKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet?>!
+Tesla.Auth.InMemoryTokenStore.InMemoryTokenStore() -> void
+Tesla.Auth.InMemoryTokenStore.SetAsync(string! accountKey, Tesla.Abstractions.Auth.TokenSet! tokens, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Auth.ITeslaAuthClient
+Tesla.Auth.ITeslaAuthClient.CreateAuthorizationUrl(Tesla.Auth.PkceChallenge! pkce, Tesla.Auth.AuthorizationRequestOptions? options = null) -> System.Uri!
+Tesla.Auth.ITeslaAuthClient.ExchangeAuthorizationCodeAsync(string! code, string! codeVerifier, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet!>!
+Tesla.Auth.ITeslaAuthClient.GetPartnerTokenAsync(System.Collections.Generic.IEnumerable<string!>? scopes = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet!>!
+Tesla.Auth.ITeslaAuthClient.RefreshAsync(string! refreshToken, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet!>!
+Tesla.Auth.Pkce
+Tesla.Auth.PkceChallenge
+Tesla.Auth.PkceChallenge.<Clone>$() -> Tesla.Auth.PkceChallenge!
+Tesla.Auth.PkceChallenge.CodeChallenge.get -> string!
+Tesla.Auth.PkceChallenge.CodeChallenge.init -> void
+Tesla.Auth.PkceChallenge.CodeVerifier.get -> string!
+Tesla.Auth.PkceChallenge.CodeVerifier.init -> void
+Tesla.Auth.PkceChallenge.Deconstruct(out string! CodeVerifier, out string! CodeChallenge, out string! State) -> void
+Tesla.Auth.PkceChallenge.Equals(Tesla.Auth.PkceChallenge? other) -> bool
+Tesla.Auth.PkceChallenge.PkceChallenge(string! CodeVerifier, string! CodeChallenge, string! State) -> void
+Tesla.Auth.PkceChallenge.State.get -> string!
+Tesla.Auth.PkceChallenge.State.init -> void
+Tesla.Auth.StaticAccessTokenProvider
+Tesla.Auth.StaticAccessTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Tesla.Auth.StaticAccessTokenProvider.StaticAccessTokenProvider(string! accessToken) -> void
+Tesla.Auth.StoredAccessTokenProvider
+Tesla.Auth.StoredAccessTokenProvider.Dispose() -> void
+Tesla.Auth.StoredAccessTokenProvider.GetAccessTokenAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Tesla.Auth.StoredAccessTokenProvider.StoredAccessTokenProvider(Tesla.Auth.ITeslaAuthClient! authClient, Tesla.Abstractions.Auth.ITokenStore! tokenStore, Tesla.Auth.TeslaAuthOptions! options, System.TimeProvider? timeProvider = null) -> void
+Tesla.Auth.TeslaAuthClient
+Tesla.Auth.TeslaAuthClient.CreateAuthorizationUrl(Tesla.Auth.PkceChallenge! pkce, Tesla.Auth.AuthorizationRequestOptions? options = null) -> System.Uri!
+Tesla.Auth.TeslaAuthClient.ExchangeAuthorizationCodeAsync(string! code, string! codeVerifier, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet!>!
+Tesla.Auth.TeslaAuthClient.GetPartnerTokenAsync(System.Collections.Generic.IEnumerable<string!>? scopes = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet!>!
+Tesla.Auth.TeslaAuthClient.RefreshAsync(string! refreshToken, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Abstractions.Auth.TokenSet!>!
+Tesla.Auth.TeslaAuthClient.TeslaAuthClient(System.Net.Http.HttpClient! httpClient, Tesla.Auth.TeslaAuthOptions! options, System.TimeProvider? timeProvider = null, Microsoft.Extensions.Logging.ILogger<Tesla.Auth.TeslaAuthClient!>? logger = null) -> void
+Tesla.Auth.TeslaAuthOptions
+Tesla.Auth.TeslaAuthOptions.AccountKey.get -> string!
+Tesla.Auth.TeslaAuthOptions.AccountKey.set -> void
+Tesla.Auth.TeslaAuthOptions.Audience.get -> string!
+Tesla.Auth.TeslaAuthOptions.ClientId.get -> string!
+Tesla.Auth.TeslaAuthOptions.ClientId.set -> void
+Tesla.Auth.TeslaAuthOptions.ClientSecret.get -> string!
+Tesla.Auth.TeslaAuthOptions.ClientSecret.set -> void
+Tesla.Auth.TeslaAuthOptions.RedirectUri.get -> string!
+Tesla.Auth.TeslaAuthOptions.RedirectUri.set -> void
+Tesla.Auth.TeslaAuthOptions.Region.get -> Tesla.Abstractions.Regions.TeslaRegion
+Tesla.Auth.TeslaAuthOptions.Region.set -> void
+Tesla.Auth.TeslaAuthOptions.Scopes.get -> System.Collections.Generic.IList<string!>!
+Tesla.Auth.TeslaAuthOptions.Scopes.set -> void
+Tesla.Auth.TeslaAuthOptions.TeslaAuthOptions() -> void
+Tesla.Auth.TeslaAuthOptions.Validate() -> void

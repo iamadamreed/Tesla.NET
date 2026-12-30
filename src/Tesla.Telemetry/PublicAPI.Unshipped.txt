@@ -1,0 +1,1378 @@
+#nullable enable
+const Telemetry.VehicleAlerts.VehicleAlert.AudiencesFieldNumber = 2 -> int
+const Telemetry.VehicleAlerts.VehicleAlert.EndedAtFieldNumber = 4 -> int
+const Telemetry.VehicleAlerts.VehicleAlert.NameFieldNumber = 1 -> int
+const Telemetry.VehicleAlerts.VehicleAlert.StartedAtFieldNumber = 3 -> int
+const Telemetry.VehicleAlerts.VehicleAlerts.AlertsFieldNumber = 1 -> int
+const Telemetry.VehicleAlerts.VehicleAlerts.CreatedAtFieldNumber = 2 -> int
+const Telemetry.VehicleAlerts.VehicleAlerts.VinFieldNumber = 3 -> int
+const Telemetry.VehicleConnectivity.VehicleConnectivity.ConnectionIdFieldNumber = 2 -> int
+const Telemetry.VehicleConnectivity.VehicleConnectivity.CreatedAtFieldNumber = 4 -> int
+const Telemetry.VehicleConnectivity.VehicleConnectivity.NetworkInterfaceFieldNumber = 5 -> int
+const Telemetry.VehicleConnectivity.VehicleConnectivity.StatusFieldNumber = 3 -> int
+const Telemetry.VehicleConnectivity.VehicleConnectivity.VinFieldNumber = 1 -> int
+const Telemetry.VehicleData.Datum.KeyFieldNumber = 1 -> int
+const Telemetry.VehicleData.Datum.ValueFieldNumber = 2 -> int
+const Telemetry.VehicleData.Doors.DriverFrontFieldNumber = 1 -> int
+const Telemetry.VehicleData.Doors.DriverRearFieldNumber = 2 -> int
+const Telemetry.VehicleData.Doors.PassengerFrontFieldNumber = 3 -> int
+const Telemetry.VehicleData.Doors.PassengerRearFieldNumber = 4 -> int
+const Telemetry.VehicleData.Doors.TrunkFrontFieldNumber = 5 -> int
+const Telemetry.VehicleData.Doors.TrunkRearFieldNumber = 6 -> int
+const Telemetry.VehicleData.LocationValue.LatitudeFieldNumber = 1 -> int
+const Telemetry.VehicleData.LocationValue.LongitudeFieldNumber = 2 -> int
+const Telemetry.VehicleData.Payload.CreatedAtFieldNumber = 2 -> int
+const Telemetry.VehicleData.Payload.DataFieldNumber = 1 -> int
+const Telemetry.VehicleData.Payload.IsResendFieldNumber = 4 -> int
+const Telemetry.VehicleData.Payload.VinFieldNumber = 3 -> int
+const Telemetry.VehicleData.Time.HourFieldNumber = 1 -> int
+const Telemetry.VehicleData.Time.MinuteFieldNumber = 2 -> int
+const Telemetry.VehicleData.Time.SecondFieldNumber = 3 -> int
+const Telemetry.VehicleData.TireLocation.FrontLeftFieldNumber = 1 -> int
+const Telemetry.VehicleData.TireLocation.FrontRightFieldNumber = 2 -> int
+const Telemetry.VehicleData.TireLocation.RearLeftFieldNumber = 3 -> int
+const Telemetry.VehicleData.TireLocation.RearRightFieldNumber = 4 -> int
+const Telemetry.VehicleData.TireLocation.SemiMiddleAxleLeft2FieldNumber = 5 -> int
+const Telemetry.VehicleData.TireLocation.SemiMiddleAxleRight2FieldNumber = 6 -> int
+const Telemetry.VehicleData.TireLocation.SemiRearAxleLeft2FieldNumber = 9 -> int
+const Telemetry.VehicleData.TireLocation.SemiRearAxleLeftFieldNumber = 7 -> int
+const Telemetry.VehicleData.TireLocation.SemiRearAxleRight2FieldNumber = 10 -> int
+const Telemetry.VehicleData.TireLocation.SemiRearAxleRightFieldNumber = 8 -> int
+const Telemetry.VehicleData.Value.AutomaticEmergencyBrakingStateValueFieldNumber = 60 -> int
+const Telemetry.VehicleData.Value.BmsStateValueFieldNumber = 15 -> int
+const Telemetry.VehicleData.Value.BooleanValueFieldNumber = 6 -> int
+const Telemetry.VehicleData.Value.BuckleStatusValueFieldNumber = 16 -> int
+const Telemetry.VehicleData.Value.CabinOverheatProtectionModeValueFieldNumber = 34 -> int
+const Telemetry.VehicleData.Value.CabinOverheatProtectionTemperatureLimitValueFieldNumber = 35 -> int
+const Telemetry.VehicleData.Value.CabinPortKeepOnValueFieldNumber = 55 -> int
+const Telemetry.VehicleData.Value.CableTypeValueFieldNumber = 41 -> int
+const Telemetry.VehicleData.Value.CarTypeValueFieldNumber = 17 -> int
+const Telemetry.VehicleData.Value.ChargePortLatchValueFieldNumber = 19 -> int
+const Telemetry.VehicleData.Value.ChargePortValueFieldNumber = 18 -> int
+const Telemetry.VehicleData.Value.ChargeUnitPreferenceValueFieldNumber = 51 -> int
+const Telemetry.VehicleData.Value.ChargingValueFieldNumber = 8 -> int
+const Telemetry.VehicleData.Value.ClimateKeeperModeValueFieldNumber = 37 -> int
+const Telemetry.VehicleData.Value.DefrostModeValueFieldNumber = 36 -> int
+const Telemetry.VehicleData.Value.DetailedChargeStateValueFieldNumber = 32 -> int
+const Telemetry.VehicleData.Value.DisplayStateValueFieldNumber = 47 -> int
+const Telemetry.VehicleData.Value.DistanceUnitValueFieldNumber = 48 -> int
+const Telemetry.VehicleData.Value.DoorValueFieldNumber = 21 -> int
+const Telemetry.VehicleData.Value.DoubleValueFieldNumber = 5 -> int
+const Telemetry.VehicleData.Value.DriveInverterStateValueFieldNumber = 22 -> int
+const Telemetry.VehicleData.Value.FastChargerValueFieldNumber = 40 -> int
+const Telemetry.VehicleData.Value.FloatValueFieldNumber = 4 -> int
+const Telemetry.VehicleData.Value.FollowDistanceValueFieldNumber = 27 -> int
+const Telemetry.VehicleData.Value.ForwardCollisionSensitivityValueFieldNumber = 28 -> int
+const Telemetry.VehicleData.Value.GuestModeMobileAccessValueFieldNumber = 29 -> int
+const Telemetry.VehicleData.Value.HvacAutoModeValueFieldNumber = 33 -> int
+const Telemetry.VehicleData.Value.HvacPowerValueFieldNumber = 38 -> int
+const Telemetry.VehicleData.Value.HvilStatusValueFieldNumber = 23 -> int
+const Telemetry.VehicleData.Value.IntValueFieldNumber = 2 -> int
+const Telemetry.VehicleData.Value.InvalidFieldNumber = 10 -> int
+const Telemetry.VehicleData.Value.LaneAssistLevelValueFieldNumber = 11 -> int
+const Telemetry.VehicleData.Value.LocationValueFieldNumber = 7 -> int
+const Telemetry.VehicleData.Value.LongValueFieldNumber = 3 -> int
+const Telemetry.VehicleData.Value.MediaStatusValueFieldNumber = 53 -> int
+const Telemetry.VehicleData.Value.PowershareStateValueFieldNumber = 45 -> int
+const Telemetry.VehicleData.Value.PowershareStopReasonValueFieldNumber = 46 -> int
+const Telemetry.VehicleData.Value.PowershareTypeValueFieldNumber = 44 -> int
+const Telemetry.VehicleData.Value.PowerTransferStatusValueFieldNumber = 57 -> int
+const Telemetry.VehicleData.Value.PressureUnitValueFieldNumber = 50 -> int
+const Telemetry.VehicleData.Value.ScheduledChargingModeValueFieldNumber = 12 -> int
+const Telemetry.VehicleData.Value.SeatFoldPositionValueFieldNumber = 25 -> int
+const Telemetry.VehicleData.Value.SentryModeStateValueFieldNumber = 13 -> int
+const Telemetry.VehicleData.Value.ShiftStateValueFieldNumber = 9 -> int
+const Telemetry.VehicleData.Value.SpeedAssistLevelValueFieldNumber = 14 -> int
+const Telemetry.VehicleData.Value.StringValueFieldNumber = 1 -> int
+const Telemetry.VehicleData.Value.SunroofInstalledStateValueFieldNumber = 54 -> int
+const Telemetry.VehicleData.Value.TemperatureUnitValueFieldNumber = 49 -> int
+const Telemetry.VehicleData.Value.TimeValueFieldNumber = 31 -> int
+const Telemetry.VehicleData.Value.TireLocationValueFieldNumber = 39 -> int
+const Telemetry.VehicleData.Value.TonneauPositionValueFieldNumber = 43 -> int
+const Telemetry.VehicleData.Value.TonneauTentModeValueFieldNumber = 42 -> int
+const Telemetry.VehicleData.Value.TractorAirStatusValueFieldNumber = 26 -> int
+const Telemetry.VehicleData.Value.TrailerAirStatusValueFieldNumber = 30 -> int
+const Telemetry.VehicleData.Value.TurnSignalStateValueFieldNumber = 52 -> int
+const Telemetry.VehicleData.Value.WindowStateValueFieldNumber = 24 -> int
+const Telemetry.VehicleError.VehicleError.BodyFieldNumber = 4 -> int
+const Telemetry.VehicleError.VehicleError.CreatedAtFieldNumber = 1 -> int
+const Telemetry.VehicleError.VehicleError.NameFieldNumber = 2 -> int
+const Telemetry.VehicleError.VehicleError.TagsFieldNumber = 3 -> int
+const Telemetry.VehicleError.VehicleErrors.CreatedAtFieldNumber = 2 -> int
+const Telemetry.VehicleError.VehicleErrors.ErrorsFieldNumber = 1 -> int
+const Telemetry.VehicleError.VehicleErrors.VinFieldNumber = 3 -> int
+const Telemetry.VehicleMetrics.Metric.NameFieldNumber = 1 -> int
+const Telemetry.VehicleMetrics.Metric.TagsFieldNumber = 2 -> int
+const Telemetry.VehicleMetrics.Metric.ValueFieldNumber = 3 -> int
+const Telemetry.VehicleMetrics.VehicleMetrics.CreatedAtFieldNumber = 2 -> int
+const Telemetry.VehicleMetrics.VehicleMetrics.MetricsFieldNumber = 1 -> int
+const Telemetry.VehicleMetrics.VehicleMetrics.VinFieldNumber = 3 -> int
+const Tesla.Telemetry.Crypto.TeslaSchnorr.PublicKeyLength = 65 -> int
+const Tesla.Telemetry.Crypto.TeslaSchnorr.SignatureLength = 96 -> int
+const Tesla.Telemetry.FleetTelemetryJwsSigner.Algorithm = "Tesla.SS256" -> string!
+const Tesla.Telemetry.FleetTelemetryJwsSigner.TelemetryAudienceApp = "TelemetryClient" -> string!
+~override Telemetry.VehicleAlerts.VehicleAlert.Equals(object other) -> bool
+override Telemetry.VehicleAlerts.VehicleAlert.GetHashCode() -> int
+~override Telemetry.VehicleAlerts.VehicleAlert.ToString() -> string
+~override Telemetry.VehicleAlerts.VehicleAlerts.Equals(object other) -> bool
+override Telemetry.VehicleAlerts.VehicleAlerts.GetHashCode() -> int
+~override Telemetry.VehicleAlerts.VehicleAlerts.ToString() -> string
+~override Telemetry.VehicleConnectivity.VehicleConnectivity.Equals(object other) -> bool
+override Telemetry.VehicleConnectivity.VehicleConnectivity.GetHashCode() -> int
+~override Telemetry.VehicleConnectivity.VehicleConnectivity.ToString() -> string
+~override Telemetry.VehicleData.Datum.Equals(object other) -> bool
+override Telemetry.VehicleData.Datum.GetHashCode() -> int
+~override Telemetry.VehicleData.Datum.ToString() -> string
+~override Telemetry.VehicleData.Doors.Equals(object other) -> bool
+override Telemetry.VehicleData.Doors.GetHashCode() -> int
+~override Telemetry.VehicleData.Doors.ToString() -> string
+~override Telemetry.VehicleData.LocationValue.Equals(object other) -> bool
+override Telemetry.VehicleData.LocationValue.GetHashCode() -> int
+~override Telemetry.VehicleData.LocationValue.ToString() -> string
+~override Telemetry.VehicleData.Payload.Equals(object other) -> bool
+override Telemetry.VehicleData.Payload.GetHashCode() -> int
+~override Telemetry.VehicleData.Payload.ToString() -> string
+~override Telemetry.VehicleData.Time.Equals(object other) -> bool
+override Telemetry.VehicleData.Time.GetHashCode() -> int
+~override Telemetry.VehicleData.Time.ToString() -> string
+~override Telemetry.VehicleData.TireLocation.Equals(object other) -> bool
+override Telemetry.VehicleData.TireLocation.GetHashCode() -> int
+~override Telemetry.VehicleData.TireLocation.ToString() -> string
+~override Telemetry.VehicleData.Value.Equals(object other) -> bool
+override Telemetry.VehicleData.Value.GetHashCode() -> int
+~override Telemetry.VehicleData.Value.ToString() -> string
+~override Telemetry.VehicleError.VehicleError.Equals(object other) -> bool
+override Telemetry.VehicleError.VehicleError.GetHashCode() -> int
+~override Telemetry.VehicleError.VehicleError.ToString() -> string
+~override Telemetry.VehicleError.VehicleErrors.Equals(object other) -> bool
+override Telemetry.VehicleError.VehicleErrors.GetHashCode() -> int
+~override Telemetry.VehicleError.VehicleErrors.ToString() -> string
+~override Telemetry.VehicleMetrics.Metric.Equals(object other) -> bool
+override Telemetry.VehicleMetrics.Metric.GetHashCode() -> int
+~override Telemetry.VehicleMetrics.Metric.ToString() -> string
+~override Telemetry.VehicleMetrics.VehicleMetrics.Equals(object other) -> bool
+override Telemetry.VehicleMetrics.VehicleMetrics.GetHashCode() -> int
+~override Telemetry.VehicleMetrics.VehicleMetrics.ToString() -> string
+~static Telemetry.VehicleAlerts.VehicleAlert.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleAlerts.VehicleAlert.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleAlerts.VehicleAlert>
+~static Telemetry.VehicleAlerts.VehicleAlertReflection.Descriptor.get -> Google.Protobuf.Reflection.FileDescriptor
+~static Telemetry.VehicleAlerts.VehicleAlerts.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleAlerts.VehicleAlerts.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleAlerts.VehicleAlerts>
+~static Telemetry.VehicleConnectivity.VehicleConnectivity.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleConnectivity.VehicleConnectivity.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleConnectivity.VehicleConnectivity>
+~static Telemetry.VehicleConnectivity.VehicleConnectivityReflection.Descriptor.get -> Google.Protobuf.Reflection.FileDescriptor
+~static Telemetry.VehicleData.Datum.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleData.Datum.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleData.Datum>
+~static Telemetry.VehicleData.Doors.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleData.Doors.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleData.Doors>
+~static Telemetry.VehicleData.LocationValue.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleData.LocationValue.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleData.LocationValue>
+~static Telemetry.VehicleData.Payload.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleData.Payload.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleData.Payload>
+~static Telemetry.VehicleData.Time.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleData.Time.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleData.Time>
+~static Telemetry.VehicleData.TireLocation.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleData.TireLocation.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleData.TireLocation>
+~static Telemetry.VehicleData.Value.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleData.Value.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleData.Value>
+~static Telemetry.VehicleData.VehicleDataReflection.Descriptor.get -> Google.Protobuf.Reflection.FileDescriptor
+~static Telemetry.VehicleError.VehicleError.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleError.VehicleError.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleError.VehicleError>
+~static Telemetry.VehicleError.VehicleErrorReflection.Descriptor.get -> Google.Protobuf.Reflection.FileDescriptor
+~static Telemetry.VehicleError.VehicleErrors.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleError.VehicleErrors.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleError.VehicleErrors>
+~static Telemetry.VehicleMetrics.Metric.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleMetrics.Metric.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleMetrics.Metric>
+~static Telemetry.VehicleMetrics.VehicleMetricReflection.Descriptor.get -> Google.Protobuf.Reflection.FileDescriptor
+~static Telemetry.VehicleMetrics.VehicleMetrics.Descriptor.get -> Google.Protobuf.Reflection.MessageDescriptor
+~static Telemetry.VehicleMetrics.VehicleMetrics.Parser.get -> Google.Protobuf.MessageParser<Telemetry.VehicleMetrics.VehicleMetrics>
+static Tesla.Telemetry.Crypto.TeslaSchnorr.Sign(System.ReadOnlySpan<byte> privateScalar, System.ReadOnlySpan<byte> message) -> byte[]!
+static Tesla.Telemetry.Crypto.TeslaSchnorr.Verify(System.ReadOnlySpan<byte> publicKey, System.ReadOnlySpan<byte> message, System.ReadOnlySpan<byte> signature) -> bool
+static Tesla.Telemetry.FleetTelemetryConfigBuilder.RequiresLocationScope(string! fieldName) -> bool
+static Tesla.Telemetry.FleetTelemetryJwsSigner.SignForFleet(Tesla.Telemetry.IVehiclePrivateKey! privateKey, System.Text.Json.JsonElement config) -> string!
+static Tesla.Telemetry.FleetTelemetryJwsSigner.SignForFleet(Tesla.Telemetry.IVehiclePrivateKey! privateKey, Tesla.Telemetry.FleetTelemetryConfig! config) -> string!
+static Tesla.Telemetry.FleetTelemetryRecordParser.Parse(Tesla.Telemetry.FleetTelemetryRecordKind kind, System.ReadOnlySpan<byte> payload) -> Tesla.Telemetry.FleetTelemetryRecord!
+static Tesla.Telemetry.FleetTelemetryRecordParser.ParseJson(Tesla.Telemetry.FleetTelemetryRecordKind kind, string! json) -> Tesla.Telemetry.FleetTelemetryRecord!
+static Tesla.Telemetry.FleetTelemetryRecordParser.ParseProtobuf(Tesla.Telemetry.FleetTelemetryRecordKind kind, System.ReadOnlySpan<byte> payload) -> Tesla.Telemetry.FleetTelemetryRecord!
+static Tesla.Telemetry.FleetTelemetryRecordParser.ParseTopic(string! topic) -> Tesla.Telemetry.FleetTelemetryRecordKind
+static Tesla.Telemetry.PemVehiclePrivateKey.Create() -> Tesla.Telemetry.PemVehiclePrivateKey!
+static Tesla.Telemetry.PemVehiclePrivateKey.FromPem(string! pem) -> Tesla.Telemetry.PemVehiclePrivateKey!
+static Tesla.Telemetry.PemVehiclePrivateKey.FromPemFile(string! path) -> Tesla.Telemetry.PemVehiclePrivateKey!
+Telemetry.VehicleAlerts.Audience
+Telemetry.VehicleAlerts.Audience.Customer = 1 -> Telemetry.VehicleAlerts.Audience
+Telemetry.VehicleAlerts.Audience.Service = 2 -> Telemetry.VehicleAlerts.Audience
+Telemetry.VehicleAlerts.Audience.ServiceFix = 3 -> Telemetry.VehicleAlerts.Audience
+Telemetry.VehicleAlerts.Audience.Unknown = 0 -> Telemetry.VehicleAlerts.Audience
+Telemetry.VehicleAlerts.VehicleAlert
+~Telemetry.VehicleAlerts.VehicleAlert.Audiences.get -> Google.Protobuf.Collections.RepeatedField<Telemetry.VehicleAlerts.Audience>
+Telemetry.VehicleAlerts.VehicleAlert.CalculateSize() -> int
+~Telemetry.VehicleAlerts.VehicleAlert.Clone() -> Telemetry.VehicleAlerts.VehicleAlert
+~Telemetry.VehicleAlerts.VehicleAlert.EndedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleAlerts.VehicleAlert.EndedAt.set -> void
+~Telemetry.VehicleAlerts.VehicleAlert.Equals(Telemetry.VehicleAlerts.VehicleAlert other) -> bool
+~Telemetry.VehicleAlerts.VehicleAlert.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleAlerts.VehicleAlert.MergeFrom(Telemetry.VehicleAlerts.VehicleAlert other) -> void
+~Telemetry.VehicleAlerts.VehicleAlert.Name.get -> string
+~Telemetry.VehicleAlerts.VehicleAlert.Name.set -> void
+~Telemetry.VehicleAlerts.VehicleAlert.StartedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleAlerts.VehicleAlert.StartedAt.set -> void
+Telemetry.VehicleAlerts.VehicleAlert.VehicleAlert() -> void
+~Telemetry.VehicleAlerts.VehicleAlert.VehicleAlert(Telemetry.VehicleAlerts.VehicleAlert other) -> void
+~Telemetry.VehicleAlerts.VehicleAlert.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleAlerts.VehicleAlertReflection
+Telemetry.VehicleAlerts.VehicleAlerts
+~Telemetry.VehicleAlerts.VehicleAlerts.Alerts.get -> Google.Protobuf.Collections.RepeatedField<Telemetry.VehicleAlerts.VehicleAlert>
+Telemetry.VehicleAlerts.VehicleAlerts.CalculateSize() -> int
+~Telemetry.VehicleAlerts.VehicleAlerts.Clone() -> Telemetry.VehicleAlerts.VehicleAlerts
+~Telemetry.VehicleAlerts.VehicleAlerts.CreatedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleAlerts.VehicleAlerts.CreatedAt.set -> void
+~Telemetry.VehicleAlerts.VehicleAlerts.Equals(Telemetry.VehicleAlerts.VehicleAlerts other) -> bool
+~Telemetry.VehicleAlerts.VehicleAlerts.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleAlerts.VehicleAlerts.MergeFrom(Telemetry.VehicleAlerts.VehicleAlerts other) -> void
+Telemetry.VehicleAlerts.VehicleAlerts.VehicleAlerts() -> void
+~Telemetry.VehicleAlerts.VehicleAlerts.VehicleAlerts(Telemetry.VehicleAlerts.VehicleAlerts other) -> void
+~Telemetry.VehicleAlerts.VehicleAlerts.Vin.get -> string
+~Telemetry.VehicleAlerts.VehicleAlerts.Vin.set -> void
+~Telemetry.VehicleAlerts.VehicleAlerts.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleConnectivity.ConnectivityEvent
+Telemetry.VehicleConnectivity.ConnectivityEvent.Connected = 1 -> Telemetry.VehicleConnectivity.ConnectivityEvent
+Telemetry.VehicleConnectivity.ConnectivityEvent.Disconnected = 2 -> Telemetry.VehicleConnectivity.ConnectivityEvent
+Telemetry.VehicleConnectivity.ConnectivityEvent.Unknown = 0 -> Telemetry.VehicleConnectivity.ConnectivityEvent
+Telemetry.VehicleConnectivity.VehicleConnectivity
+Telemetry.VehicleConnectivity.VehicleConnectivity.CalculateSize() -> int
+~Telemetry.VehicleConnectivity.VehicleConnectivity.Clone() -> Telemetry.VehicleConnectivity.VehicleConnectivity
+~Telemetry.VehicleConnectivity.VehicleConnectivity.ConnectionId.get -> string
+~Telemetry.VehicleConnectivity.VehicleConnectivity.ConnectionId.set -> void
+~Telemetry.VehicleConnectivity.VehicleConnectivity.CreatedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleConnectivity.VehicleConnectivity.CreatedAt.set -> void
+~Telemetry.VehicleConnectivity.VehicleConnectivity.Equals(Telemetry.VehicleConnectivity.VehicleConnectivity other) -> bool
+~Telemetry.VehicleConnectivity.VehicleConnectivity.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleConnectivity.VehicleConnectivity.MergeFrom(Telemetry.VehicleConnectivity.VehicleConnectivity other) -> void
+~Telemetry.VehicleConnectivity.VehicleConnectivity.NetworkInterface.get -> string
+~Telemetry.VehicleConnectivity.VehicleConnectivity.NetworkInterface.set -> void
+Telemetry.VehicleConnectivity.VehicleConnectivity.Status.get -> Telemetry.VehicleConnectivity.ConnectivityEvent
+Telemetry.VehicleConnectivity.VehicleConnectivity.Status.set -> void
+Telemetry.VehicleConnectivity.VehicleConnectivity.VehicleConnectivity() -> void
+~Telemetry.VehicleConnectivity.VehicleConnectivity.VehicleConnectivity(Telemetry.VehicleConnectivity.VehicleConnectivity other) -> void
+~Telemetry.VehicleConnectivity.VehicleConnectivity.Vin.get -> string
+~Telemetry.VehicleConnectivity.VehicleConnectivity.Vin.set -> void
+~Telemetry.VehicleConnectivity.VehicleConnectivity.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleConnectivity.VehicleConnectivityReflection
+Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue
+Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue.AutomaticEmergencyBrakingStateEnabled = 3 -> Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue
+Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue.AutomaticEmergencyBrakingStateStandby = 2 -> Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue
+Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue.AutomaticEmergencyBrakingStateStandstill = 4 -> Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue
+Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue.AutomaticEmergencyBrakingStateUnavailable = 1 -> Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue
+Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue.AutomaticEmergencyBrakingStateUnknown = 0 -> Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue
+Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateCharge = 4 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateClearFault = 6 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateDrive = 2 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateFault = 7 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateFeim = 5 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateSna = 10 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateStandby = 1 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateSupport = 3 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateTest = 9 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateUnknown = 0 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BMSStateValue.BmsstateWeld = 8 -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.BuckleStatus
+Telemetry.VehicleData.BuckleStatus.Faulted = 3 -> Telemetry.VehicleData.BuckleStatus
+Telemetry.VehicleData.BuckleStatus.Latched = 2 -> Telemetry.VehicleData.BuckleStatus
+Telemetry.VehicleData.BuckleStatus.Unknown = 0 -> Telemetry.VehicleData.BuckleStatus
+Telemetry.VehicleData.BuckleStatus.Unlatched = 1 -> Telemetry.VehicleData.BuckleStatus
+Telemetry.VehicleData.CabinOverheatProtectionModeState
+Telemetry.VehicleData.CabinOverheatProtectionModeState.FanOnly = 3 -> Telemetry.VehicleData.CabinOverheatProtectionModeState
+Telemetry.VehicleData.CabinOverheatProtectionModeState.Off = 1 -> Telemetry.VehicleData.CabinOverheatProtectionModeState
+Telemetry.VehicleData.CabinOverheatProtectionModeState.On = 2 -> Telemetry.VehicleData.CabinOverheatProtectionModeState
+Telemetry.VehicleData.CabinOverheatProtectionModeState.Unknown = 0 -> Telemetry.VehicleData.CabinOverheatProtectionModeState
+Telemetry.VehicleData.CabinPortKeepOnState
+Telemetry.VehicleData.CabinPortKeepOnState.Off = 1 -> Telemetry.VehicleData.CabinPortKeepOnState
+Telemetry.VehicleData.CabinPortKeepOnState.On = 2 -> Telemetry.VehicleData.CabinPortKeepOnState
+Telemetry.VehicleData.CabinPortKeepOnState.Unknown = 0 -> Telemetry.VehicleData.CabinPortKeepOnState
+Telemetry.VehicleData.CableType
+Telemetry.VehicleData.CableType.GbAc = 3 -> Telemetry.VehicleData.CableType
+Telemetry.VehicleData.CableType.GbDc = 4 -> Telemetry.VehicleData.CableType
+Telemetry.VehicleData.CableType.Iec = 1 -> Telemetry.VehicleData.CableType
+Telemetry.VehicleData.CableType.Sae = 2 -> Telemetry.VehicleData.CableType
+Telemetry.VehicleData.CableType.Sna = 5 -> Telemetry.VehicleData.CableType
+Telemetry.VehicleData.CableType.Unknown = 0 -> Telemetry.VehicleData.CableType
+Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeCybercab = 8 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeCybertruck = 6 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeModel3 = 3 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeModelS = 1 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeModelX = 2 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeModelY = 4 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeSemiTruck = 5 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeSemiTruckV2 = 7 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.CarTypeValue.CarTypeUnknown = 0 -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.ChargePortLatchValue
+Telemetry.VehicleData.ChargePortLatchValue.ChargePortLatchBlocking = 4 -> Telemetry.VehicleData.ChargePortLatchValue
+Telemetry.VehicleData.ChargePortLatchValue.ChargePortLatchDisengaged = 2 -> Telemetry.VehicleData.ChargePortLatchValue
+Telemetry.VehicleData.ChargePortLatchValue.ChargePortLatchEngaged = 3 -> Telemetry.VehicleData.ChargePortLatchValue
+Telemetry.VehicleData.ChargePortLatchValue.ChargePortLatchSna = 1 -> Telemetry.VehicleData.ChargePortLatchValue
+Telemetry.VehicleData.ChargePortLatchValue.ChargePortLatchUnknown = 0 -> Telemetry.VehicleData.ChargePortLatchValue
+Telemetry.VehicleData.ChargePortValue
+Telemetry.VehicleData.ChargePortValue.ChargePortCcs = 4 -> Telemetry.VehicleData.ChargePortValue
+Telemetry.VehicleData.ChargePortValue.ChargePortEu = 2 -> Telemetry.VehicleData.ChargePortValue
+Telemetry.VehicleData.ChargePortValue.ChargePortGb = 3 -> Telemetry.VehicleData.ChargePortValue
+Telemetry.VehicleData.ChargePortValue.ChargePortUnknown = 0 -> Telemetry.VehicleData.ChargePortValue
+Telemetry.VehicleData.ChargePortValue.ChargePortUs = 1 -> Telemetry.VehicleData.ChargePortValue
+Telemetry.VehicleData.ChargeUnitPreference
+Telemetry.VehicleData.ChargeUnitPreference.ChargeUnitDistance = 1 -> Telemetry.VehicleData.ChargeUnitPreference
+Telemetry.VehicleData.ChargeUnitPreference.ChargeUnitPercent = 2 -> Telemetry.VehicleData.ChargeUnitPreference
+Telemetry.VehicleData.ChargeUnitPreference.ChargeUnitUnknown = 0 -> Telemetry.VehicleData.ChargeUnitPreference
+Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ChargingState.ChargeStateCharging = 4 -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ChargingState.ChargeStateComplete = 5 -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ChargingState.ChargeStateDisconnected = 1 -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ChargingState.ChargeStateNoPower = 2 -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ChargingState.ChargeStateStarting = 3 -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ChargingState.ChargeStateStopped = 6 -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ChargingState.ChargeStateUnknown = 0 -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.ClimateKeeperModeState
+Telemetry.VehicleData.ClimateKeeperModeState.Dog = 3 -> Telemetry.VehicleData.ClimateKeeperModeState
+Telemetry.VehicleData.ClimateKeeperModeState.Off = 1 -> Telemetry.VehicleData.ClimateKeeperModeState
+Telemetry.VehicleData.ClimateKeeperModeState.On = 2 -> Telemetry.VehicleData.ClimateKeeperModeState
+Telemetry.VehicleData.ClimateKeeperModeState.Party = 4 -> Telemetry.VehicleData.ClimateKeeperModeState
+Telemetry.VehicleData.ClimateKeeperModeState.Unknown = 0 -> Telemetry.VehicleData.ClimateKeeperModeState
+Telemetry.VehicleData.ClimateOverheatProtectionTempLimit
+Telemetry.VehicleData.ClimateOverheatProtectionTempLimit.High = 1 -> Telemetry.VehicleData.ClimateOverheatProtectionTempLimit
+Telemetry.VehicleData.ClimateOverheatProtectionTempLimit.Low = 3 -> Telemetry.VehicleData.ClimateOverheatProtectionTempLimit
+Telemetry.VehicleData.ClimateOverheatProtectionTempLimit.Medium = 2 -> Telemetry.VehicleData.ClimateOverheatProtectionTempLimit
+Telemetry.VehicleData.ClimateOverheatProtectionTempLimit.Unknown = 0 -> Telemetry.VehicleData.ClimateOverheatProtectionTempLimit
+Telemetry.VehicleData.Datum
+Telemetry.VehicleData.Datum.CalculateSize() -> int
+~Telemetry.VehicleData.Datum.Clone() -> Telemetry.VehicleData.Datum
+Telemetry.VehicleData.Datum.Datum() -> void
+~Telemetry.VehicleData.Datum.Datum(Telemetry.VehicleData.Datum other) -> void
+~Telemetry.VehicleData.Datum.Equals(Telemetry.VehicleData.Datum other) -> bool
+Telemetry.VehicleData.Datum.Key.get -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Datum.Key.set -> void
+~Telemetry.VehicleData.Datum.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleData.Datum.MergeFrom(Telemetry.VehicleData.Datum other) -> void
+~Telemetry.VehicleData.Datum.Value.get -> Telemetry.VehicleData.Value
+~Telemetry.VehicleData.Datum.Value.set -> void
+~Telemetry.VehicleData.Datum.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleData.DefrostModeState
+Telemetry.VehicleData.DefrostModeState.AutoDefog = 4 -> Telemetry.VehicleData.DefrostModeState
+Telemetry.VehicleData.DefrostModeState.Max = 3 -> Telemetry.VehicleData.DefrostModeState
+Telemetry.VehicleData.DefrostModeState.Normal = 2 -> Telemetry.VehicleData.DefrostModeState
+Telemetry.VehicleData.DefrostModeState.Off = 1 -> Telemetry.VehicleData.DefrostModeState
+Telemetry.VehicleData.DefrostModeState.Unknown = 0 -> Telemetry.VehicleData.DefrostModeState
+Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DetailedChargeStateValue.DetailedChargeStateCharging = 4 -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DetailedChargeStateValue.DetailedChargeStateComplete = 5 -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DetailedChargeStateValue.DetailedChargeStateDisconnected = 1 -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DetailedChargeStateValue.DetailedChargeStateNoPower = 2 -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DetailedChargeStateValue.DetailedChargeStateStarting = 3 -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DetailedChargeStateValue.DetailedChargeStateStopped = 6 -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DetailedChargeStateValue.DetailedChargeStateUnknown = 0 -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Accessory = 3 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Charging = 6 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Dim = 2 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Dog = 9 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Driving = 5 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Entertainment = 10 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Lock = 7 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Off = 1 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.On = 4 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Sentry = 8 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DisplayState.Unknown = 0 -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.DistanceUnit
+Telemetry.VehicleData.DistanceUnit.Kilometers = 2 -> Telemetry.VehicleData.DistanceUnit
+Telemetry.VehicleData.DistanceUnit.Miles = 1 -> Telemetry.VehicleData.DistanceUnit
+Telemetry.VehicleData.DistanceUnit.Unknown = 0 -> Telemetry.VehicleData.DistanceUnit
+Telemetry.VehicleData.Doors
+Telemetry.VehicleData.Doors.CalculateSize() -> int
+~Telemetry.VehicleData.Doors.Clone() -> Telemetry.VehicleData.Doors
+Telemetry.VehicleData.Doors.Doors() -> void
+~Telemetry.VehicleData.Doors.Doors(Telemetry.VehicleData.Doors other) -> void
+Telemetry.VehicleData.Doors.DriverFront.get -> bool
+Telemetry.VehicleData.Doors.DriverFront.set -> void
+Telemetry.VehicleData.Doors.DriverRear.get -> bool
+Telemetry.VehicleData.Doors.DriverRear.set -> void
+~Telemetry.VehicleData.Doors.Equals(Telemetry.VehicleData.Doors other) -> bool
+~Telemetry.VehicleData.Doors.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleData.Doors.MergeFrom(Telemetry.VehicleData.Doors other) -> void
+Telemetry.VehicleData.Doors.PassengerFront.get -> bool
+Telemetry.VehicleData.Doors.PassengerFront.set -> void
+Telemetry.VehicleData.Doors.PassengerRear.get -> bool
+Telemetry.VehicleData.Doors.PassengerRear.set -> void
+Telemetry.VehicleData.Doors.TrunkFront.get -> bool
+Telemetry.VehicleData.Doors.TrunkFront.set -> void
+Telemetry.VehicleData.Doors.TrunkRear.get -> bool
+Telemetry.VehicleData.Doors.TrunkRear.set -> void
+~Telemetry.VehicleData.Doors.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.DriveInverterState.Abort = 4 -> Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.DriveInverterState.Enable = 5 -> Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.DriveInverterState.Fault = 3 -> Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.DriveInverterState.Standby = 2 -> Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.DriveInverterState.Unavailable = 1 -> Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.DriveInverterState.Unknown = 0 -> Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.AcsingleWireCan = 4 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.ChadeMo = 2 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.Combo = 5 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.Gb = 3 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.McsingleWireCan = 6 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.Other = 7 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.Sna = 8 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.Supercharger = 1 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.FastCharger.Unknown = 0 -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AccessoryRail = 272 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AcchargingEnergyIn = 36 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AcchargingPower = 37 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AutomaticBlindSpotCamera = 127 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AutomaticEmergencyBrakingOff = 133 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AutomaticEmergencyBrakingState = 274 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AutoSeatClimateLeft = 92 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.AutoSeatClimateRight = 93 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BatteryHeaterOn = 55 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BatteryLevel = 42 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BlindSpotCollisionWarningChime = 128 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BmsFullchargecomplete = 3 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Bmsstate = 160 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BrakePedal = 13 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BrakePedalPos = 106 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BrickSocMinPercent = 262 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BrickVoltageMax = 25 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.BrickVoltageMin = 27 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Cabin12VPortKeepOn = 270 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Cabin48VPortKeepOn = 271 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.CabinOverheatProtectionMode = 180 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.CabinOverheatProtectionTemperatureLimit = 181 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.CarType = 113 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.CenterDisplay = 182 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargeAmps = 49 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargeCurrentRequest = 53 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargeCurrentRequestMax = 54 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargeEnableRequest = 50 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargeLimitSoc = 38 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargePort = 117 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargePortColdWeatherMode = 52 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargePortDoorOpen = 183 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargePortLatch = 118 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargeRateMilePerHour = 256 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargerPhases = 51 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargerVoltage = 184 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargeState = 2 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ChargingCableType = 185 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ClimateKeeperMode = 186 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ClimateSeatCoolingFrontLeft = 237 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ClimateSeatCoolingFrontRight = 238 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.CruiseFollowDistance = 126 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.CruiseSetSpeed = 101 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.CurrentLimitMph = 67 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DcchargingEnergyIn = 34 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DcchargingPower = 35 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Dcdcenable = 9 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DefrostForPreconditioning = 187 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DefrostMode = 188 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Deprecated1 = 162 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Deprecated2 = 100 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Deprecated3 = 257 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DestinationLocation = 112 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DestinationName = 163 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DetailedChargeState = 179 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiAxleSpeedF = 141 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiAxleSpeedR = 16 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiAxleSpeedRel = 142 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiAxleSpeedRer = 143 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiHeatsinkTf = 138 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiHeatsinkTr = 15 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiHeatsinkTrel = 139 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiHeatsinkTrer = 140 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiInverterTf = 165 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiInverterTr = 164 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiInverterTrel = 166 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiInverterTrer = 167 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiMotorCurrentF = 155 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiMotorCurrentR = 20 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiMotorCurrentRel = 156 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiMotorCurrentRer = 157 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiSlaveTorqueCmd = 144 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStateF = 135 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStateR = 14 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStateRel = 136 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStateRer = 137 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStatorTempF = 149 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStatorTempR = 18 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStatorTempRel = 150 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiStatorTempRer = 151 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiTorqueActualF = 146 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiTorqueActualR = 145 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiTorqueActualRel = 147 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiTorqueActualRer = 148 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiTorquemotor = 17 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiVbatF = 152 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiVbatR = 19 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiVbatRel = 153 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DiVbatRer = 154 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DoorState = 58 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DriveRail = 1 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DriverSeatBelt = 94 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.DriverSeatOccupied = 96 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.EfficiencyPackage = 189 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.EmergencyLaneDepartureAvoidance = 132 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.EnergyRemaining = 158 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.EstBatteryRange = 40 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.EstimatedHoursToChargeTermination = 190 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.EuropeVehicle = 191 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ExpectedEnergyPercentAtTripArrival = 192 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental1 = 119 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental10 = 173 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental11 = 174 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental12 = 175 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental13 = 176 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental14 = 177 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental15 = 178 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental2 = 120 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental3 = 121 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental4 = 122 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental5 = 168 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental6 = 169 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental7 = 170 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental8 = 171 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Experimental9 = 172 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ExteriorColor = 115 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.FastChargerPresent = 39 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.FastChargerType = 193 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.FdWindow = 60 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ForwardCollisionWarning = 130 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.FpWindow = 61 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Gear = 10 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.GpsAccuracyMeters = 260 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.GpsHeading = 23 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.GpsState = 22 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.GradeEstimatePercent = 264 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.GuestModeEnabled = 123 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.GuestModeMobileAccessState = 161 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HomelinkDeviceCount = 194 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HomelinkNearby = 195 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacAcenabled = 196 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacAutoMode = 197 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacFanSpeed = 198 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacFanStatus = 199 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacLeftTemperatureRequest = 200 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacPower = 201 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacRightTemperatureRequest = 202 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacSteeringWheelHeatAuto = 203 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.HvacSteeringWheelHeatLevel = 204 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Hvil = 33 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.IdealBatteryRange = 41 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.InsideTemp = 85 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.IsolationResistance = 11 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LaneDepartureAvoidance = 131 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LateralAcceleration = 98 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LifetimeDcChargeEnergyKwh = 276 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LifetimeEnergyChargedKwh = 261 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LifetimeEnergyGainedRegen = 134 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LifetimeEnergyUsed = 102 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LifetimeEnergyUsedDrive = 103 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LightsHazardsActive = 239 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LightsHighBeams = 241 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LightsTurnSignal = 240 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LocatedAtFavorite = 231 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LocatedAtHome = 229 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LocatedAtWork = 230 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Location = 21 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Locked = 59 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.LongitudinalAcceleration = 99 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MaxSpeedToReachDestinationMph = 265 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaAudioVolume = 244 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaAudioVolumeIncrement = 251 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaAudioVolumeMax = 252 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaNowPlayingAlbum = 249 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaNowPlayingArtist = 247 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaNowPlayingDuration = 245 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaNowPlayingElapsed = 246 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaNowPlayingStation = 250 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaNowPlayingTitle = 248 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaPlaybackSource = 243 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MediaPlaybackStatus = 242 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MilesSinceReset = 258 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MilesToArrival = 109 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.MinutesToArrival = 110 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ModuleTempMax = 29 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ModuleTempMin = 31 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.NominalFullPackEnergyKwh = 263 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.NotEnoughPowerToHeat = 56 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.NumBrickVoltageMax = 24 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.NumBrickVoltageMin = 26 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.NumModuleTempMax = 28 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.NumModuleTempMin = 30 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Odometer = 5 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.OffroadLightbarPresent = 205 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.OriginLocation = 111 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.OutsideTemp = 86 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PackCurrent = 7 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PackVoltage = 6 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PairedPhoneKeyAndKeyFobQty = 125 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PassengerSeatBelt = 95 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PedalPosition = 12 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PinToDriveEnabled = 124 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PowershareHoursLeft = 206 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PowershareInstantaneousPowerKw = 207 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PowershareStatus = 208 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PowershareStopReason = 209 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PowershareType = 210 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PowerTransferStatus = 273 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.PreconditioningEnabled = 47 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RatedRange = 32 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RdWindow = 62 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RearDefrostEnabled = 255 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RearDisplayHvacEnabled = 211 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RearSeatHeaters = 212 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RemoteStartActive = 268 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RemoteStartEnabled = 213 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RightHandDrive = 214 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RollingResistanceCoefficient = 275 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RoofColor = 116 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RouteLastUpdated = 107 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RouteLine = 108 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RouteTrafficMinutesDelay = 215 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.RpWindow = 63 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ScheduledChargingMode = 48 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ScheduledChargingPending = 45 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ScheduledChargingStartTime = 44 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ScheduledDepartureTime = 46 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SeatHeaterLeft = 87 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SeatHeaterRearCenter = 91 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SeatHeaterRearLeft = 89 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SeatHeaterRearRight = 90 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SeatHeaterRight = 88 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SeatVentEnabled = 254 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SelfDrivingMilesSinceReset = 259 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SelfDrivingSoftwareVersion = 278 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemiCruiseActive = 280 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemiCruiseSpeedLimitMph = 269 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemiTrailerLatched = 279 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckPassengerSeatFoldPosition = 97 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe1L0 = 73 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe1L1 = 74 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe1R0 = 75 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe1R1 = 76 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe2L0 = 77 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe2L1 = 78 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe2R0 = 79 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTpmsPressureRe2R1 = 80 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTractorParkBrakeStatus = 104 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemitruckTrailerParkBrakeStatus = 105 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SemiVehicleMassKg = 277 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SentryMode = 65 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ServiceMode = 159 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Setting24HourTime = 234 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SettingChargeUnit = 236 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SettingDistanceUnit = 232 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SettingTemperatureUnit = 233 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SettingTirePressureUnit = 235 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Soc = 8 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SoftwareUpdateAvailable = 266 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SoftwareUpdateDownloadPercentComplete = 216 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SoftwareUpdateExpectedDurationMinutes = 217 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SoftwareUpdateInProgress = 267 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SoftwareUpdateInstallationPercentComplete = 218 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SoftwareUpdateScheduledStartTime = 219 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SoftwareUpdateVersion = 220 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SpeedLimitMode = 66 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SpeedLimitWarning = 129 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SunroofInstalled = 253 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.SuperchargerSessionTripPlanner = 57 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TimeToFullCharge = 43 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TonneauOpenPercent = 221 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TonneauPosition = 222 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TonneauTentMode = 223 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsHardWarnings = 224 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsLastSeenPressureTimeFl = 81 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsLastSeenPressureTimeFr = 82 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsLastSeenPressureTimeRl = 83 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsLastSeenPressureTimeRr = 84 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsPressureFl = 69 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsPressureFr = 70 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsPressureRl = 71 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsPressureRr = 72 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.TpmsSoftWarnings = 225 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Trim = 114 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Unknown = 0 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.ValetModeEnabled = 226 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.VehicleName = 64 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.VehicleSpeed = 4 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.Version = 68 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.WheelType = 227 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.Field.WiperHeatEnabled = 228 -> Telemetry.VehicleData.Field
+Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance._1 = 1 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance._2 = 2 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance._3 = 3 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance._4 = 4 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance._5 = 5 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance._6 = 6 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance._7 = 7 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.FollowDistance.Unknown = 0 -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.ForwardCollisionSensitivity
+Telemetry.VehicleData.ForwardCollisionSensitivity.Average = 3 -> Telemetry.VehicleData.ForwardCollisionSensitivity
+Telemetry.VehicleData.ForwardCollisionSensitivity.Early = 4 -> Telemetry.VehicleData.ForwardCollisionSensitivity
+Telemetry.VehicleData.ForwardCollisionSensitivity.Late = 2 -> Telemetry.VehicleData.ForwardCollisionSensitivity
+Telemetry.VehicleData.ForwardCollisionSensitivity.Off = 1 -> Telemetry.VehicleData.ForwardCollisionSensitivity
+Telemetry.VehicleData.ForwardCollisionSensitivity.Unknown = 0 -> Telemetry.VehicleData.ForwardCollisionSensitivity
+Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedBadDataReceived = 14 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedDriveAuthTimeExceeded = 9 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedDriving = 4 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedFetchFailed = 13 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedGuestModeOff = 8 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedNoDataReceived = 10 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedUsingBlekeys = 6 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedUsingRemoteStart = 5 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.AbortedValetMode = 7 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.Authenticated = 3 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.DismissedQrcodeExpired = 17 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.Init = 1 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.NotAuthenticated = 2 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.RequestingFromAuthD = 12 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.RequestingFromMothership = 11 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.ShowingQrcode = 15 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.SucceededPairedNewBlekey = 18 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.SwipedAway = 16 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.GuestModeMobileAccess.Unknown = 0 -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.HvacAutoModeState
+Telemetry.VehicleData.HvacAutoModeState.On = 1 -> Telemetry.VehicleData.HvacAutoModeState
+Telemetry.VehicleData.HvacAutoModeState.Override = 2 -> Telemetry.VehicleData.HvacAutoModeState
+Telemetry.VehicleData.HvacAutoModeState.Unknown = 0 -> Telemetry.VehicleData.HvacAutoModeState
+Telemetry.VehicleData.HvacPowerState
+Telemetry.VehicleData.HvacPowerState.Off = 1 -> Telemetry.VehicleData.HvacPowerState
+Telemetry.VehicleData.HvacPowerState.On = 2 -> Telemetry.VehicleData.HvacPowerState
+Telemetry.VehicleData.HvacPowerState.OverheatProtect = 4 -> Telemetry.VehicleData.HvacPowerState
+Telemetry.VehicleData.HvacPowerState.Precondition = 3 -> Telemetry.VehicleData.HvacPowerState
+Telemetry.VehicleData.HvacPowerState.Unknown = 0 -> Telemetry.VehicleData.HvacPowerState
+Telemetry.VehicleData.HvilStatus
+Telemetry.VehicleData.HvilStatus.Fault = 1 -> Telemetry.VehicleData.HvilStatus
+Telemetry.VehicleData.HvilStatus.Ok = 2 -> Telemetry.VehicleData.HvilStatus
+Telemetry.VehicleData.HvilStatus.Unknown = 0 -> Telemetry.VehicleData.HvilStatus
+Telemetry.VehicleData.LaneAssistLevel
+Telemetry.VehicleData.LaneAssistLevel.Assist = 3 -> Telemetry.VehicleData.LaneAssistLevel
+Telemetry.VehicleData.LaneAssistLevel.None = 1 -> Telemetry.VehicleData.LaneAssistLevel
+Telemetry.VehicleData.LaneAssistLevel.Unknown = 0 -> Telemetry.VehicleData.LaneAssistLevel
+Telemetry.VehicleData.LaneAssistLevel.Warning = 2 -> Telemetry.VehicleData.LaneAssistLevel
+Telemetry.VehicleData.LocationValue
+Telemetry.VehicleData.LocationValue.CalculateSize() -> int
+~Telemetry.VehicleData.LocationValue.Clone() -> Telemetry.VehicleData.LocationValue
+~Telemetry.VehicleData.LocationValue.Equals(Telemetry.VehicleData.LocationValue other) -> bool
+Telemetry.VehicleData.LocationValue.Latitude.get -> double
+Telemetry.VehicleData.LocationValue.Latitude.set -> void
+Telemetry.VehicleData.LocationValue.LocationValue() -> void
+~Telemetry.VehicleData.LocationValue.LocationValue(Telemetry.VehicleData.LocationValue other) -> void
+Telemetry.VehicleData.LocationValue.Longitude.get -> double
+Telemetry.VehicleData.LocationValue.Longitude.set -> void
+~Telemetry.VehicleData.LocationValue.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleData.LocationValue.MergeFrom(Telemetry.VehicleData.LocationValue other) -> void
+~Telemetry.VehicleData.LocationValue.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleData.MediaStatus
+Telemetry.VehicleData.MediaStatus.Paused = 3 -> Telemetry.VehicleData.MediaStatus
+Telemetry.VehicleData.MediaStatus.Playing = 2 -> Telemetry.VehicleData.MediaStatus
+Telemetry.VehicleData.MediaStatus.Stopped = 1 -> Telemetry.VehicleData.MediaStatus
+Telemetry.VehicleData.MediaStatus.Unknown = 0 -> Telemetry.VehicleData.MediaStatus
+Telemetry.VehicleData.Payload
+Telemetry.VehicleData.Payload.CalculateSize() -> int
+~Telemetry.VehicleData.Payload.Clone() -> Telemetry.VehicleData.Payload
+~Telemetry.VehicleData.Payload.CreatedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleData.Payload.CreatedAt.set -> void
+~Telemetry.VehicleData.Payload.Data.get -> Google.Protobuf.Collections.RepeatedField<Telemetry.VehicleData.Datum>
+~Telemetry.VehicleData.Payload.Equals(Telemetry.VehicleData.Payload other) -> bool
+Telemetry.VehicleData.Payload.IsResend.get -> bool
+Telemetry.VehicleData.Payload.IsResend.set -> void
+~Telemetry.VehicleData.Payload.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleData.Payload.MergeFrom(Telemetry.VehicleData.Payload other) -> void
+Telemetry.VehicleData.Payload.Payload() -> void
+~Telemetry.VehicleData.Payload.Payload(Telemetry.VehicleData.Payload other) -> void
+~Telemetry.VehicleData.Payload.Vin.get -> string
+~Telemetry.VehicleData.Payload.Vin.set -> void
+~Telemetry.VehicleData.Payload.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareState.Enabled = 4 -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareState.EnabledReconnectingSoon = 5 -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareState.Handshaking = 2 -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareState.Inactive = 1 -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareState.Init = 3 -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareState.Stopped = 6 -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareState.Unknown = 0 -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.Authentication = 7 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.Fault = 4 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.None = 1 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.Reconnecting = 6 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.Retry = 3 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.SoctooLow = 2 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.Unknown = 0 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareStopReasonStatus.User = 5 -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.PowershareTypeStatus
+Telemetry.VehicleData.PowershareTypeStatus.Home = 3 -> Telemetry.VehicleData.PowershareTypeStatus
+Telemetry.VehicleData.PowershareTypeStatus.Load = 2 -> Telemetry.VehicleData.PowershareTypeStatus
+Telemetry.VehicleData.PowershareTypeStatus.None = 1 -> Telemetry.VehicleData.PowershareTypeStatus
+Telemetry.VehicleData.PowershareTypeStatus.Unknown = 0 -> Telemetry.VehicleData.PowershareTypeStatus
+Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusBlocked = 9 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusChargeEnabled = 7 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusChargeEnabling = 6 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusEmergencyShutdown = 3 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusExtEvseTestAllowed = 4 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusExtPrechargeAllowed = 5 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusFaulted = 2 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusGracefulShutdown = 8 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusStandby = 1 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PowerTransferStatusValue.PowerTransferStatusUnknown = 0 -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.PressureUnit
+Telemetry.VehicleData.PressureUnit.Bar = 2 -> Telemetry.VehicleData.PressureUnit
+Telemetry.VehicleData.PressureUnit.Psi = 1 -> Telemetry.VehicleData.PressureUnit
+Telemetry.VehicleData.PressureUnit.Unknown = 0 -> Telemetry.VehicleData.PressureUnit
+Telemetry.VehicleData.ScheduledChargingModeValue
+Telemetry.VehicleData.ScheduledChargingModeValue.ScheduledChargingModeDepartBy = 3 -> Telemetry.VehicleData.ScheduledChargingModeValue
+Telemetry.VehicleData.ScheduledChargingModeValue.ScheduledChargingModeOff = 1 -> Telemetry.VehicleData.ScheduledChargingModeValue
+Telemetry.VehicleData.ScheduledChargingModeValue.ScheduledChargingModeStartAt = 2 -> Telemetry.VehicleData.ScheduledChargingModeValue
+Telemetry.VehicleData.ScheduledChargingModeValue.ScheduledChargingModeUnknown = 0 -> Telemetry.VehicleData.ScheduledChargingModeValue
+Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.SeatFoldPosition.Faulted = 2 -> Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.SeatFoldPosition.Folded = 4 -> Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.SeatFoldPosition.NotConfigured = 3 -> Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.SeatFoldPosition.Sna = 1 -> Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.SeatFoldPosition.Unfolded = 5 -> Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.SeatFoldPosition.Unknown = 0 -> Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.SentryModeState.Armed = 3 -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.SentryModeState.Aware = 4 -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.SentryModeState.Idle = 2 -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.SentryModeState.Off = 1 -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.SentryModeState.Panic = 5 -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.SentryModeState.Quiet = 6 -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.SentryModeState.Unknown = 0 -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.ShiftState.D = 5 -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.ShiftState.Invalid = 1 -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.ShiftState.N = 4 -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.ShiftState.P = 2 -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.ShiftState.R = 3 -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.ShiftState.Sna = 6 -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.ShiftState.Unknown = 0 -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.SpeedAssistLevel
+Telemetry.VehicleData.SpeedAssistLevel.Chime = 3 -> Telemetry.VehicleData.SpeedAssistLevel
+Telemetry.VehicleData.SpeedAssistLevel.Display = 2 -> Telemetry.VehicleData.SpeedAssistLevel
+Telemetry.VehicleData.SpeedAssistLevel.None = 1 -> Telemetry.VehicleData.SpeedAssistLevel
+Telemetry.VehicleData.SpeedAssistLevel.Unknown = 0 -> Telemetry.VehicleData.SpeedAssistLevel
+Telemetry.VehicleData.SunroofInstalledState
+Telemetry.VehicleData.SunroofInstalledState.Gen1Installed = 2 -> Telemetry.VehicleData.SunroofInstalledState
+Telemetry.VehicleData.SunroofInstalledState.Gen2Installed = 3 -> Telemetry.VehicleData.SunroofInstalledState
+Telemetry.VehicleData.SunroofInstalledState.NotInstalled = 1 -> Telemetry.VehicleData.SunroofInstalledState
+Telemetry.VehicleData.SunroofInstalledState.Unknown = 0 -> Telemetry.VehicleData.SunroofInstalledState
+Telemetry.VehicleData.TemperatureUnit
+Telemetry.VehicleData.TemperatureUnit.Celsius = 2 -> Telemetry.VehicleData.TemperatureUnit
+Telemetry.VehicleData.TemperatureUnit.Fahrenheit = 1 -> Telemetry.VehicleData.TemperatureUnit
+Telemetry.VehicleData.TemperatureUnit.Unknown = 0 -> Telemetry.VehicleData.TemperatureUnit
+Telemetry.VehicleData.Time
+Telemetry.VehicleData.Time.CalculateSize() -> int
+~Telemetry.VehicleData.Time.Clone() -> Telemetry.VehicleData.Time
+~Telemetry.VehicleData.Time.Equals(Telemetry.VehicleData.Time other) -> bool
+Telemetry.VehicleData.Time.Hour.get -> int
+Telemetry.VehicleData.Time.Hour.set -> void
+~Telemetry.VehicleData.Time.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleData.Time.MergeFrom(Telemetry.VehicleData.Time other) -> void
+Telemetry.VehicleData.Time.Minute.get -> int
+Telemetry.VehicleData.Time.Minute.set -> void
+Telemetry.VehicleData.Time.Second.get -> int
+Telemetry.VehicleData.Time.Second.set -> void
+Telemetry.VehicleData.Time.Time() -> void
+~Telemetry.VehicleData.Time.Time(Telemetry.VehicleData.Time other) -> void
+~Telemetry.VehicleData.Time.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleData.TireLocation
+Telemetry.VehicleData.TireLocation.CalculateSize() -> int
+~Telemetry.VehicleData.TireLocation.Clone() -> Telemetry.VehicleData.TireLocation
+~Telemetry.VehicleData.TireLocation.Equals(Telemetry.VehicleData.TireLocation other) -> bool
+Telemetry.VehicleData.TireLocation.FrontLeft.get -> bool
+Telemetry.VehicleData.TireLocation.FrontLeft.set -> void
+Telemetry.VehicleData.TireLocation.FrontRight.get -> bool
+Telemetry.VehicleData.TireLocation.FrontRight.set -> void
+~Telemetry.VehicleData.TireLocation.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleData.TireLocation.MergeFrom(Telemetry.VehicleData.TireLocation other) -> void
+Telemetry.VehicleData.TireLocation.RearLeft.get -> bool
+Telemetry.VehicleData.TireLocation.RearLeft.set -> void
+Telemetry.VehicleData.TireLocation.RearRight.get -> bool
+Telemetry.VehicleData.TireLocation.RearRight.set -> void
+Telemetry.VehicleData.TireLocation.SemiMiddleAxleLeft2.get -> bool
+Telemetry.VehicleData.TireLocation.SemiMiddleAxleLeft2.set -> void
+Telemetry.VehicleData.TireLocation.SemiMiddleAxleRight2.get -> bool
+Telemetry.VehicleData.TireLocation.SemiMiddleAxleRight2.set -> void
+Telemetry.VehicleData.TireLocation.SemiRearAxleLeft.get -> bool
+Telemetry.VehicleData.TireLocation.SemiRearAxleLeft.set -> void
+Telemetry.VehicleData.TireLocation.SemiRearAxleLeft2.get -> bool
+Telemetry.VehicleData.TireLocation.SemiRearAxleLeft2.set -> void
+Telemetry.VehicleData.TireLocation.SemiRearAxleRight.get -> bool
+Telemetry.VehicleData.TireLocation.SemiRearAxleRight.set -> void
+Telemetry.VehicleData.TireLocation.SemiRearAxleRight2.get -> bool
+Telemetry.VehicleData.TireLocation.SemiRearAxleRight2.set -> void
+Telemetry.VehicleData.TireLocation.TireLocation() -> void
+~Telemetry.VehicleData.TireLocation.TireLocation(Telemetry.VehicleData.TireLocation other) -> void
+~Telemetry.VehicleData.TireLocation.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleData.TonneauPositionState
+Telemetry.VehicleData.TonneauPositionState.Closed = 2 -> Telemetry.VehicleData.TonneauPositionState
+Telemetry.VehicleData.TonneauPositionState.FullyOpen = 4 -> Telemetry.VehicleData.TonneauPositionState
+Telemetry.VehicleData.TonneauPositionState.Invalid = 1 -> Telemetry.VehicleData.TonneauPositionState
+Telemetry.VehicleData.TonneauPositionState.PartiallyOpen = 3 -> Telemetry.VehicleData.TonneauPositionState
+Telemetry.VehicleData.TonneauPositionState.Unknown = 0 -> Telemetry.VehicleData.TonneauPositionState
+Telemetry.VehicleData.TonneauTentModeState
+Telemetry.VehicleData.TonneauTentModeState.Active = 4 -> Telemetry.VehicleData.TonneauTentModeState
+Telemetry.VehicleData.TonneauTentModeState.Failed = 3 -> Telemetry.VehicleData.TonneauTentModeState
+Telemetry.VehicleData.TonneauTentModeState.Inactive = 1 -> Telemetry.VehicleData.TonneauTentModeState
+Telemetry.VehicleData.TonneauTentModeState.Moving = 2 -> Telemetry.VehicleData.TonneauTentModeState
+Telemetry.VehicleData.TonneauTentModeState.Unknown = 0 -> Telemetry.VehicleData.TonneauTentModeState
+Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TractorAirStatus.BuildingPressureIntermediate = 4 -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TractorAirStatus.Charged = 3 -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TractorAirStatus.Error = 2 -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TractorAirStatus.Exhausted = 6 -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TractorAirStatus.ExhaustingPressureIntermediate = 5 -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TractorAirStatus.NotAvailable = 1 -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TractorAirStatus.Unknown = 0 -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.BobtailMode = 3 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.BuildingPressureIntermediate = 5 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.Charged = 4 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.Exhausted = 7 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.ExhaustingPressureIntermediate = 6 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.Invalid = 2 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.Sna = 1 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TrailerAirStatus.Unknown = 0 -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.TurnSignalState
+Telemetry.VehicleData.TurnSignalState.Both = 4 -> Telemetry.VehicleData.TurnSignalState
+Telemetry.VehicleData.TurnSignalState.Left = 2 -> Telemetry.VehicleData.TurnSignalState
+Telemetry.VehicleData.TurnSignalState.Off = 1 -> Telemetry.VehicleData.TurnSignalState
+Telemetry.VehicleData.TurnSignalState.Right = 3 -> Telemetry.VehicleData.TurnSignalState
+Telemetry.VehicleData.TurnSignalState.Unknown = 0 -> Telemetry.VehicleData.TurnSignalState
+Telemetry.VehicleData.Value
+Telemetry.VehicleData.Value.AutomaticEmergencyBrakingStateValue.get -> Telemetry.VehicleData.AutomaticEmergencyBrakingStateValue
+Telemetry.VehicleData.Value.AutomaticEmergencyBrakingStateValue.set -> void
+Telemetry.VehicleData.Value.BmsStateValue.get -> Telemetry.VehicleData.BMSStateValue
+Telemetry.VehicleData.Value.BmsStateValue.set -> void
+Telemetry.VehicleData.Value.BooleanValue.get -> bool
+Telemetry.VehicleData.Value.BooleanValue.set -> void
+Telemetry.VehicleData.Value.BuckleStatusValue.get -> Telemetry.VehicleData.BuckleStatus
+Telemetry.VehicleData.Value.BuckleStatusValue.set -> void
+Telemetry.VehicleData.Value.CabinOverheatProtectionModeValue.get -> Telemetry.VehicleData.CabinOverheatProtectionModeState
+Telemetry.VehicleData.Value.CabinOverheatProtectionModeValue.set -> void
+Telemetry.VehicleData.Value.CabinOverheatProtectionTemperatureLimitValue.get -> Telemetry.VehicleData.ClimateOverheatProtectionTempLimit
+Telemetry.VehicleData.Value.CabinOverheatProtectionTemperatureLimitValue.set -> void
+Telemetry.VehicleData.Value.CabinPortKeepOnValue.get -> Telemetry.VehicleData.CabinPortKeepOnState
+Telemetry.VehicleData.Value.CabinPortKeepOnValue.set -> void
+Telemetry.VehicleData.Value.CableTypeValue.get -> Telemetry.VehicleData.CableType
+Telemetry.VehicleData.Value.CableTypeValue.set -> void
+Telemetry.VehicleData.Value.CalculateSize() -> int
+Telemetry.VehicleData.Value.CarTypeValue.get -> Telemetry.VehicleData.CarTypeValue
+Telemetry.VehicleData.Value.CarTypeValue.set -> void
+Telemetry.VehicleData.Value.ChargePortLatchValue.get -> Telemetry.VehicleData.ChargePortLatchValue
+Telemetry.VehicleData.Value.ChargePortLatchValue.set -> void
+Telemetry.VehicleData.Value.ChargePortValue.get -> Telemetry.VehicleData.ChargePortValue
+Telemetry.VehicleData.Value.ChargePortValue.set -> void
+Telemetry.VehicleData.Value.ChargeUnitPreferenceValue.get -> Telemetry.VehicleData.ChargeUnitPreference
+Telemetry.VehicleData.Value.ChargeUnitPreferenceValue.set -> void
+Telemetry.VehicleData.Value.ChargingValue.get -> Telemetry.VehicleData.ChargingState
+Telemetry.VehicleData.Value.ChargingValue.set -> void
+Telemetry.VehicleData.Value.ClearAutomaticEmergencyBrakingStateValue() -> void
+Telemetry.VehicleData.Value.ClearBmsStateValue() -> void
+Telemetry.VehicleData.Value.ClearBooleanValue() -> void
+Telemetry.VehicleData.Value.ClearBuckleStatusValue() -> void
+Telemetry.VehicleData.Value.ClearCabinOverheatProtectionModeValue() -> void
+Telemetry.VehicleData.Value.ClearCabinOverheatProtectionTemperatureLimitValue() -> void
+Telemetry.VehicleData.Value.ClearCabinPortKeepOnValue() -> void
+Telemetry.VehicleData.Value.ClearCableTypeValue() -> void
+Telemetry.VehicleData.Value.ClearCarTypeValue() -> void
+Telemetry.VehicleData.Value.ClearChargePortLatchValue() -> void
+Telemetry.VehicleData.Value.ClearChargePortValue() -> void
+Telemetry.VehicleData.Value.ClearChargeUnitPreferenceValue() -> void
+Telemetry.VehicleData.Value.ClearChargingValue() -> void
+Telemetry.VehicleData.Value.ClearClimateKeeperModeValue() -> void
+Telemetry.VehicleData.Value.ClearDefrostModeValue() -> void
+Telemetry.VehicleData.Value.ClearDetailedChargeStateValue() -> void
+Telemetry.VehicleData.Value.ClearDisplayStateValue() -> void
+Telemetry.VehicleData.Value.ClearDistanceUnitValue() -> void
+Telemetry.VehicleData.Value.ClearDoubleValue() -> void
+Telemetry.VehicleData.Value.ClearDriveInverterStateValue() -> void
+Telemetry.VehicleData.Value.ClearFastChargerValue() -> void
+Telemetry.VehicleData.Value.ClearFloatValue() -> void
+Telemetry.VehicleData.Value.ClearFollowDistanceValue() -> void
+Telemetry.VehicleData.Value.ClearForwardCollisionSensitivityValue() -> void
+Telemetry.VehicleData.Value.ClearGuestModeMobileAccessValue() -> void
+Telemetry.VehicleData.Value.ClearHvacAutoModeValue() -> void
+Telemetry.VehicleData.Value.ClearHvacPowerValue() -> void
+Telemetry.VehicleData.Value.ClearHvilStatusValue() -> void
+Telemetry.VehicleData.Value.ClearIntValue() -> void
+Telemetry.VehicleData.Value.ClearInvalid() -> void
+Telemetry.VehicleData.Value.ClearLaneAssistLevelValue() -> void
+Telemetry.VehicleData.Value.ClearLongValue() -> void
+Telemetry.VehicleData.Value.ClearMediaStatusValue() -> void
+Telemetry.VehicleData.Value.ClearPowershareStateValue() -> void
+Telemetry.VehicleData.Value.ClearPowershareStopReasonValue() -> void
+Telemetry.VehicleData.Value.ClearPowershareTypeValue() -> void
+Telemetry.VehicleData.Value.ClearPowerTransferStatusValue() -> void
+Telemetry.VehicleData.Value.ClearPressureUnitValue() -> void
+Telemetry.VehicleData.Value.ClearScheduledChargingModeValue() -> void
+Telemetry.VehicleData.Value.ClearSeatFoldPositionValue() -> void
+Telemetry.VehicleData.Value.ClearSentryModeStateValue() -> void
+Telemetry.VehicleData.Value.ClearShiftStateValue() -> void
+Telemetry.VehicleData.Value.ClearSpeedAssistLevelValue() -> void
+Telemetry.VehicleData.Value.ClearStringValue() -> void
+Telemetry.VehicleData.Value.ClearSunroofInstalledStateValue() -> void
+Telemetry.VehicleData.Value.ClearTemperatureUnitValue() -> void
+Telemetry.VehicleData.Value.ClearTonneauPositionValue() -> void
+Telemetry.VehicleData.Value.ClearTonneauTentModeValue() -> void
+Telemetry.VehicleData.Value.ClearTractorAirStatusValue() -> void
+Telemetry.VehicleData.Value.ClearTrailerAirStatusValue() -> void
+Telemetry.VehicleData.Value.ClearTurnSignalStateValue() -> void
+Telemetry.VehicleData.Value.ClearValue() -> void
+Telemetry.VehicleData.Value.ClearWindowStateValue() -> void
+Telemetry.VehicleData.Value.ClimateKeeperModeValue.get -> Telemetry.VehicleData.ClimateKeeperModeState
+Telemetry.VehicleData.Value.ClimateKeeperModeValue.set -> void
+~Telemetry.VehicleData.Value.Clone() -> Telemetry.VehicleData.Value
+Telemetry.VehicleData.Value.DefrostModeValue.get -> Telemetry.VehicleData.DefrostModeState
+Telemetry.VehicleData.Value.DefrostModeValue.set -> void
+Telemetry.VehicleData.Value.DetailedChargeStateValue.get -> Telemetry.VehicleData.DetailedChargeStateValue
+Telemetry.VehicleData.Value.DetailedChargeStateValue.set -> void
+Telemetry.VehicleData.Value.DisplayStateValue.get -> Telemetry.VehicleData.DisplayState
+Telemetry.VehicleData.Value.DisplayStateValue.set -> void
+Telemetry.VehicleData.Value.DistanceUnitValue.get -> Telemetry.VehicleData.DistanceUnit
+Telemetry.VehicleData.Value.DistanceUnitValue.set -> void
+~Telemetry.VehicleData.Value.DoorValue.get -> Telemetry.VehicleData.Doors
+~Telemetry.VehicleData.Value.DoorValue.set -> void
+Telemetry.VehicleData.Value.DoubleValue.get -> double
+Telemetry.VehicleData.Value.DoubleValue.set -> void
+Telemetry.VehicleData.Value.DriveInverterStateValue.get -> Telemetry.VehicleData.DriveInverterState
+Telemetry.VehicleData.Value.DriveInverterStateValue.set -> void
+~Telemetry.VehicleData.Value.Equals(Telemetry.VehicleData.Value other) -> bool
+Telemetry.VehicleData.Value.FastChargerValue.get -> Telemetry.VehicleData.FastCharger
+Telemetry.VehicleData.Value.FastChargerValue.set -> void
+Telemetry.VehicleData.Value.FloatValue.get -> float
+Telemetry.VehicleData.Value.FloatValue.set -> void
+Telemetry.VehicleData.Value.FollowDistanceValue.get -> Telemetry.VehicleData.FollowDistance
+Telemetry.VehicleData.Value.FollowDistanceValue.set -> void
+Telemetry.VehicleData.Value.ForwardCollisionSensitivityValue.get -> Telemetry.VehicleData.ForwardCollisionSensitivity
+Telemetry.VehicleData.Value.ForwardCollisionSensitivityValue.set -> void
+Telemetry.VehicleData.Value.GuestModeMobileAccessValue.get -> Telemetry.VehicleData.GuestModeMobileAccess
+Telemetry.VehicleData.Value.GuestModeMobileAccessValue.set -> void
+Telemetry.VehicleData.Value.HasAutomaticEmergencyBrakingStateValue.get -> bool
+Telemetry.VehicleData.Value.HasBmsStateValue.get -> bool
+Telemetry.VehicleData.Value.HasBooleanValue.get -> bool
+Telemetry.VehicleData.Value.HasBuckleStatusValue.get -> bool
+Telemetry.VehicleData.Value.HasCabinOverheatProtectionModeValue.get -> bool
+Telemetry.VehicleData.Value.HasCabinOverheatProtectionTemperatureLimitValue.get -> bool
+Telemetry.VehicleData.Value.HasCabinPortKeepOnValue.get -> bool
+Telemetry.VehicleData.Value.HasCableTypeValue.get -> bool
+Telemetry.VehicleData.Value.HasCarTypeValue.get -> bool
+Telemetry.VehicleData.Value.HasChargePortLatchValue.get -> bool
+Telemetry.VehicleData.Value.HasChargePortValue.get -> bool
+Telemetry.VehicleData.Value.HasChargeUnitPreferenceValue.get -> bool
+Telemetry.VehicleData.Value.HasChargingValue.get -> bool
+Telemetry.VehicleData.Value.HasClimateKeeperModeValue.get -> bool
+Telemetry.VehicleData.Value.HasDefrostModeValue.get -> bool
+Telemetry.VehicleData.Value.HasDetailedChargeStateValue.get -> bool
+Telemetry.VehicleData.Value.HasDisplayStateValue.get -> bool
+Telemetry.VehicleData.Value.HasDistanceUnitValue.get -> bool
+Telemetry.VehicleData.Value.HasDoubleValue.get -> bool
+Telemetry.VehicleData.Value.HasDriveInverterStateValue.get -> bool
+Telemetry.VehicleData.Value.HasFastChargerValue.get -> bool
+Telemetry.VehicleData.Value.HasFloatValue.get -> bool
+Telemetry.VehicleData.Value.HasFollowDistanceValue.get -> bool
+Telemetry.VehicleData.Value.HasForwardCollisionSensitivityValue.get -> bool
+Telemetry.VehicleData.Value.HasGuestModeMobileAccessValue.get -> bool
+Telemetry.VehicleData.Value.HasHvacAutoModeValue.get -> bool
+Telemetry.VehicleData.Value.HasHvacPowerValue.get -> bool
+Telemetry.VehicleData.Value.HasHvilStatusValue.get -> bool
+Telemetry.VehicleData.Value.HasIntValue.get -> bool
+Telemetry.VehicleData.Value.HasInvalid.get -> bool
+Telemetry.VehicleData.Value.HasLaneAssistLevelValue.get -> bool
+Telemetry.VehicleData.Value.HasLongValue.get -> bool
+Telemetry.VehicleData.Value.HasMediaStatusValue.get -> bool
+Telemetry.VehicleData.Value.HasPowershareStateValue.get -> bool
+Telemetry.VehicleData.Value.HasPowershareStopReasonValue.get -> bool
+Telemetry.VehicleData.Value.HasPowershareTypeValue.get -> bool
+Telemetry.VehicleData.Value.HasPowerTransferStatusValue.get -> bool
+Telemetry.VehicleData.Value.HasPressureUnitValue.get -> bool
+Telemetry.VehicleData.Value.HasScheduledChargingModeValue.get -> bool
+Telemetry.VehicleData.Value.HasSeatFoldPositionValue.get -> bool
+Telemetry.VehicleData.Value.HasSentryModeStateValue.get -> bool
+Telemetry.VehicleData.Value.HasShiftStateValue.get -> bool
+Telemetry.VehicleData.Value.HasSpeedAssistLevelValue.get -> bool
+Telemetry.VehicleData.Value.HasStringValue.get -> bool
+Telemetry.VehicleData.Value.HasSunroofInstalledStateValue.get -> bool
+Telemetry.VehicleData.Value.HasTemperatureUnitValue.get -> bool
+Telemetry.VehicleData.Value.HasTonneauPositionValue.get -> bool
+Telemetry.VehicleData.Value.HasTonneauTentModeValue.get -> bool
+Telemetry.VehicleData.Value.HasTractorAirStatusValue.get -> bool
+Telemetry.VehicleData.Value.HasTrailerAirStatusValue.get -> bool
+Telemetry.VehicleData.Value.HasTurnSignalStateValue.get -> bool
+Telemetry.VehicleData.Value.HasWindowStateValue.get -> bool
+Telemetry.VehicleData.Value.HvacAutoModeValue.get -> Telemetry.VehicleData.HvacAutoModeState
+Telemetry.VehicleData.Value.HvacAutoModeValue.set -> void
+Telemetry.VehicleData.Value.HvacPowerValue.get -> Telemetry.VehicleData.HvacPowerState
+Telemetry.VehicleData.Value.HvacPowerValue.set -> void
+Telemetry.VehicleData.Value.HvilStatusValue.get -> Telemetry.VehicleData.HvilStatus
+Telemetry.VehicleData.Value.HvilStatusValue.set -> void
+Telemetry.VehicleData.Value.IntValue.get -> int
+Telemetry.VehicleData.Value.IntValue.set -> void
+Telemetry.VehicleData.Value.Invalid.get -> bool
+Telemetry.VehicleData.Value.Invalid.set -> void
+Telemetry.VehicleData.Value.LaneAssistLevelValue.get -> Telemetry.VehicleData.LaneAssistLevel
+Telemetry.VehicleData.Value.LaneAssistLevelValue.set -> void
+~Telemetry.VehicleData.Value.LocationValue.get -> Telemetry.VehicleData.LocationValue
+~Telemetry.VehicleData.Value.LocationValue.set -> void
+Telemetry.VehicleData.Value.LongValue.get -> long
+Telemetry.VehicleData.Value.LongValue.set -> void
+Telemetry.VehicleData.Value.MediaStatusValue.get -> Telemetry.VehicleData.MediaStatus
+Telemetry.VehicleData.Value.MediaStatusValue.set -> void
+~Telemetry.VehicleData.Value.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleData.Value.MergeFrom(Telemetry.VehicleData.Value other) -> void
+Telemetry.VehicleData.Value.PowershareStateValue.get -> Telemetry.VehicleData.PowershareState
+Telemetry.VehicleData.Value.PowershareStateValue.set -> void
+Telemetry.VehicleData.Value.PowershareStopReasonValue.get -> Telemetry.VehicleData.PowershareStopReasonStatus
+Telemetry.VehicleData.Value.PowershareStopReasonValue.set -> void
+Telemetry.VehicleData.Value.PowershareTypeValue.get -> Telemetry.VehicleData.PowershareTypeStatus
+Telemetry.VehicleData.Value.PowershareTypeValue.set -> void
+Telemetry.VehicleData.Value.PowerTransferStatusValue.get -> Telemetry.VehicleData.PowerTransferStatusValue
+Telemetry.VehicleData.Value.PowerTransferStatusValue.set -> void
+Telemetry.VehicleData.Value.PressureUnitValue.get -> Telemetry.VehicleData.PressureUnit
+Telemetry.VehicleData.Value.PressureUnitValue.set -> void
+Telemetry.VehicleData.Value.ScheduledChargingModeValue.get -> Telemetry.VehicleData.ScheduledChargingModeValue
+Telemetry.VehicleData.Value.ScheduledChargingModeValue.set -> void
+Telemetry.VehicleData.Value.SeatFoldPositionValue.get -> Telemetry.VehicleData.SeatFoldPosition
+Telemetry.VehicleData.Value.SeatFoldPositionValue.set -> void
+Telemetry.VehicleData.Value.SentryModeStateValue.get -> Telemetry.VehicleData.SentryModeState
+Telemetry.VehicleData.Value.SentryModeStateValue.set -> void
+Telemetry.VehicleData.Value.ShiftStateValue.get -> Telemetry.VehicleData.ShiftState
+Telemetry.VehicleData.Value.ShiftStateValue.set -> void
+Telemetry.VehicleData.Value.SpeedAssistLevelValue.get -> Telemetry.VehicleData.SpeedAssistLevel
+Telemetry.VehicleData.Value.SpeedAssistLevelValue.set -> void
+~Telemetry.VehicleData.Value.StringValue.get -> string
+~Telemetry.VehicleData.Value.StringValue.set -> void
+Telemetry.VehicleData.Value.SunroofInstalledStateValue.get -> Telemetry.VehicleData.SunroofInstalledState
+Telemetry.VehicleData.Value.SunroofInstalledStateValue.set -> void
+Telemetry.VehicleData.Value.TemperatureUnitValue.get -> Telemetry.VehicleData.TemperatureUnit
+Telemetry.VehicleData.Value.TemperatureUnitValue.set -> void
+~Telemetry.VehicleData.Value.TimeValue.get -> Telemetry.VehicleData.Time
+~Telemetry.VehicleData.Value.TimeValue.set -> void
+~Telemetry.VehicleData.Value.TireLocationValue.get -> Telemetry.VehicleData.TireLocation
+~Telemetry.VehicleData.Value.TireLocationValue.set -> void
+Telemetry.VehicleData.Value.TonneauPositionValue.get -> Telemetry.VehicleData.TonneauPositionState
+Telemetry.VehicleData.Value.TonneauPositionValue.set -> void
+Telemetry.VehicleData.Value.TonneauTentModeValue.get -> Telemetry.VehicleData.TonneauTentModeState
+Telemetry.VehicleData.Value.TonneauTentModeValue.set -> void
+Telemetry.VehicleData.Value.TractorAirStatusValue.get -> Telemetry.VehicleData.TractorAirStatus
+Telemetry.VehicleData.Value.TractorAirStatusValue.set -> void
+Telemetry.VehicleData.Value.TrailerAirStatusValue.get -> Telemetry.VehicleData.TrailerAirStatus
+Telemetry.VehicleData.Value.TrailerAirStatusValue.set -> void
+Telemetry.VehicleData.Value.TurnSignalStateValue.get -> Telemetry.VehicleData.TurnSignalState
+Telemetry.VehicleData.Value.TurnSignalStateValue.set -> void
+Telemetry.VehicleData.Value.Value() -> void
+~Telemetry.VehicleData.Value.Value(Telemetry.VehicleData.Value other) -> void
+Telemetry.VehicleData.Value.ValueCase.get -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.AutomaticEmergencyBrakingStateValue = 60 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.BmsStateValue = 15 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.BooleanValue = 6 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.BuckleStatusValue = 16 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.CabinOverheatProtectionModeValue = 34 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.CabinOverheatProtectionTemperatureLimitValue = 35 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.CabinPortKeepOnValue = 55 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.CableTypeValue = 41 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.CarTypeValue = 17 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ChargePortLatchValue = 19 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ChargePortValue = 18 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ChargeUnitPreferenceValue = 51 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ChargingValue = 8 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ClimateKeeperModeValue = 37 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.DefrostModeValue = 36 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.DetailedChargeStateValue = 32 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.DisplayStateValue = 47 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.DistanceUnitValue = 48 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.DoorValue = 21 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.DoubleValue = 5 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.DriveInverterStateValue = 22 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.FastChargerValue = 40 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.FloatValue = 4 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.FollowDistanceValue = 27 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ForwardCollisionSensitivityValue = 28 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.GuestModeMobileAccessValue = 29 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.HvacAutoModeValue = 33 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.HvacPowerValue = 38 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.HvilStatusValue = 23 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.IntValue = 2 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.Invalid = 10 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.LaneAssistLevelValue = 11 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.LocationValue = 7 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.LongValue = 3 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.MediaStatusValue = 53 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.None = 0 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.PowershareStateValue = 45 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.PowershareStopReasonValue = 46 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.PowershareTypeValue = 44 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.PowerTransferStatusValue = 57 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.PressureUnitValue = 50 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ScheduledChargingModeValue = 12 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.SeatFoldPositionValue = 25 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.SentryModeStateValue = 13 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.ShiftStateValue = 9 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.SpeedAssistLevelValue = 14 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.StringValue = 1 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.SunroofInstalledStateValue = 54 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TemperatureUnitValue = 49 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TimeValue = 31 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TireLocationValue = 39 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TonneauPositionValue = 43 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TonneauTentModeValue = 42 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TractorAirStatusValue = 26 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TrailerAirStatusValue = 30 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.TurnSignalStateValue = 52 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.ValueOneofCase.WindowStateValue = 24 -> Telemetry.VehicleData.Value.ValueOneofCase
+Telemetry.VehicleData.Value.WindowStateValue.get -> Telemetry.VehicleData.WindowState
+Telemetry.VehicleData.Value.WindowStateValue.set -> void
+~Telemetry.VehicleData.Value.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleData.VehicleDataReflection
+Telemetry.VehicleData.WindowState
+Telemetry.VehicleData.WindowState.Closed = 1 -> Telemetry.VehicleData.WindowState
+Telemetry.VehicleData.WindowState.Opened = 3 -> Telemetry.VehicleData.WindowState
+Telemetry.VehicleData.WindowState.PartiallyOpen = 2 -> Telemetry.VehicleData.WindowState
+Telemetry.VehicleData.WindowState.Unknown = 0 -> Telemetry.VehicleData.WindowState
+Telemetry.VehicleError.VehicleError
+~Telemetry.VehicleError.VehicleError.Body.get -> string
+~Telemetry.VehicleError.VehicleError.Body.set -> void
+Telemetry.VehicleError.VehicleError.CalculateSize() -> int
+~Telemetry.VehicleError.VehicleError.Clone() -> Telemetry.VehicleError.VehicleError
+~Telemetry.VehicleError.VehicleError.CreatedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleError.VehicleError.CreatedAt.set -> void
+~Telemetry.VehicleError.VehicleError.Equals(Telemetry.VehicleError.VehicleError other) -> bool
+~Telemetry.VehicleError.VehicleError.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleError.VehicleError.MergeFrom(Telemetry.VehicleError.VehicleError other) -> void
+~Telemetry.VehicleError.VehicleError.Name.get -> string
+~Telemetry.VehicleError.VehicleError.Name.set -> void
+~Telemetry.VehicleError.VehicleError.Tags.get -> Google.Protobuf.Collections.MapField<string, string>
+Telemetry.VehicleError.VehicleError.VehicleError() -> void
+~Telemetry.VehicleError.VehicleError.VehicleError(Telemetry.VehicleError.VehicleError other) -> void
+~Telemetry.VehicleError.VehicleError.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleError.VehicleErrorReflection
+Telemetry.VehicleError.VehicleErrors
+Telemetry.VehicleError.VehicleErrors.CalculateSize() -> int
+~Telemetry.VehicleError.VehicleErrors.Clone() -> Telemetry.VehicleError.VehicleErrors
+~Telemetry.VehicleError.VehicleErrors.CreatedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleError.VehicleErrors.CreatedAt.set -> void
+~Telemetry.VehicleError.VehicleErrors.Equals(Telemetry.VehicleError.VehicleErrors other) -> bool
+~Telemetry.VehicleError.VehicleErrors.Errors.get -> Google.Protobuf.Collections.RepeatedField<Telemetry.VehicleError.VehicleError>
+~Telemetry.VehicleError.VehicleErrors.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleError.VehicleErrors.MergeFrom(Telemetry.VehicleError.VehicleErrors other) -> void
+Telemetry.VehicleError.VehicleErrors.VehicleErrors() -> void
+~Telemetry.VehicleError.VehicleErrors.VehicleErrors(Telemetry.VehicleError.VehicleErrors other) -> void
+~Telemetry.VehicleError.VehicleErrors.Vin.get -> string
+~Telemetry.VehicleError.VehicleErrors.Vin.set -> void
+~Telemetry.VehicleError.VehicleErrors.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleMetrics.Metric
+Telemetry.VehicleMetrics.Metric.CalculateSize() -> int
+~Telemetry.VehicleMetrics.Metric.Clone() -> Telemetry.VehicleMetrics.Metric
+~Telemetry.VehicleMetrics.Metric.Equals(Telemetry.VehicleMetrics.Metric other) -> bool
+~Telemetry.VehicleMetrics.Metric.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleMetrics.Metric.MergeFrom(Telemetry.VehicleMetrics.Metric other) -> void
+Telemetry.VehicleMetrics.Metric.Metric() -> void
+~Telemetry.VehicleMetrics.Metric.Metric(Telemetry.VehicleMetrics.Metric other) -> void
+~Telemetry.VehicleMetrics.Metric.Name.get -> string
+~Telemetry.VehicleMetrics.Metric.Name.set -> void
+~Telemetry.VehicleMetrics.Metric.Tags.get -> Google.Protobuf.Collections.MapField<string, string>
+Telemetry.VehicleMetrics.Metric.Value.get -> double
+Telemetry.VehicleMetrics.Metric.Value.set -> void
+~Telemetry.VehicleMetrics.Metric.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Telemetry.VehicleMetrics.VehicleMetricReflection
+Telemetry.VehicleMetrics.VehicleMetrics
+Telemetry.VehicleMetrics.VehicleMetrics.CalculateSize() -> int
+~Telemetry.VehicleMetrics.VehicleMetrics.Clone() -> Telemetry.VehicleMetrics.VehicleMetrics
+~Telemetry.VehicleMetrics.VehicleMetrics.CreatedAt.get -> Google.Protobuf.WellKnownTypes.Timestamp
+~Telemetry.VehicleMetrics.VehicleMetrics.CreatedAt.set -> void
+~Telemetry.VehicleMetrics.VehicleMetrics.Equals(Telemetry.VehicleMetrics.VehicleMetrics other) -> bool
+~Telemetry.VehicleMetrics.VehicleMetrics.MergeFrom(Google.Protobuf.CodedInputStream input) -> void
+~Telemetry.VehicleMetrics.VehicleMetrics.MergeFrom(Telemetry.VehicleMetrics.VehicleMetrics other) -> void
+~Telemetry.VehicleMetrics.VehicleMetrics.Metrics.get -> Google.Protobuf.Collections.RepeatedField<Telemetry.VehicleMetrics.Metric>
+Telemetry.VehicleMetrics.VehicleMetrics.VehicleMetrics() -> void
+~Telemetry.VehicleMetrics.VehicleMetrics.VehicleMetrics(Telemetry.VehicleMetrics.VehicleMetrics other) -> void
+~Telemetry.VehicleMetrics.VehicleMetrics.Vin.get -> string
+~Telemetry.VehicleMetrics.VehicleMetrics.Vin.set -> void
+~Telemetry.VehicleMetrics.VehicleMetrics.WriteTo(Google.Protobuf.CodedOutputStream output) -> void
+Tesla.Telemetry.Crypto.TeslaSchnorr
+Tesla.Telemetry.FleetTelemetryConfig
+Tesla.Telemetry.FleetTelemetryConfig.AlertTypes.get -> System.Collections.Generic.IList<string!>!
+Tesla.Telemetry.FleetTelemetryConfig.AlertTypes.set -> void
+Tesla.Telemetry.FleetTelemetryConfig.Ca.get -> string!
+Tesla.Telemetry.FleetTelemetryConfig.Ca.set -> void
+Tesla.Telemetry.FleetTelemetryConfig.DeliveryPolicy.get -> string?
+Tesla.Telemetry.FleetTelemetryConfig.DeliveryPolicy.set -> void
+Tesla.Telemetry.FleetTelemetryConfig.Fields.get -> System.Collections.Generic.IDictionary<string!, Tesla.Telemetry.FleetTelemetryFieldOptions!>!
+Tesla.Telemetry.FleetTelemetryConfig.Fields.set -> void
+Tesla.Telemetry.FleetTelemetryConfig.FleetTelemetryConfig() -> void
+Tesla.Telemetry.FleetTelemetryConfig.Hostname.get -> string!
+Tesla.Telemetry.FleetTelemetryConfig.Hostname.set -> void
+Tesla.Telemetry.FleetTelemetryConfig.Port.get -> int
+Tesla.Telemetry.FleetTelemetryConfig.Port.set -> void
+Tesla.Telemetry.FleetTelemetryConfig.PreferTyped.get -> bool?
+Tesla.Telemetry.FleetTelemetryConfig.PreferTyped.set -> void
+Tesla.Telemetry.FleetTelemetryConfigBuilder
+Tesla.Telemetry.FleetTelemetryConfigBuilder.AddField(string! fieldName, int intervalSeconds) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.AddField(string! fieldName, Tesla.Telemetry.FleetTelemetryFieldOptions! options) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.AddField(Telemetry.VehicleData.Field field, int intervalSeconds) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.AddField(Telemetry.VehicleData.Field field, Tesla.Telemetry.FleetTelemetryFieldOptions! options) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.Build() -> Tesla.Telemetry.FleetTelemetryConfig!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.BuildJson() -> System.Text.Json.JsonElement
+Tesla.Telemetry.FleetTelemetryConfigBuilder.FleetTelemetryConfigBuilder() -> void
+Tesla.Telemetry.FleetTelemetryConfigBuilder.WithAlertTypes(params string![]! alertTypes) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.WithCertificateAuthority(string! caPem) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.WithDeliveryPolicy(string! deliveryPolicy) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.WithHostname(string! hostname) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.WithPort(int port) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryConfigBuilder.WithPreferTyped(bool preferTyped) -> Tesla.Telemetry.FleetTelemetryConfigBuilder!
+Tesla.Telemetry.FleetTelemetryFieldOptions
+Tesla.Telemetry.FleetTelemetryFieldOptions.FleetTelemetryFieldOptions() -> void
+Tesla.Telemetry.FleetTelemetryFieldOptions.IncludeFields.get -> System.Collections.Generic.IList<string!>!
+Tesla.Telemetry.FleetTelemetryFieldOptions.IncludeFields.set -> void
+Tesla.Telemetry.FleetTelemetryFieldOptions.IntervalSeconds.get -> int
+Tesla.Telemetry.FleetTelemetryFieldOptions.IntervalSeconds.set -> void
+Tesla.Telemetry.FleetTelemetryFieldOptions.MinimumDelta.get -> double?
+Tesla.Telemetry.FleetTelemetryFieldOptions.MinimumDelta.set -> void
+Tesla.Telemetry.FleetTelemetryFieldOptions.ResendIntervalSeconds.get -> int?
+Tesla.Telemetry.FleetTelemetryFieldOptions.ResendIntervalSeconds.set -> void
+Tesla.Telemetry.FleetTelemetryJwsSigner
+Tesla.Telemetry.FleetTelemetryRecord
+Tesla.Telemetry.FleetTelemetryRecord.Alerts.get -> Telemetry.VehicleAlerts.VehicleAlerts?
+Tesla.Telemetry.FleetTelemetryRecord.Alerts.init -> void
+Tesla.Telemetry.FleetTelemetryRecord.Connectivity.get -> Telemetry.VehicleConnectivity.VehicleConnectivity?
+Tesla.Telemetry.FleetTelemetryRecord.Connectivity.init -> void
+Tesla.Telemetry.FleetTelemetryRecord.Errors.get -> Telemetry.VehicleError.VehicleErrors?
+Tesla.Telemetry.FleetTelemetryRecord.Errors.init -> void
+Tesla.Telemetry.FleetTelemetryRecord.FleetTelemetryRecord() -> void
+Tesla.Telemetry.FleetTelemetryRecord.Kind.get -> Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecord.Kind.init -> void
+Tesla.Telemetry.FleetTelemetryRecord.Metrics.get -> Telemetry.VehicleMetrics.VehicleMetrics?
+Tesla.Telemetry.FleetTelemetryRecord.Metrics.init -> void
+Tesla.Telemetry.FleetTelemetryRecord.VehicleData.get -> Telemetry.VehicleData.Payload?
+Tesla.Telemetry.FleetTelemetryRecord.VehicleData.init -> void
+Tesla.Telemetry.FleetTelemetryRecord.Vin.get -> string?
+Tesla.Telemetry.FleetTelemetryRecord.Vin.init -> void
+Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecordKind.Alerts = 2 -> Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecordKind.Connectivity = 4 -> Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecordKind.Errors = 3 -> Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecordKind.Metrics = 5 -> Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecordKind.Unknown = 0 -> Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecordKind.VehicleData = 1 -> Tesla.Telemetry.FleetTelemetryRecordKind
+Tesla.Telemetry.FleetTelemetryRecordParser
+Tesla.Telemetry.IVehiclePrivateKey
+Tesla.Telemetry.IVehiclePrivateKey.ExportPublicKey() -> byte[]!
+Tesla.Telemetry.IVehiclePrivateKey.SignSchnorr(System.ReadOnlySpan<byte> message) -> byte[]!
+Tesla.Telemetry.PemVehiclePrivateKey
+Tesla.Telemetry.PemVehiclePrivateKey.Dispose() -> void
+Tesla.Telemetry.PemVehiclePrivateKey.ExportPublicKey() -> byte[]!
+Tesla.Telemetry.PemVehiclePrivateKey.ExportPublicKeyPem() -> string!
+Tesla.Telemetry.PemVehiclePrivateKey.SignSchnorr(System.ReadOnlySpan<byte> message) -> byte[]!
