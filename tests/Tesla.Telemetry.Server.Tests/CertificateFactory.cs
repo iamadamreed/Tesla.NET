@@ -81,7 +81,7 @@ internal static class CertificateFactory
     {
         X509KeyStorageFlags flags = OperatingSystem.IsWindows()
             ? X509KeyStorageFlags.Exportable | X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.PersistKeySet
-            : X509KeyStorageFlags.Exportable | X509KeyStorageFlags.EphemeralKeySet;
+            : X509KeyStorageFlags.Exportable;
         return X509CertificateLoader.LoadPkcs12(issued.Certificate.Export(X509ContentType.Pkcs12), password: null, flags);
     }
 

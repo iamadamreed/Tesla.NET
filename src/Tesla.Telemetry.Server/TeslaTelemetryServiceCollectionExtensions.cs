@@ -111,7 +111,7 @@ public static class TeslaTelemetryServiceCollectionExtensions
         using X509Certificate2 pem = X509Certificate2.CreateFromPemFile(certificatePath, keyPath);
         X509KeyStorageFlags flags = OperatingSystem.IsWindows()
             ? X509KeyStorageFlags.Exportable | X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.PersistKeySet
-            : X509KeyStorageFlags.Exportable | X509KeyStorageFlags.EphemeralKeySet;
+            : X509KeyStorageFlags.Exportable;
         return X509CertificateLoader.LoadPkcs12(pem.Export(X509ContentType.Pkcs12), password: null, flags);
     }
 }

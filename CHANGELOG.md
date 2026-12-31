@@ -18,4 +18,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Telemetry config GET now reads `key_paired` and documents that `synced` can be true while `config` is null.
 - The sample receiver Dockerfile now publishes `net10.0` only, so the .NET 10 SDK image can build the multi-targeted libraries.
 - `AddTeslaTelemetryServer` no longer throws when JSON Lines output is enabled.
-- Direct mTLS certificate loading works with Windows Schannel.
+- Direct mTLS certificate loading works with Windows Schannel and macOS key storage.
