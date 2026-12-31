@@ -29,4 +29,4 @@ The Schnorr implementation is a C# port of `teslamotors/vehicle-command` `intern
 
 Topics: `V`, `alerts`, `errors`, `connectivity`, `metrics`.
 
-The SDK does not host the fleet-telemetry server. Run Tesla's server and feed its output records to the parser.
+`Tesla.Telemetry.Server` can host the vehicle WebSocket. See [07 · Telemetry Server](07-telemetry-server.md). Tesla's Go server remains a valid alternative; feed its output records to the parser.

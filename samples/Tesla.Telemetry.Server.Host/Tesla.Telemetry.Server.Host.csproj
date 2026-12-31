@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <Description>Minimal host for the Tesla.NET Fleet Telemetry receiver.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Tesla.Telemetry.Server/Tesla.Telemetry.Server.csproj" />
+  </ItemGroup>
+</Project>

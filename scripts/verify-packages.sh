@@ -21,8 +21,8 @@ expected_ids = sorted(
     p.name for p in (repo_root / "src").iterdir() if p.is_dir() and (p / f"{p.name}.csproj").is_file()
 )
 
-if len(expected_ids) != 6:
-    print(f"ERROR: Expected 6 library projects under src/, found {len(expected_ids)}.", file=sys.stderr)
+if len(expected_ids) != 7:
+    print(f"ERROR: Expected 7 library projects under src/, found {len(expected_ids)}.", file=sys.stderr)
     sys.exit(1)
 
 if not pkg_dir.is_dir():
@@ -38,10 +38,12 @@ if len(nupkgs) != len(expected_ids):
 if len(snupkgs) != len(expected_ids):
     errors.append(f"Expected {len(expected_ids)} .snupkg files, found {len(snupkgs)}.")
 
+package_ids_longest_first = sorted(expected_ids, key=len, reverse=True)
+
 nupkg_by_id: dict[str, Path] = {}
 for path in nupkgs:
     matched_id = None
-    for pkg_id in expected_ids:
+    for pkg_id in package_ids_longest_first:
         prefix = f"{pkg_id}."
         if path.name.startswith(prefix):
             matched_id = pkg_id
@@ -58,7 +60,7 @@ for path in nupkgs:
 snupkg_by_id: dict[str, Path] = {}
 for path in snupkgs:
     matched_id = None
-    for pkg_id in expected_ids:
+    for pkg_id in package_ids_longest_first:
         prefix = f"{pkg_id}."
         if path.name.startswith(prefix):
             matched_id = pkg_id
@@ -87,6 +89,9 @@ for pkg_id in expected_ids:
         ]
         if pkg_id == "Tesla.Telemetry":
             required_nupkg.append("protos/vehicle_data.proto")
+        if pkg_id == "Tesla.Telemetry.Server":
+            required_nupkg.append("ca/prod_ca.crt")
+            required_nupkg.append("ca/eng_ca.crt")
         for req in required_nupkg:
             if req not in names:
                 errors.append(f"{nupkg_by_id[pkg_id].name} missing '{req}'")

@@ -14,7 +14,7 @@
 Tesla.NET talks to Tesla's official Fleet API auth, partner, vehicle-list, and Fleet Telemetry contracts from one modular .NET API.
 
 - **OAuth that matches Tesla.** Authorization code with PKCE, `offline_access` refresh, and partner client-credentials tokens. Secrets stay in configuration.
-- **Telemetry without polling.** Official protobufs, a typed config builder, a parser for fleet-telemetry JSON/proto records, and Tesla.SS256 JWS signing for `fleet_telemetry_config`.
+- **Telemetry without polling.** Official protobufs, a typed config builder, a parser for fleet-telemetry JSON/proto records, Tesla.SS256 JWS signing for `fleet_telemetry_config`, and a self-hosted receiver with `TunnelClientCert`, `TunnelPayload`, and `DirectMtls`.
 - **Narrow REST.** Partner register and public-key lookup, vehicle list, telemetry config create/get/delete, and telemetry errors. The SDK does not expose `vehicle_data` or `wake_up`.
 - **Safe defaults.** Read-only scopes are the preset. The SDK never polls `vehicle_data` or wakes a car for you.
 - **Feel at home in .NET.** `net10.0;net11.0`, `AddTesla()`, `TimeProvider`, source-generated JSON, and NativeAOT smoke coverage for Abstractions, Auth, and Fleet API.
@@ -128,6 +128,7 @@ Install only what you need. Dependencies point inward.
 | **1 · Building blocks** | `Tesla.Auth` | PKCE authorize URL, code exchange, refresh, partner tokens, token stores |
 | | `Tesla.FleetApi` | Narrow typed REST client and 408/412/421/429 error mapping |
 | | `Tesla.Telemetry` | Official protobufs, config builder, record parser, Tesla.SS256 JWS signing |
+| | `Tesla.Telemetry.Server` | Self-hosted Fleet Telemetry receiver for Direct mTLS or cloudflared |
 | **2 · Add-ons** | `Tesla.Extensions.DependencyInjection` | `AddTesla()` |
 | | `Tesla.Testing` | Fake HTTP handler and recorded fixtures |
 
@@ -140,6 +141,7 @@ Install only what you need. Dependencies point inward.
 | [03 · Auth](docs/03-authentication.md) | PKCE, refresh, partner tokens, regions |
 | [04 · Fleet API](docs/04-fleet-api.md) | Endpoints, errors, and safety |
 | [06 · Fleet Telemetry](docs/06-fleet-telemetry.md) | Protobufs, config fields, JWS signing, record parsing |
+| [07 · Telemetry Server](docs/07-telemetry-server.md) | Receiver modes, Cloudflare Tunnel setups, and Compose deploy |
 | [09 · Developer tooling](docs/09-dev-tooling-and-best-practices.md) | Build, test, and packaging conventions |
 | [Changelog](CHANGELOG.md) | Release summaries |
 
@@ -149,6 +151,8 @@ Install only what you need. Dependencies point inward.
 dotnet run --project samples/Tesla.Sample.Cli -f net11.0
 dotnet test --solution Tesla.slnx -c Release
 ```
+
+To run the self-hosted receiver behind cloudflared, follow [samples/Tesla.Telemetry.Server.Host/README.md](samples/Tesla.Telemetry.Server.Host/README.md).
 
 ## Contributing and license
 

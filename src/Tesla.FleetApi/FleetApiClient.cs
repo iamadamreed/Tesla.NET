@@ -147,23 +147,23 @@ public sealed partial class FleetApiClient : IFleetApiClient
     /// <inheritdoc />
     public async Task<IReadOnlyList<FleetTelemetryError>> GetFleetTelemetryErrorsAsync(Vin vin, CancellationToken cancellationToken = default)
     {
-        FleetApiEnvelope<List<FleetTelemetryError>> envelope = await SendAsync(
+        FleetApiEnvelope<FleetTelemetryErrorsResponse> envelope = await SendAsync(
             HttpMethod.Get,
             $"/api/1/vehicles/{vin.Value}/fleet_telemetry_errors",
-            FleetApiJsonContext.Default.FleetApiEnvelopeListFleetTelemetryError,
+            FleetApiJsonContext.Default.FleetApiEnvelopeFleetTelemetryErrorsResponse,
             cancellationToken).ConfigureAwait(false);
-        return envelope.Response ?? [];
+        return envelope.Response?.FleetTelemetryErrors ?? [];
     }
 
     /// <inheritdoc />
     public async Task<IReadOnlyList<FleetTelemetryError>> GetPartnerFleetTelemetryErrorsAsync(CancellationToken cancellationToken = default)
     {
-        FleetApiEnvelope<List<FleetTelemetryError>> envelope = await SendAsync(
+        FleetApiEnvelope<FleetTelemetryErrorsResponse> envelope = await SendAsync(
             HttpMethod.Get,
             "/api/1/partner_accounts/fleet_telemetry_errors",
-            FleetApiJsonContext.Default.FleetApiEnvelopeListFleetTelemetryError,
+            FleetApiJsonContext.Default.FleetApiEnvelopeFleetTelemetryErrorsResponse,
             cancellationToken).ConfigureAwait(false);
-        return envelope.Response ?? [];
+        return envelope.Response?.FleetTelemetryErrors ?? [];
     }
 
     private Uri Combine(string path) => new(_options.ResolvedBaseUrl + path);

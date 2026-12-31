@@ -13,6 +13,7 @@ public sealed class ProjectGraphTests
         ["Tesla.Auth"] = ["Tesla.Abstractions"],
         ["Tesla.FleetApi"] = ["Tesla.Abstractions"],
         ["Tesla.Telemetry"] = ["Tesla.Abstractions"],
+        ["Tesla.Telemetry.Server"] = ["Tesla.Abstractions", "Tesla.Telemetry"],
         ["Tesla.Extensions.DependencyInjection"] = ["Tesla.Abstractions", "Tesla.Auth", "Tesla.FleetApi"],
         ["Tesla.Testing"] = ["Tesla.Abstractions", "Tesla.Auth", "Tesla.FleetApi"],
     };

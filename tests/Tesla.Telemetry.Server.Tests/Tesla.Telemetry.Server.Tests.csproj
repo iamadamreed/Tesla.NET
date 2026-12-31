@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CA5359;MA0039</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Tesla.Abstractions/Tesla.Abstractions.csproj" />
+    <ProjectReference Include="../../src/Tesla.Telemetry/Tesla.Telemetry.csproj" />
+    <ProjectReference Include="../../src/Tesla.Telemetry.Server/Tesla.Telemetry.Server.csproj" />
+  </ItemGroup>
+</Project>
