@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>Typed Tesla Fleet API client for partner registration, vehicle listing, and Fleet Telemetry configuration.</Description>
-    <PackageTags>tesla;fleet-api;vehicles;telemetry</PackageTags>
+    <Description>Typed Tesla Fleet API client for partner registration, read-only REST endpoints, and Fleet Telemetry configuration.</Description>
+    <PackageTags>tesla;fleet-api;vehicles;telemetry;energy;charging</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

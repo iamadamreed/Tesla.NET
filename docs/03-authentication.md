@@ -15,7 +15,7 @@ Tesla's published third-party token page documents the authorization-code parame
 
 ## Partner tokens
 
-`GetPartnerTokenAsync` uses `grant_type=client_credentials`. Partner tokens are required for `POST /api/1/partner_accounts` and `GET /api/1/partner_accounts/public_key`.
+`GetPartnerTokenAsync` uses `grant_type=client_credentials`. Partner tokens are required for `POST /api/1/partner_accounts`, `GET /api/1/partner_accounts/public_key`, partner telemetry-error reads, `GET /api/1/vehicles/{vin}/specs`, and `GET /api/1/vehicles/{vin}/data_report`.
 
 ## Regions
 

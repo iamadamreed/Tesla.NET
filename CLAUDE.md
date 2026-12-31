@@ -18,7 +18,7 @@ Standing engineering rules for contributors and coding agents working in **Tesla
 - `Tesla.Abstractions` has zero HTTP and zero protobuf dependencies.
 - `Tesla.Auth`, `Tesla.FleetApi`, and `Tesla.Telemetry` reference only Abstractions.
 - `Tesla.Telemetry.Server` references Abstractions and Telemetry. It is the self-hosted Fleet Telemetry receiver.
-- `AddTesla()` registers auth, token storage, and the narrow Fleet API client. Telemetry config building and JWS signing live in `Tesla.Telemetry`.
+- `AddTesla()` registers auth, token storage, and the Fleet API client. Telemetry config building and JWS signing live in `Tesla.Telemetry`.
 
 ## 4. Safety
 

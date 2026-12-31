@@ -14,7 +14,7 @@ public static class TeslaSafety
     /// Human-readable warning that applications must not poll <c>vehicle_data</c>.
     /// </summary>
     public const string VehicleDataPollingWarning =
-        "Never poll GET /api/1/vehicles/{vin}/vehicle_data on a timer. Each call is a live, billable request to the vehicle and can keep it awake. Use Fleet Telemetry for ongoing data. Tesla.NET does not expose vehicle_data or wake_up.";
+        "Never poll GET /api/1/vehicles/{vin}/vehicle_data on a timer. Each call is a live, billable request to the vehicle and can keep it awake. Use Fleet Telemetry for ongoing data. Tesla.NET never sends wake_up.";
 
     /// <summary>
     /// Tesla recommends refreshing tokens that expire within this window.

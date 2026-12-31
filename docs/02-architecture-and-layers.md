@@ -8,7 +8,7 @@ Tesla.NET/
 ├── src/
 │   ├── Tesla.Abstractions/                  # Ring 0: contracts, VIN, errors, scopes
 │   ├── Tesla.Auth/                          # Ring 1: OAuth, PKCE, token stores
-│   ├── Tesla.FleetApi/                      # Ring 1: narrow typed REST client
+│   ├── Tesla.FleetApi/                      # Ring 1: typed REST client
 │   ├── Tesla.Telemetry/                     # Ring 1: protobufs, config builder, parser, JWS signing
 │   ├── Tesla.Telemetry.Server/              # Self-hosted Fleet Telemetry receiver
 │   ├── Tesla.Extensions.DependencyInjection/# Ring 2: AddTesla()
@@ -24,7 +24,7 @@ Tesla.NET/
 
 - `Tesla.Abstractions` references no other Tesla package and no Google.Protobuf.
 - `Tesla.Auth`, `Tesla.FleetApi`, and `Tesla.Telemetry` reference only Abstractions.
-- `Tesla.Extensions.DependencyInjection` registers auth, token storage, and the narrow Fleet API client.
+- `Tesla.Extensions.DependencyInjection` registers auth, token storage, and the Fleet API client.
 - `Tesla.Telemetry` owns protobuf generation and telemetry-config signing.
 - `Tesla.Telemetry.Server` references Abstractions and Telemetry and hosts the vehicle WebSocket.
 
