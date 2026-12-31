@@ -35,4 +35,5 @@ Thumbs.db
 !**/Fixtures/**/*.pem
 .env
 .env.*
+!.env.example
 tokens.json

@@ -1,0 +1,38 @@
+services:
+  tesla-telemetry:
+    build:
+      context: ../..
+      dockerfile: samples/Tesla.Telemetry.Server.Host/Dockerfile
+    restart: unless-stopped
+    environment:
+      TESLA_TELEMETRY_MODE: TunnelClientCert
+      TESLA_TELEMETRY_LISTEN_ADDRESS: 0.0.0.0
+      TESLA_TELEMETRY_PORT: 8080
+      TESLA_TELEMETRY_ALLOW_NON_LOOPBACK: "true"
+      TESLA_TELEMETRY_JSONL_DIR: /data/jsonl
+      TESLA_TELEMETRY_SHARED_SECRET: ${TESLA_TELEMETRY_SHARED_SECRET}
+      TESLA_TELEMETRY_ALLOWED_VINS: ${TESLA_TELEMETRY_ALLOWED_VINS:-}
+    volumes:
+      - telemetry-jsonl:/data/jsonl
+    networks:
+      - telemetry
+    expose:
+      - "8080"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file:
+      - .env
+    networks:
+      - telemetry
+    depends_on:
+      - tesla-telemetry
+
+networks:
+  telemetry:
+    driver: bridge
+
+volumes:
+  telemetry-jsonl:

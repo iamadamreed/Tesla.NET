@@ -1,0 +1,11 @@
+.git
+.github
+artifacts
+**/bin
+**/obj
+TestResults
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.user

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Self-hosted Tesla Fleet Telemetry receiver with TunnelClientCert, TunnelPayload, and DirectMtls authentication.</Description>
+    <PackageTags>tesla;fleet-telemetry;websocket;mtls;cloudflare</PackageTags>
+    <IsAotCompatible>false</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Tesla.Abstractions/Tesla.Abstractions.csproj" />
+    <ProjectReference Include="../Tesla.Telemetry/Tesla.Telemetry.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Ca/prod_ca.crt" />
+    <EmbeddedResource Include="Ca/eng_ca.crt" />
+    <None Include="Ca/*.crt" Pack="true" PackagePath="ca/" />
+  </ItemGroup>
+</Project>

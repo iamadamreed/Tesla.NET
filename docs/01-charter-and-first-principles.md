@@ -25,7 +25,7 @@ Tesla publishes Fleet API over HTTPS and Fleet Telemetry as protobuf streams. .N
 ## 3. Non-goals
 
 - Publishing NuGet packages from this change
-- Hosting a web app or fleet-telemetry server
+- Hosting a public web app. The optional `Tesla.Telemetry.Server` package is a self-hosted receiver, not a hosted Tesla.NET service.
 - Polling `vehicle_data` or auto-waking vehicles
 - A general vehicle_data client, products/user endpoints, or Vehicle Command Protocol sessions
 - Claiming live-car verification for Tesla.SS256 telemetry-config signing

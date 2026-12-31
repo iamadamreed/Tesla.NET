@@ -4,17 +4,20 @@
     <Project Path="src/Tesla.Auth/Tesla.Auth.csproj" />
     <Project Path="src/Tesla.FleetApi/Tesla.FleetApi.csproj" />
     <Project Path="src/Tesla.Telemetry/Tesla.Telemetry.csproj" />
+    <Project Path="src/Tesla.Telemetry.Server/Tesla.Telemetry.Server.csproj" />
     <Project Path="src/Tesla.Extensions.DependencyInjection/Tesla.Extensions.DependencyInjection.csproj" />
     <Project Path="src/Tesla.Testing/Tesla.Testing.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Tesla.AotSmoke/Tesla.AotSmoke.csproj" />
     <Project Path="samples/Tesla.Sample.Cli/Tesla.Sample.Cli.csproj" />
+    <Project Path="samples/Tesla.Telemetry.Server.Host/Tesla.Telemetry.Server.Host.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Tesla.Architecture.Tests/Tesla.Architecture.Tests.csproj" />
     <Project Path="tests/Tesla.Auth.Tests/Tesla.Auth.Tests.csproj" />
     <Project Path="tests/Tesla.FleetApi.Tests/Tesla.FleetApi.Tests.csproj" />
     <Project Path="tests/Tesla.Telemetry.Tests/Tesla.Telemetry.Tests.csproj" />
+    <Project Path="tests/Tesla.Telemetry.Server.Tests/Tesla.Telemetry.Server.Tests.csproj" />
   </Folder>
 </Solution>
