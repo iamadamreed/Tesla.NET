@@ -8,6 +8,22 @@ namespace Tesla.FleetApi.Models;
 /// </summary>
 public sealed class FleetTelemetryError
 {
+    /// <summary>Gets or sets when Tesla recorded the error.</summary>
+    public string? CreatedAt { get; set; }
+
+    /// <summary>Gets or sets the published error name.</summary>
+    public string? ErrorName { get; set; }
+
+    /// <summary>Gets or sets the telemetry hostname associated with the error.</summary>
+    public string? Hostname { get; set; }
+
+    /// <summary>Gets or sets the telemetry port associated with the error.</summary>
+    public int? Port { get; set; }
+
+    /// <summary>Gets or sets the Tesla transaction identifier.</summary>
+    [JsonPropertyName("txID")]
+    public string? TxID { get; set; }
+
     /// <summary>Gets or sets the error name.</summary>
     public string? Name { get; set; }
 

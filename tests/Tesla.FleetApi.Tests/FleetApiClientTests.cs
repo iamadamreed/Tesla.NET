@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Tesla.Abstractions.Errors;
 using Tesla.Abstractions.Identifiers;
@@ -116,40 +117,85 @@ public sealed class FleetApiClientTests
     }
 
     [Test]
-    public async Task Partner_Public_Key_Reads_Domain_Query()
+    public async Task Partner_Public_Key_Reads_Live_Hex_And_Name()
     {
+        (string hex, string pem) = CreatePartnerKeyPair();
         FakeHttpMessageHandler handler = new FakeHttpMessageHandler()
-            .EnqueueJson(HttpStatusCode.OK, """{"response":{"public_key":"-----BEGIN PUBLIC KEY-----","account_name":"Example"}}""");
+            .EnqueueJson(HttpStatusCode.OK, "{\"response\":{\"public_key\":\"" + hex + "\",\"name\":\"Example App\"}}");
         FleetApiClient client = CreateClient(handler);
 
         PartnerPublicKeyResponse key = await client.GetPartnerPublicKeyAsync("example.com").ConfigureAwait(false);
-        await Assert.That(key.PublicKey).Contains("BEGIN PUBLIC KEY");
+        await Assert.That(key.PublicKey).IsEqualTo(hex);
+        await Assert.That(key.Name).IsEqualTo("Example App");
+        await Assert.That(key.ToSubjectPublicKeyInfoPem()).IsEqualTo(pem);
         await Assert.That(handler.Requests[0].RequestUri!.Query).Contains("domain=example.com");
+    }
+
+    [Test]
+    public async Task Partner_Public_Key_Helper_Rejects_Invalid_Hex()
+    {
+        await Assert.That(() => TeslaPartnerPublicKey.ToSubjectPublicKeyInfoPem("abcd"))
+            .Throws<TeslaException>();
+    }
+
+    [Test]
+    public async Task Telemetry_Config_Get_Reads_Live_Null_Config()
+    {
+        FakeHttpMessageHandler handler = new FakeHttpMessageHandler()
+            .EnqueueJson(HttpStatusCode.OK, """{"response":{"synced":true,"config":null,"limit_reached":false,"key_paired":false}}""");
+        FleetApiClient client = CreateClient(handler);
+
+        FleetTelemetryConfigGetResponse config = await client.GetFleetTelemetryConfigAsync(SampleVin).ConfigureAwait(false);
+        await Assert.That(config.Synced).IsTrue();
+        await Assert.That(config.LimitReached).IsFalse();
+        await Assert.That(config.KeyPaired).IsFalse();
+        await Assert.That(config.Config is null || config.Config.Value.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined).IsTrue();
     }
 
     [Test]
     public async Task Telemetry_Config_Get_Delete_And_Errors()
     {
         FakeHttpMessageHandler handler = new FakeHttpMessageHandler()
-            .EnqueueJson(HttpStatusCode.OK, """{"response":{"synced":true,"limit_reached":false}}""")
+            .EnqueueJson(HttpStatusCode.OK, """{"response":{"synced":true,"config":null,"limit_reached":false,"key_paired":false}}""")
             .EnqueueJson(HttpStatusCode.OK, """{"response":{}}""")
-            .EnqueueJson(HttpStatusCode.OK, """{"response":[{"name":"config_error","error":"missing key","vin":"5YJ3E1EA0KF000001"}]}""")
-            .EnqueueJson(HttpStatusCode.OK, """{"response":[{"name":"partner_error","error":"delivery failed"}]}""");
+            .EnqueueJson(HttpStatusCode.OK, """{"response":{"fleet_telemetry_errors":[]}}""")
+            .EnqueueJson(HttpStatusCode.OK, """{"response":{"fleet_telemetry_errors":[]}}""");
         FleetApiClient client = CreateClient(handler);
 
         FleetTelemetryConfigGetResponse config = await client.GetFleetTelemetryConfigAsync(SampleVin).ConfigureAwait(false);
         await Assert.That(config.Synced).IsTrue();
+        await Assert.That(config.KeyPaired).IsFalse();
 
         await client.DeleteFleetTelemetryConfigAsync(SampleVin).ConfigureAwait(false);
         await Assert.That(handler.Requests[1].Method).IsEqualTo(HttpMethod.Delete);
 
         IReadOnlyList<FleetTelemetryError> vehicleErrors = await client.GetFleetTelemetryErrorsAsync(SampleVin).ConfigureAwait(false);
-        await Assert.That(vehicleErrors.Count).IsEqualTo(1);
-        await Assert.That(vehicleErrors[0].Name).IsEqualTo("config_error");
+        await Assert.That(vehicleErrors.Count).IsEqualTo(0);
 
         IReadOnlyList<FleetTelemetryError> partnerErrors = await client.GetPartnerFleetTelemetryErrorsAsync().ConfigureAwait(false);
-        await Assert.That(partnerErrors.Count).IsEqualTo(1);
+        await Assert.That(partnerErrors.Count).IsEqualTo(0);
         await Assert.That(handler.Requests[3].RequestUri!.AbsolutePath).IsEqualTo("/api/1/partner_accounts/fleet_telemetry_errors");
+    }
+
+    [Test]
+    public async Task Telemetry_Errors_Read_Published_Fields()
+    {
+        FakeHttpMessageHandler handler = new FakeHttpMessageHandler()
+            .EnqueueJson(
+                HttpStatusCode.OK,
+                """{"response":{"fleet_telemetry_errors":[{"created_at":"2026-12-30T00:00:00Z","error_name":"config_error","hostname":"telemetry.example.com","port":443,"txID":"tx-1","name":"config_error","error":"missing key","vin":"5YJ3E1EA0KF000001"}]}}""");
+        FleetApiClient client = CreateClient(handler);
+
+        IReadOnlyList<FleetTelemetryError> errors = await client.GetFleetTelemetryErrorsAsync(SampleVin).ConfigureAwait(false);
+        await Assert.That(errors.Count).IsEqualTo(1);
+        await Assert.That(errors[0].CreatedAt).IsEqualTo("2026-12-30T00:00:00Z");
+        await Assert.That(errors[0].ErrorName).IsEqualTo("config_error");
+        await Assert.That(errors[0].Hostname).IsEqualTo("telemetry.example.com");
+        await Assert.That(errors[0].Port).IsEqualTo(443);
+        await Assert.That(errors[0].TxID).IsEqualTo("tx-1");
+        await Assert.That(errors[0].Name).IsEqualTo("config_error");
+        await Assert.That(errors[0].Error).IsEqualTo("missing key");
+        await Assert.That(errors[0].Vin).IsEqualTo(SampleVin.Value);
     }
 
     [Test]
@@ -217,4 +263,15 @@ public sealed class FleetApiClientTests
             new HttpClient(handler),
             new StaticAccessTokenProvider("user-access-token"),
             new FleetApiOptions());
+
+    private static (string Hex, string Pem) CreatePartnerKeyPair()
+    {
+        using ECDsa ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        ECParameters parameters = ecdsa.ExportParameters(includePrivateParameters: false);
+        byte[] point = new byte[65];
+        point[0] = 0x04;
+        parameters.Q.X!.CopyTo(point, 1);
+        parameters.Q.Y!.CopyTo(point, 33);
+        return (Convert.ToHexString(point).ToLowerInvariant(), ecdsa.ExportSubjectPublicKeyInfoPem());
+    }
 }

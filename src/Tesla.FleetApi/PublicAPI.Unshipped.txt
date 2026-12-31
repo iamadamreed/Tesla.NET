@@ -61,6 +61,8 @@ Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.Config.set -> void
 Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
 Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.ExtensionData.set -> void
 Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.FleetTelemetryConfigGetResponse() -> void
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.KeyPaired.get -> bool?
+Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.KeyPaired.set -> void
 Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.LimitReached.get -> bool?
 Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.LimitReached.set -> void
 Tesla.FleetApi.Models.FleetTelemetryConfigGetResponse.Synced.get -> bool?
@@ -72,15 +74,31 @@ Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.Token.set -> void
 Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.Vins.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Tesla.FleetApi.Models.FleetTelemetryConfigJwsRequest.Vins.set -> void
 Tesla.FleetApi.Models.FleetTelemetryError
+Tesla.FleetApi.Models.FleetTelemetryError.CreatedAt.get -> string?
+Tesla.FleetApi.Models.FleetTelemetryError.CreatedAt.set -> void
 Tesla.FleetApi.Models.FleetTelemetryError.Error.get -> string?
 Tesla.FleetApi.Models.FleetTelemetryError.Error.set -> void
+Tesla.FleetApi.Models.FleetTelemetryError.ErrorName.get -> string?
+Tesla.FleetApi.Models.FleetTelemetryError.ErrorName.set -> void
 Tesla.FleetApi.Models.FleetTelemetryError.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
 Tesla.FleetApi.Models.FleetTelemetryError.ExtensionData.set -> void
 Tesla.FleetApi.Models.FleetTelemetryError.FleetTelemetryError() -> void
+Tesla.FleetApi.Models.FleetTelemetryError.Hostname.get -> string?
+Tesla.FleetApi.Models.FleetTelemetryError.Hostname.set -> void
 Tesla.FleetApi.Models.FleetTelemetryError.Name.get -> string?
 Tesla.FleetApi.Models.FleetTelemetryError.Name.set -> void
+Tesla.FleetApi.Models.FleetTelemetryError.Port.get -> int?
+Tesla.FleetApi.Models.FleetTelemetryError.Port.set -> void
+Tesla.FleetApi.Models.FleetTelemetryError.TxID.get -> string?
+Tesla.FleetApi.Models.FleetTelemetryError.TxID.set -> void
 Tesla.FleetApi.Models.FleetTelemetryError.Vin.get -> string?
 Tesla.FleetApi.Models.FleetTelemetryError.Vin.set -> void
+Tesla.FleetApi.Models.FleetTelemetryErrorsResponse
+Tesla.FleetApi.Models.FleetTelemetryErrorsResponse.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.FleetTelemetryErrorsResponse.ExtensionData.set -> void
+Tesla.FleetApi.Models.FleetTelemetryErrorsResponse.FleetTelemetryErrors.get -> System.Collections.Generic.IReadOnlyList<Tesla.FleetApi.Models.FleetTelemetryError!>?
+Tesla.FleetApi.Models.FleetTelemetryErrorsResponse.FleetTelemetryErrors.set -> void
+Tesla.FleetApi.Models.FleetTelemetryErrorsResponse.FleetTelemetryErrorsResponse() -> void
 Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles
 Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
 Tesla.FleetApi.Models.FleetTelemetrySkippedVehicles.ExtensionData.set -> void
@@ -98,17 +116,20 @@ Tesla.FleetApi.Models.GranularAccess.GranularAccess() -> void
 Tesla.FleetApi.Models.GranularAccess.HidePrivate.get -> bool
 Tesla.FleetApi.Models.GranularAccess.HidePrivate.set -> void
 Tesla.FleetApi.Models.PartnerPublicKeyResponse
-Tesla.FleetApi.Models.PartnerPublicKeyResponse.AccountName.get -> string?
-Tesla.FleetApi.Models.PartnerPublicKeyResponse.AccountName.set -> void
 Tesla.FleetApi.Models.PartnerPublicKeyResponse.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
 Tesla.FleetApi.Models.PartnerPublicKeyResponse.ExtensionData.set -> void
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.Name.get -> string?
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.Name.set -> void
 Tesla.FleetApi.Models.PartnerPublicKeyResponse.PartnerPublicKeyResponse() -> void
 Tesla.FleetApi.Models.PartnerPublicKeyResponse.PublicKey.get -> string?
 Tesla.FleetApi.Models.PartnerPublicKeyResponse.PublicKey.set -> void
+Tesla.FleetApi.Models.PartnerPublicKeyResponse.ToSubjectPublicKeyInfoPem() -> string?
 Tesla.FleetApi.Models.PartnerRegisterRequest
 Tesla.FleetApi.Models.PartnerRegisterRequest.Domain.get -> string!
 Tesla.FleetApi.Models.PartnerRegisterRequest.Domain.set -> void
 Tesla.FleetApi.Models.PartnerRegisterRequest.PartnerRegisterRequest() -> void
+Tesla.FleetApi.Models.TeslaPartnerPublicKey
+static Tesla.FleetApi.Models.TeslaPartnerPublicKey.ToSubjectPublicKeyInfoPem(string! hexUncompressedPoint) -> string!
 Tesla.FleetApi.Models.VehicleSummary
 Tesla.FleetApi.Models.VehicleSummary.AccessType.get -> string?
 Tesla.FleetApi.Models.VehicleSummary.AccessType.set -> void
