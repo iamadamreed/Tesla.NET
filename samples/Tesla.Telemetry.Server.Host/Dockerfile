@@ -2,8 +2,14 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY . .
+# Libraries stay multi-targeted for NuGet. The .NET 10 SDK image cannot restore net11.0,
+# so the container publish is limited to net10.0.
 RUN dotnet publish samples/Tesla.Telemetry.Server.Host/Tesla.Telemetry.Server.Host.csproj \
-    -c Release -f net10.0 -r linux-x64 --self-contained false \
+    -c Release \
+    -f net10.0 \
+    -p:TargetFrameworks=net10.0 \
+    -r linux-x64 \
+    --self-contained false \
     -o /out
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0

@@ -194,8 +194,9 @@ public sealed class TeslaTelemetryServerTests
         }).ConfigureAwait(false);
         try
         {
+            using X509Certificate2 clientCertificate = CertificateFactory.LoadForTls(vehicle);
             using ClientWebSocket socket = new();
-            socket.Options.ClientCertificates.Add(vehicle.Certificate);
+            socket.Options.ClientCertificates.Add(clientCertificate);
             socket.Options.RemoteCertificateValidationCallback = (_, certificate, _, _) =>
                 certificate is not null &&
                 string.Equals(certificate.GetCertHashString(), server.Certificate.GetCertHashString(), StringComparison.OrdinalIgnoreCase);
@@ -242,11 +243,12 @@ public sealed class TeslaTelemetryServerTests
         }).ConfigureAwait(false);
         try
         {
+            using X509Certificate2 clientCertificate = CertificateFactory.LoadForTls(vehicle);
             using HttpClientHandler handler = new()
             {
                 ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator,
             };
-            handler.ClientCertificates.Add(vehicle.Certificate);
+            handler.ClientCertificates.Add(clientCertificate);
             using HttpClient client = new(handler);
             HttpResponseMessage response = await client.GetAsync(host.BaseAddress + "/").ConfigureAwait(false);
             await Assert.That((int)response.StatusCode).IsEqualTo((int)HttpStatusCode.Unauthorized);

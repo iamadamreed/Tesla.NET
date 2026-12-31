@@ -117,6 +117,19 @@ jobs:
           path: artifacts/binlogs/*.binlog
           if-no-files-found: ignore
 
+  sample-docker-build:
+    name: Sample Docker Build (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Build telemetry receiver image
+        run: docker build -f samples/Tesla.Telemetry.Server.Host/Dockerfile -t tesla-telemetry-server:ci .
+
   native-aot-smoke:
     name: NativeAOT Smoke (ubuntu-24.04)
     runs-on: ubuntu-24.04

@@ -23,7 +23,7 @@ To write JSON Lines to a host directory instead, replace the named volume with a
 docker compose up -d --build
 ```
 
-The receiver binds `0.0.0.0` only inside the compose network. No host ports are published, so only `cloudflared` on that network can reach it.
+The receiver binds `0.0.0.0` only inside the compose network. No host ports are published, so only `cloudflared` on that network can reach it. The Dockerfile builds with the .NET 10 SDK image and publishes `net10.0` only; the libraries remain multi-targeted for NuGet.
 
 7. After the hostname is live, check certificate forwarding:
 

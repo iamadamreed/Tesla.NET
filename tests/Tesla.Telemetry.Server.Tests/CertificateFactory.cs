@@ -1,3 +1,4 @@
+using System.Net;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
@@ -66,9 +67,22 @@ internal static class CertificateFactory
         request.CertificateExtensions.Add(new X509BasicConstraintsExtension(false, false, 0, true));
         request.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature | X509KeyUsageFlags.KeyEncipherment, true));
         request.CertificateExtensions.Add(new X509EnhancedKeyUsageExtension([new Oid("1.3.6.1.5.5.7.3.1")], false));
+        SubjectAlternativeNameBuilder san = new();
+        san.AddDnsName("localhost");
+        san.AddDnsName("telemetry.example.com");
+        san.AddIpAddress(IPAddress.Loopback);
+        request.CertificateExtensions.Add(san.Build());
         DateTimeOffset now = DateTimeOffset.UtcNow;
         X509Certificate2 certificate = request.CreateSelfSigned(now.AddDays(-1), now.AddYears(1));
         return new IssuedCertificate(certificate, key);
+    }
+
+    public static X509Certificate2 LoadForTls(IssuedCertificate issued)
+    {
+        X509KeyStorageFlags flags = OperatingSystem.IsWindows()
+            ? X509KeyStorageFlags.Exportable | X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.PersistKeySet
+            : X509KeyStorageFlags.Exportable | X509KeyStorageFlags.EphemeralKeySet;
+        return X509CertificateLoader.LoadPkcs12(issued.Certificate.Export(X509ContentType.Pkcs12), password: null, flags);
     }
 
     public static string ToRfc9440(X509Certificate2 certificate) =>

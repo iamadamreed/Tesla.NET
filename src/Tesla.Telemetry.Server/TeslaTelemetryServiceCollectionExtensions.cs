@@ -39,13 +39,7 @@ public static class TeslaTelemetryServiceCollectionExtensions
             return new VehicleCertificateValidator(bundle, sp.GetRequiredService<TimeProvider>());
         });
         services.TryAddSingleton<TelemetrySanityChecker>();
-        services.TryAddSingleton<ChannelTelemetrySink>();
-        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, ChannelTelemetrySink>(static sp => sp.GetRequiredService<ChannelTelemetrySink>()));
-        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, LoggingTelemetrySink>());
-        if (!string.IsNullOrWhiteSpace(options.JsonLinesDirectory))
-        {
-            services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink>(_ => new JsonLinesFileTelemetrySink(options.JsonLinesDirectory)));
-        }
+        RegisterDefaultSinks(services, options);
 
         services.TryAddSingleton(static sp => new TeslaTelemetryServer(
             sp.GetRequiredService<TeslaTelemetryServerOptions>(),
@@ -77,7 +71,7 @@ public static class TeslaTelemetryServiceCollectionExtensions
 
         if (options.Mode == TeslaTelemetryAuthMode.DirectMtls)
         {
-            X509Certificate2 serverCertificate = X509Certificate2.CreateFromPemFile(options.ServerCertificatePath!, options.ServerCertificateKeyPath!);
+            X509Certificate2 serverCertificate = LoadServerCertificate(options.ServerCertificatePath!, options.ServerCertificateKeyPath!);
             kestrel.Listen(address, options.Port, listen =>
             {
                 listen.UseHttps(serverCertificate, https =>
@@ -90,5 +84,34 @@ public static class TeslaTelemetryServiceCollectionExtensions
         }
 
         kestrel.Listen(address, options.Port);
+    }
+
+    private static void RegisterDefaultSinks(IServiceCollection services, TeslaTelemetryServerOptions options)
+    {
+        services.TryAddSingleton<ChannelTelemetrySink>();
+        services.TryAddSingleton<LoggingTelemetrySink>();
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, ChannelTelemetrySink>(
+            static sp => sp.GetRequiredService<ChannelTelemetrySink>()));
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, LoggingTelemetrySink>(
+            static sp => sp.GetRequiredService<LoggingTelemetrySink>()));
+
+        if (string.IsNullOrWhiteSpace(options.JsonLinesDirectory))
+        {
+            return;
+        }
+
+        string directory = options.JsonLinesDirectory;
+        services.TryAddSingleton(_ => new JsonLinesFileTelemetrySink(directory));
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, JsonLinesFileTelemetrySink>(
+            static sp => sp.GetRequiredService<JsonLinesFileTelemetrySink>()));
+    }
+
+    private static X509Certificate2 LoadServerCertificate(string certificatePath, string keyPath)
+    {
+        using X509Certificate2 pem = X509Certificate2.CreateFromPemFile(certificatePath, keyPath);
+        X509KeyStorageFlags flags = OperatingSystem.IsWindows()
+            ? X509KeyStorageFlags.Exportable | X509KeyStorageFlags.UserKeySet | X509KeyStorageFlags.PersistKeySet
+            : X509KeyStorageFlags.Exportable | X509KeyStorageFlags.EphemeralKeySet;
+        return X509CertificateLoader.LoadPkcs12(pem.Export(X509ContentType.Pkcs12), password: null, flags);
     }
 }
