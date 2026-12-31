@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Initial modular SDK for Tesla OAuth, a narrow Fleet API client, Fleet Telemetry protobufs and parsing, Tesla.SS256 telemetry-config signing, DI, tests, and a credential-free sample CLI.
 - `Tesla.Telemetry.Server` self-hosted Fleet Telemetry receiver with `TunnelClientCert`, `TunnelPayload`, and `DirectMtls`, plus a Docker Compose sample for cloudflared.
+- Read-only Fleet API REST coverage for user, vehicle, charging, energy, vehicle-management, and partner error-VIN endpoints, with typed models, paging helpers, and PDF invoice streams. Vehicle commands and `wake_up` remain out of scope.
 
 ### Fixed
 

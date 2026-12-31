@@ -166,7 +166,92 @@ public sealed partial class FleetApiClient : IFleetApiClient
         return envelope.Response?.FleetTelemetryErrors ?? [];
     }
 
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<string>> GetPartnerFleetTelemetryErrorVinsAsync(CancellationToken cancellationToken = default)
+    {
+        FleetApiEnvelope<JsonElement> envelope = await SendAsync(
+            HttpMethod.Get,
+            "/api/1/partner_accounts/fleet_telemetry_error_vins",
+            FleetApiJsonContext.Default.FleetApiEnvelopeJsonElement,
+            cancellationToken).ConfigureAwait(false);
+        return ReadVinList(envelope.Response);
+    }
+
     private Uri Combine(string path) => new(_options.ResolvedBaseUrl + path);
+
+    private async Task<T> GetResponseAsync<T>(
+        string path,
+        JsonTypeInfo<FleetApiEnvelope<T>> envelopeType,
+        CancellationToken cancellationToken)
+        where T : class, new()
+    {
+        FleetApiEnvelope<T> envelope = await SendAsync(HttpMethod.Get, path, envelopeType, cancellationToken).ConfigureAwait(false);
+        return envelope.Response ?? new T();
+    }
+
+    private async Task<IReadOnlyList<T>> GetListAsync<T>(
+        string path,
+        JsonTypeInfo<FleetApiEnvelope<List<T>>> envelopeType,
+        CancellationToken cancellationToken)
+        where T : class
+    {
+        FleetApiEnvelope<List<T>> envelope = await SendAsync(HttpMethod.Get, path, envelopeType, cancellationToken).ConfigureAwait(false);
+        return envelope.Response ?? [];
+    }
+
+    private async Task<bool> GetBoolAsync(string path, CancellationToken cancellationToken)
+    {
+        FleetApiEnvelope<bool> envelope = await SendAsync(
+            HttpMethod.Get,
+            path,
+            FleetApiJsonContext.Default.FleetApiEnvelopeBoolean,
+            cancellationToken).ConfigureAwait(false);
+        return envelope.Response;
+    }
+
+    private static List<string> ReadVinList(JsonElement response)
+    {
+        if (response.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null)
+        {
+            return [];
+        }
+
+        if (response.ValueKind == JsonValueKind.Array)
+        {
+            return ReadStringArray(response);
+        }
+
+        if (response.ValueKind != JsonValueKind.Object)
+        {
+            return [];
+        }
+
+        if (response.TryGetProperty("vins", out JsonElement vins) ||
+            response.TryGetProperty("fleet_telemetry_error_vins", out vins))
+        {
+            return vins.ValueKind == JsonValueKind.Array ? ReadStringArray(vins) : [];
+        }
+
+        return [];
+    }
+
+    private static List<string> ReadStringArray(JsonElement array)
+    {
+        List<string> values = [];
+        foreach (JsonElement item in array.EnumerateArray())
+        {
+            if (item.ValueKind == JsonValueKind.String)
+            {
+                string? value = item.GetString();
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    values.Add(value);
+                }
+            }
+        }
+
+        return values;
+    }
 
     private async Task<TEnvelope> SendAsync<TEnvelope>(
         HttpMethod method,
@@ -194,13 +279,38 @@ public sealed partial class FleetApiClient : IFleetApiClient
         return await SendCoreAsync(request, envelopeType, cancellationToken).ConfigureAwait(false);
     }
 
-    private async Task<HttpRequestMessage> CreateRequestAsync(HttpMethod method, string path, CancellationToken cancellationToken)
+    private async Task<HttpRequestMessage> CreateRequestAsync(
+        HttpMethod method,
+        string path,
+        CancellationToken cancellationToken,
+        string accept = "application/json")
     {
         HttpRequestMessage request = new(method, Combine(path));
-        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(accept));
         string token = await _tokenProvider.GetAccessTokenAsync(cancellationToken).ConfigureAwait(false);
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         return request;
+    }
+
+    private async Task<Stream> SendStreamAsync(string path, string accept, CancellationToken cancellationToken)
+    {
+        using HttpRequestMessage request = await CreateRequestAsync(HttpMethod.Get, path, cancellationToken, accept).ConfigureAwait(false);
+        if (_logger is not null)
+        {
+            LogFleetApiCall(_logger, request.Method.Method, request.RequestUri?.AbsolutePath);
+        }
+
+        using HttpResponseMessage response = await _httpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+        {
+            string body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+            throw FleetApiErrorMapper.Create(response.StatusCode, body, response.Headers);
+        }
+
+        MemoryStream stream = new();
+        await response.Content.CopyToAsync(stream, cancellationToken).ConfigureAwait(false);
+        stream.Position = 0;
+        return stream;
     }
 
     private async Task<TEnvelope> SendCoreAsync<TEnvelope>(

@@ -17,7 +17,7 @@ const Tesla.Abstractions.Regions.TeslaEndpoints.ChinaBaseUrl = "https://fleet-ap
 const Tesla.Abstractions.Regions.TeslaEndpoints.EuropeBaseUrl = "https://fleet-api.prd.eu.vn.cloud.tesla.com" -> string!
 const Tesla.Abstractions.Regions.TeslaEndpoints.NorthAmericaBaseUrl = "https://fleet-api.prd.na.vn.cloud.tesla.com" -> string!
 const Tesla.Abstractions.Regions.TeslaEndpoints.TokenEndpoint = "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token" -> string!
-const Tesla.Abstractions.Safety.TeslaSafety.VehicleDataPollingWarning = "Never poll GET /api/1/vehicles/{vin}/vehicle_data on a timer. Each call is a live, billable request to the vehicle and can keep it awake. Use Fleet Telemetry for ongoing data. Tesla.NET does not expose vehicle_data or wake_up." -> string!
+const Tesla.Abstractions.Safety.TeslaSafety.VehicleDataPollingWarning = "Never poll GET /api/1/vehicles/{vin}/vehicle_data on a timer. Each call is a live, billable request to the vehicle and can keep it awake. Use Fleet Telemetry for ongoing data. Tesla.NET never sends wake_up." -> string!
 override Tesla.Abstractions.Identifiers.Vin.GetHashCode() -> int
 override Tesla.Abstractions.Identifiers.Vin.ToString() -> string!
 override Tesla.Abstractions.Identifiers.VinJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Tesla.Abstractions.Identifiers.Vin
