@@ -39,6 +39,8 @@ Tesla.FleetApi.Models.FleetApiEnvelope<T>.ErrorDescription.set -> void
 Tesla.FleetApi.Models.FleetApiEnvelope<T>.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
 Tesla.FleetApi.Models.FleetApiEnvelope<T>.ExtensionData.set -> void
 Tesla.FleetApi.Models.FleetApiEnvelope<T>.FleetApiEnvelope() -> void
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Messages.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<string!>!>?
+Tesla.FleetApi.Models.FleetApiEnvelope<T>.Messages.set -> void
 Tesla.FleetApi.Models.FleetApiEnvelope<T>.Response.get -> T?
 Tesla.FleetApi.Models.FleetApiEnvelope<T>.Response.set -> void
 Tesla.FleetApi.Models.FleetTelemetryConfigCreateRequest
@@ -115,6 +117,8 @@ Tesla.FleetApi.Models.GranularAccess
 Tesla.FleetApi.Models.GranularAccess.GranularAccess() -> void
 Tesla.FleetApi.Models.GranularAccess.HidePrivate.get -> bool
 Tesla.FleetApi.Models.GranularAccess.HidePrivate.set -> void
+Tesla.FleetApi.Models.GranularAccess.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
+Tesla.FleetApi.Models.GranularAccess.ExtensionData.set -> void
 Tesla.FleetApi.Models.PartnerPublicKeyResponse
 Tesla.FleetApi.Models.PartnerPublicKeyResponse.ExtensionData.get -> System.Collections.Generic.IDictionary<string!, System.Text.Json.JsonElement>?
 Tesla.FleetApi.Models.PartnerPublicKeyResponse.ExtensionData.set -> void
@@ -154,3 +158,17 @@ Tesla.FleetApi.Models.VehicleSummary.VehicleId.set -> void
 Tesla.FleetApi.Models.VehicleSummary.VehicleSummary() -> void
 Tesla.FleetApi.Models.VehicleSummary.Vin.get -> string?
 Tesla.FleetApi.Models.VehicleSummary.Vin.set -> void
+Tesla.FleetApi.Models.VehicleSummary.UserId.get -> long?
+Tesla.FleetApi.Models.VehicleSummary.UserId.set -> void
+Tesla.FleetApi.Models.VehicleSummary.Tokens.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Tesla.FleetApi.Models.VehicleSummary.Tokens.set -> void
+Tesla.FleetApi.Models.VehicleSummary.IdS.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.IdS.set -> void
+Tesla.FleetApi.Models.VehicleSummary.CalendarEnabled.get -> bool?
+Tesla.FleetApi.Models.VehicleSummary.CalendarEnabled.set -> void
+Tesla.FleetApi.Models.VehicleSummary.BackseatToken.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.BackseatToken.set -> void
+Tesla.FleetApi.Models.VehicleSummary.BackseatTokenUpdatedAt.get -> long?
+Tesla.FleetApi.Models.VehicleSummary.BackseatTokenUpdatedAt.set -> void
+Tesla.FleetApi.Models.VehicleSummary.OptionCodes.get -> string?
+Tesla.FleetApi.Models.VehicleSummary.OptionCodes.set -> void

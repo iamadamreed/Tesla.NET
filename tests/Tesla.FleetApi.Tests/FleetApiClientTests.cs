@@ -28,6 +28,12 @@ public sealed class FleetApiClientTests
         await Assert.That(vehicles.Count).IsEqualTo(1);
         await Assert.That(vehicles[0].Vin).IsEqualTo(SampleVin.Value);
         await Assert.That(vehicles[0].DisplayName).IsEqualTo("Roadster");
+        await Assert.That(vehicles[0].UserId).IsEqualTo(3003);
+        await Assert.That(vehicles[0].IdS).IsEqualTo("1001");
+        await Assert.That(vehicles[0].CalendarEnabled).IsTrue();
+        await Assert.That(vehicles[0].OptionCodes).IsEqualTo("ADPX2,RENA");
+        await Assert.That(vehicles[0].Tokens).IsNotNull();
+        await Assert.That(vehicles[0].Tokens!.Count).IsEqualTo(2);
         await Assert.That(handler.Requests[0].Headers.Authorization!.Parameter).IsEqualTo("user-access-token");
     }
 

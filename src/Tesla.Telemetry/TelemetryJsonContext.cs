@@ -7,7 +7,8 @@ namespace Tesla.Telemetry;
 /// </summary>
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
-    DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
+    DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    Converters = [typeof(FleetTelemetryFieldOptionsConverter)])]
 [JsonSerializable(typeof(FleetTelemetryConfig))]
 [JsonSerializable(typeof(FleetTelemetryFieldOptions))]
 [JsonSerializable(typeof(Dictionary<string, FleetTelemetryFieldOptions>))]

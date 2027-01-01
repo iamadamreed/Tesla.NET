@@ -1,8 +1,11 @@
+using System.Text.Json.Serialization;
+
 namespace Tesla.Telemetry;
 
 /// <summary>
 /// Per-field Fleet Telemetry streaming options.
 /// </summary>
+[JsonConverter(typeof(FleetTelemetryFieldOptionsConverter))]
 public sealed class FleetTelemetryFieldOptions
 {
     /// <summary>

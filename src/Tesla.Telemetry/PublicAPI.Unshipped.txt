@@ -1376,3 +1376,34 @@ Tesla.Telemetry.PemVehiclePrivateKey.Dispose() -> void
 Tesla.Telemetry.PemVehiclePrivateKey.ExportPublicKey() -> byte[]!
 Tesla.Telemetry.PemVehiclePrivateKey.ExportPublicKeyPem() -> string!
 Tesla.Telemetry.PemVehiclePrivateKey.SignSchnorr(System.ReadOnlySpan<byte> message) -> byte[]!
+Tesla.Telemetry.FleetTelemetryDecodedValue
+Tesla.Telemetry.FleetTelemetryDecodedValue.Field.get -> Telemetry.VehicleData.Field
+Tesla.Telemetry.FleetTelemetryDecodedValue.FleetTelemetryDecodedValue(Telemetry.VehicleData.Field field, Telemetry.VehicleData.Value.ValueOneofCase valueCase, object? typedValue, string? stringValue, bool invalid, bool unknownEnum, int? unknownEnumNumber) -> void
+Tesla.Telemetry.FleetTelemetryDecodedValue.Invalid.get -> bool
+Tesla.Telemetry.FleetTelemetryDecodedValue.StringValue.get -> string?
+Tesla.Telemetry.FleetTelemetryDecodedValue.TypedValue.get -> object?
+Tesla.Telemetry.FleetTelemetryDecodedValue.UnknownEnum.get -> bool
+Tesla.Telemetry.FleetTelemetryDecodedValue.UnknownEnumNumber.get -> int?
+Tesla.Telemetry.FleetTelemetryDecodedValue.ValueCase.get -> Telemetry.VehicleData.Value.ValueOneofCase
+Tesla.Telemetry.FleetTelemetryFieldCatalog
+const Tesla.Telemetry.FleetTelemetryFieldCatalog.UpstreamCommit = "fed2634bcbc4003b614195043deefe4858cf8c4d" -> string!
+static Tesla.Telemetry.FleetTelemetryFieldCatalog.All.get -> System.Collections.Generic.IReadOnlyList<Tesla.Telemetry.FleetTelemetryFieldInfo!>!
+static Tesla.Telemetry.FleetTelemetryFieldCatalog.Get(Telemetry.VehicleData.Field field) -> Tesla.Telemetry.FleetTelemetryFieldInfo!
+static Tesla.Telemetry.FleetTelemetryFieldCatalog.TryGet(Telemetry.VehicleData.Field field, out Tesla.Telemetry.FleetTelemetryFieldInfo! info) -> bool
+Tesla.Telemetry.FleetTelemetryFieldInfo
+Tesla.Telemetry.FleetTelemetryFieldInfo.AlwaysTyped.get -> bool
+Tesla.Telemetry.FleetTelemetryFieldInfo.DocumentedType.get -> string!
+Tesla.Telemetry.FleetTelemetryFieldInfo.ExpectedTypedOneof.get -> string!
+Tesla.Telemetry.FleetTelemetryFieldInfo.Field.get -> Telemetry.VehicleData.Field
+Tesla.Telemetry.FleetTelemetryFieldInfo.FleetTelemetryFieldInfo(Telemetry.VehicleData.Field field, int tag, string! protoName, string! documentedType, string! expectedTypedOneof, string! notes, bool streamable, bool requiresLocationScope, bool alwaysTyped) -> void
+Tesla.Telemetry.FleetTelemetryFieldInfo.Notes.get -> string!
+Tesla.Telemetry.FleetTelemetryFieldInfo.ProtoName.get -> string!
+Tesla.Telemetry.FleetTelemetryFieldInfo.RequiresLocationScope.get -> bool
+Tesla.Telemetry.FleetTelemetryFieldInfo.Streamable.get -> bool
+Tesla.Telemetry.FleetTelemetryFieldInfo.Tag.get -> int
+Tesla.Telemetry.FleetTelemetryFieldNames
+static Tesla.Telemetry.FleetTelemetryFieldNames.GetOfficialName(Telemetry.VehicleData.Field field) -> string!
+static Tesla.Telemetry.FleetTelemetryFieldNames.TryParse(string! fieldName, out Telemetry.VehicleData.Field field) -> bool
+Tesla.Telemetry.FleetTelemetryValueConverter
+static Tesla.Telemetry.FleetTelemetryValueConverter.Decode(Telemetry.VehicleData.Field field, Telemetry.VehicleData.Value? value) -> Tesla.Telemetry.FleetTelemetryDecodedValue!
+static Tesla.Telemetry.FleetTelemetryValueConverter.ToSinkValue(Tesla.Telemetry.FleetTelemetryDecodedValue! decoded) -> object?

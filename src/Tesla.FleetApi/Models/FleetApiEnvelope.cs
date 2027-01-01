@@ -21,6 +21,9 @@ public sealed class FleetApiEnvelope<T>
     /// <summary>Gets or sets pagination count when Tesla includes it.</summary>
     public int? Count { get; set; }
 
+    /// <summary>Gets or sets field-level validation messages from HTTP 422 responses.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<string>>? Messages { get; set; }
+
     /// <summary>Gets or sets extra envelope fields.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? ExtensionData { get; set; }

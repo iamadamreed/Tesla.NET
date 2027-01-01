@@ -44,9 +44,17 @@ public sealed class JsonLinesRecord
                                                              location.TryGetValue("longitude", out double longitude) =>
                 latitude.ToString(System.Globalization.CultureInfo.InvariantCulture) + "," +
                 longitude.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            IReadOnlyDictionary<string, bool> flags =>
+                string.Join(",", flags.Where(static pair => pair.Value).Select(static pair => pair.Key)),
+            IReadOnlyDictionary<string, int> numbers =>
+                string.Join(",", numbers.Select(static pair => pair.Key + "=" + pair.Value.ToString(System.Globalization.CultureInfo.InvariantCulture))),
+            IReadOnlyDictionary<string, string> strings =>
+                string.Join(",", strings.Select(static pair => pair.Key + "=" + pair.Value)),
+            IReadOnlyDictionary<string, object?> map =>
+                string.Join(";", map.Select(static pair => pair.Key + "=" + FormatField(pair.Value))),
             IFormattable formattable => formattable.ToString(null, System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty,
             System.Collections.IEnumerable enumerable when value is not string =>
-                string.Join(",", enumerable.Cast<object?>().Select(static item => item?.ToString() ?? string.Empty)),
+                string.Join("|", enumerable.Cast<object?>().Select(FormatField)),
             _ => value.ToString() ?? string.Empty,
         };
 }

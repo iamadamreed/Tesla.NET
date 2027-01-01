@@ -11,6 +11,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Initial modular SDK for Tesla OAuth, a narrow Fleet API client, Fleet Telemetry protobufs and parsing, Tesla.SS256 telemetry-config signing, DI, tests, and a credential-free sample CLI.
 - `Tesla.Telemetry.Server` self-hosted Fleet Telemetry receiver with `TunnelClientCert`, `TunnelPayload`, and `DirectMtls`, plus a Docker Compose sample for cloudflared.
 
+### Added
+
+- Forensic Fleet Telemetry field catalog, typed value converter, proto pin hashes, and `docs/data-model-audit.md`.
+
 ### Fixed
 
 - Fleet API telemetry-error responses now read the live `fleet_telemetry_errors` wrapper and published error fields.
@@ -19,3 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The sample receiver Dockerfile now publishes `net10.0` only, so the .NET 10 SDK image can build the multi-targeted libraries.
 - `AddTeslaTelemetryServer` no longer throws when JSON Lines output is enabled.
 - Direct mTLS certificate loading works with Windows Schannel and macOS key storage.
+- Telemetry sinks now decode every `Value` oneof, including enums and structured messages, and retain alert, error, connectivity, and metric fields.
+- Fleet Telemetry config JSON omits empty `include_fields` and validates Tesla include-field and Self-Driving delta rules.
+- Vehicle list models now expose `user_id`, `tokens`, `id_s`, `calendar_enabled`, backseat token fields, and `option_codes`.
+- Telemetry configuration and sink keys now use official protobuf field names such as `DCDCEnable` instead of rewritten C# identifiers.
