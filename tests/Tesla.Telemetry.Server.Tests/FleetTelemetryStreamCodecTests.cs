@@ -43,6 +43,8 @@ public sealed class FleetTelemetryStreamCodecTests
         await Assert.That(message.Topic).IsEqualTo("V");
         await Assert.That(message.SenderId).IsEqualTo("vehicle_device.5YJ3E1EA0KF000001");
         await Assert.That(message.DeviceId).IsEqualTo("5YJ3E1EA0KF000001");
+        await Assert.That(message.DeviceType).IsEqualTo("vehicle_device");
+        await Assert.That(message.DeliveredAtEpochMs).IsEqualTo(0UL);
         await Assert.That(message.CreatedAt).IsEqualTo(1700000000u);
         await Assert.That(Convert.ToHexString(message.Payload).ToLowerInvariant()).IsEqualTo("0a03010203");
         await Assert.That(System.Text.Encoding.UTF8.GetString(message.MessageId)).IsEqualTo("msg-1");

@@ -5,7 +5,6 @@ using Telemetry.VehicleConnectivity;
 using Telemetry.VehicleData;
 using Telemetry.VehicleError;
 using Telemetry.VehicleMetrics;
-using VehicleDataValue = Telemetry.VehicleData.Value;
 
 namespace Tesla.Telemetry.Server;
 
@@ -21,24 +20,45 @@ internal static class TelemetryRecordFactory
                 createdAt = ToOffset(parsed.VehicleData.CreatedAt);
                 foreach (Datum datum in parsed.VehicleData.Data)
                 {
-                    fields[datum.Key.ToString()] = ConvertValue(datum.Value);
+                    fields[FleetTelemetryFieldNames.GetOfficialName(datum.Key)] = FleetTelemetryValueConverter.ToSinkValue(
+                        FleetTelemetryValueConverter.Decode(datum.Key, datum.Value));
                 }
 
                 break;
             case FleetTelemetryRecordKind.Alerts when parsed.Alerts is not null:
                 createdAt = ToOffset(parsed.Alerts.CreatedAt);
-                fields["alerts"] = parsed.Alerts.Alerts.Select(static a => a.Name).ToArray();
+                fields["alerts"] = parsed.Alerts.Alerts.Select(static alert => new Dictionary<string, object?>(StringComparer.Ordinal)
+                {
+                    ["name"] = alert.Name,
+                    ["audiences"] = alert.Audiences.Select(static audience => audience.ToString()).ToArray(),
+                    ["started_at"] = ToOffset(alert.StartedAt),
+                    ["ended_at"] = ToOffset(alert.EndedAt),
+                }).ToArray();
                 break;
             case FleetTelemetryRecordKind.Errors when parsed.Errors is not null:
                 createdAt = ToOffset(parsed.Errors.CreatedAt);
-                fields["errors"] = parsed.Errors.Errors.Select(static e => e.Name).ToArray();
+                fields["errors"] = parsed.Errors.Errors.Select(static error => new Dictionary<string, object?>(StringComparer.Ordinal)
+                {
+                    ["name"] = error.Name,
+                    ["body"] = error.Body,
+                    ["created_at"] = ToOffset(error.CreatedAt),
+                    ["tags"] = error.Tags.ToDictionary(static pair => pair.Key, static pair => pair.Value, StringComparer.Ordinal),
+                }).ToArray();
                 break;
             case FleetTelemetryRecordKind.Connectivity when parsed.Connectivity is not null:
                 createdAt = ToOffset(parsed.Connectivity.CreatedAt);
                 fields["status"] = parsed.Connectivity.Status.ToString();
+                fields["connection_id"] = parsed.Connectivity.ConnectionId;
+                fields["network_interface"] = parsed.Connectivity.NetworkInterface;
                 break;
             case FleetTelemetryRecordKind.Metrics when parsed.Metrics is not null:
                 createdAt = ToOffset(parsed.Metrics.CreatedAt);
+                fields["metrics"] = parsed.Metrics.Metrics.Select(static metric => new Dictionary<string, object?>(StringComparer.Ordinal)
+                {
+                    ["name"] = metric.Name,
+                    ["value"] = metric.Value,
+                    ["tags"] = metric.Tags.ToDictionary(static pair => pair.Key, static pair => pair.Value, StringComparer.Ordinal),
+                }).ToArray();
                 break;
         }
 
@@ -56,29 +76,4 @@ internal static class TelemetryRecordFactory
 
     private static DateTimeOffset? ToOffset(Timestamp? timestamp) =>
         timestamp is null ? null : timestamp.ToDateTimeOffset();
-
-    private static object? ConvertValue(VehicleDataValue? value)
-    {
-        if (value is null)
-        {
-            return null;
-        }
-
-        return value.ValueCase switch
-        {
-            VehicleDataValue.ValueOneofCase.StringValue => value.StringValue,
-            VehicleDataValue.ValueOneofCase.IntValue => value.IntValue,
-            VehicleDataValue.ValueOneofCase.LongValue => value.LongValue,
-            VehicleDataValue.ValueOneofCase.FloatValue => value.FloatValue,
-            VehicleDataValue.ValueOneofCase.DoubleValue => value.DoubleValue,
-            VehicleDataValue.ValueOneofCase.BooleanValue => value.BooleanValue,
-            VehicleDataValue.ValueOneofCase.LocationValue => new Dictionary<string, double>(StringComparer.Ordinal)
-            {
-                ["latitude"] = value.LocationValue.Latitude,
-                ["longitude"] = value.LocationValue.Longitude,
-            },
-            VehicleDataValue.ValueOneofCase.Invalid => null,
-            _ => value.ToString(),
-        };
-    }
 }

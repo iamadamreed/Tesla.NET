@@ -12,7 +12,9 @@ Tesla.NET generates C# types from the official protobufs in [teslamotors/fleet-t
 - `prefer_typed` (ignored by vehicles after August 2025; data is always typed)
 - `alert_types`
 
-Location fields require the `vehicle_location` scope.
+Location fields require the `vehicle_location` scope: `Location`, `OriginLocation`, `DestinationLocation`, `DestinationName`, `RouteLine`, `GpsState`, `GpsHeading`, `GpsAccuracyMeters`.
+
+`FleetTelemetryFieldCatalog` lists every official `Field` with its documented type and expected typed oneof. `FleetTelemetryValueConverter` decodes both typed values and `prefer_typed=false` string fallbacks.
 
 ## Signing
 

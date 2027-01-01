@@ -38,6 +38,27 @@ public sealed class VehicleSummary
     /// <summary>Gets or sets granular access flags.</summary>
     public GranularAccess? GranularAccess { get; set; }
 
+    /// <summary>Gets or sets the account user id when Tesla includes it.</summary>
+    public long? UserId { get; set; }
+
+    /// <summary>Gets or sets vehicle tokens returned by some vehicle list and vehicle responses.</summary>
+    public IReadOnlyList<string>? Tokens { get; set; }
+
+    /// <summary>Gets or sets the string form of <see cref="Id"/>.</summary>
+    public string? IdS { get; set; }
+
+    /// <summary>Gets or sets whether calendar sync is enabled.</summary>
+    public bool? CalendarEnabled { get; set; }
+
+    /// <summary>Gets or sets the backseat token when present.</summary>
+    public string? BackseatToken { get; set; }
+
+    /// <summary>Gets or sets when the backseat token was last updated.</summary>
+    public long? BackseatTokenUpdatedAt { get; set; }
+
+    /// <summary>Gets or sets comma-separated option codes when Tesla includes them.</summary>
+    public string? OptionCodes { get; set; }
+
     /// <summary>Gets or sets extra fields Tesla may add.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? ExtensionData { get; set; }

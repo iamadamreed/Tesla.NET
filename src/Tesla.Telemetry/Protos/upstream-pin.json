@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/teslamotors/fleet-telemetry",
+  "commit": "fed2634bcbc4003b614195043deefe4858cf8c4d",
+  "commitDate": "2026-12-23T15:57:02-08:00",
+  "commitSubject": "Enforce WebSocket read limit and bound metric topic labels (#630)",
+  "lastProtoCommit": "6689adb831691b1de211b4aa8220babf7309f31c",
+  "lastProtoCommitSubject": "Add SemiCruiseActive field",
+  "vehicleCommandCommit": "c5bdbc35ed54bd62d68b0db997c189b6fdffbf2f",
+  "files": {
+    "vehicle_data.proto": "98d4f1e0ed85a505df9e9a89df2f3500adcb8f84779c7489cdfe0e7c55fbb38b",
+    "vehicle_alert.proto": "3599c68b5f8f19805fe89a4a0f4a6dca754e87600eb614577ec01cbd8b0b2cde",
+    "vehicle_error.proto": "11704aa26e79ad99262b1f2bf351924efb60dcf43e3a7fa4a3f4392289e3f842",
+    "vehicle_connectivity.proto": "c961a3c529d640c4ccd1709630c2647bc2b13e63eba33fd2077ef555eed49f0d",
+    "vehicle_metric.proto": "785b815519e135f3fa79ff4a9713cc40a3c7f71bec10fa05d67f6ad8a85b9f8b"
+  }
+}

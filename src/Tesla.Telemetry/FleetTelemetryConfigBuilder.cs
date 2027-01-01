@@ -9,16 +9,11 @@ namespace Tesla.Telemetry;
 /// </summary>
 public sealed class FleetTelemetryConfigBuilder
 {
-    private static readonly HashSet<string> LocationFields = new(StringComparer.Ordinal)
+    private static readonly HashSet<string> AllowedAlertTypes = new(StringComparer.Ordinal)
     {
-        "Location",
-        "OriginLocation",
-        "DestinationLocation",
-        "DestinationName",
-        "RouteLine",
-        "GpsState",
-        "GpsHeading",
-        "GpsAccuracyMeters",
+        "customer",
+        "service",
+        "service-fix",
     };
 
     private readonly FleetTelemetryConfig _config = new();
@@ -80,6 +75,12 @@ public sealed class FleetTelemetryConfigBuilder
         ArgumentNullException.ThrowIfNull(alertTypes);
         foreach (string alertType in alertTypes)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(alertType, nameof(alertTypes));
+            if (!AllowedAlertTypes.Contains(alertType))
+            {
+                throw new TeslaException(TeslaErrorCode.Configuration, false, $"Unknown Fleet Telemetry alert type '{alertType}'.");
+            }
+
             _config.AlertTypes.Add(alertType);
         }
 
@@ -103,7 +104,7 @@ public sealed class FleetTelemetryConfigBuilder
             throw new ArgumentOutOfRangeException(nameof(field), "Field.Unknown cannot be streamed.");
         }
 
-        return AddField(field.ToString(), options);
+        return AddField(FleetTelemetryFieldNames.GetOfficialName(field), options);
     }
 
     /// <summary>
@@ -123,19 +124,22 @@ public sealed class FleetTelemetryConfigBuilder
         {
             throw new ArgumentOutOfRangeException(nameof(options), options.IntervalSeconds, "IntervalSeconds must be greater than zero.");
         }
-        if (!Enum.TryParse(fieldName, ignoreCase: false, out Field parsed) || parsed == Field.Unknown)
+        if (!FleetTelemetryFieldNames.TryParse(fieldName, out Field parsed) || parsed == Field.Unknown)
         {
             throw new TeslaException(TeslaErrorCode.Configuration, false, $"Unknown Fleet Telemetry field '{fieldName}'.");
         }
 
-        _config.Fields[parsed.ToString()] = options;
+        ValidateFieldOptions(parsed, options);
+        _config.Fields[FleetTelemetryFieldNames.GetOfficialName(parsed)] = options;
         return this;
     }
 
     /// <summary>
     /// Returns whether <paramref name="fieldName"/> requires the <c>vehicle_location</c> scope.
     /// </summary>
-    public static bool RequiresLocationScope(string fieldName) => LocationFields.Contains(fieldName);
+    public static bool RequiresLocationScope(string fieldName) =>
+        FleetTelemetryFieldNames.TryParse(fieldName, out Field field) &&
+        FleetTelemetryFieldCatalog.Get(field).RequiresLocationScope;
 
     /// <summary>
     /// Builds the configuration after validating required fields.
@@ -157,7 +161,46 @@ public sealed class FleetTelemetryConfigBuilder
             throw new TeslaException(TeslaErrorCode.Configuration, false, "At least one Fleet Telemetry field is required.");
         }
 
+        foreach (KeyValuePair<string, FleetTelemetryFieldOptions> pair in _config.Fields)
+        {
+            if (!FleetTelemetryFieldNames.TryParse(pair.Key, out Field field))
+            {
+                throw new TeslaException(TeslaErrorCode.Configuration, false, $"Unknown Fleet Telemetry field '{pair.Key}'.");
+            }
+
+            ValidateFieldOptions(field, pair.Value);
+        }
+
         return _config;
+    }
+
+    private static void ValidateFieldOptions(Field field, FleetTelemetryFieldOptions options)
+    {
+        if (field == Field.SelfDrivingMilesSinceReset && (options.MinimumDelta is null || options.MinimumDelta < 1))
+        {
+            throw new TeslaException(
+                TeslaErrorCode.Configuration,
+                false,
+                "SelfDrivingMilesSinceReset requires minimum_delta to be explicitly set to a value >= 1.");
+        }
+
+        foreach (string included in options.IncludeFields)
+        {
+            if (!FleetTelemetryFieldNames.TryParse(included, out Field includedField) || includedField == Field.Unknown)
+            {
+                throw new TeslaException(TeslaErrorCode.Configuration, false, $"Unknown include_fields entry '{included}'.");
+            }
+
+            bool parentIsSelfDriving = field is Field.MilesSinceReset or Field.SelfDrivingMilesSinceReset;
+            bool childIsSelfDriving = includedField is Field.MilesSinceReset or Field.SelfDrivingMilesSinceReset;
+            if (childIsSelfDriving && !parentIsSelfDriving)
+            {
+                throw new TeslaException(
+                    TeslaErrorCode.Configuration,
+                    false,
+                    "MilesSinceReset and SelfDrivingMilesSinceReset may only be included by each other.");
+            }
+        }
     }
 
     /// <summary>

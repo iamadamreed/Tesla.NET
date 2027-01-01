@@ -27,4 +27,6 @@ namespace Tesla.FleetApi;
 [JsonSerializable(typeof(VehicleSummary))]
 [JsonSerializable(typeof(JsonElement))]
 [JsonSerializable(typeof(Dictionary<string, JsonElement>))]
+[JsonSerializable(typeof(IReadOnlyList<string>))]
+[JsonSerializable(typeof(IReadOnlyDictionary<string, IReadOnlyList<string>>))]
 internal sealed partial class FleetApiJsonContext : JsonSerializerContext;

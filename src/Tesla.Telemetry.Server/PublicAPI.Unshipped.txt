@@ -60,7 +60,7 @@ Tesla.Telemetry.Server.JsonLinesRecord.Anomalies.get -> System.Collections.Gener
 Tesla.Telemetry.Server.JsonLinesRecord.Anomalies.set -> void
 Tesla.Telemetry.Server.JsonLinesRecord.CreatedAt.get -> string?
 Tesla.Telemetry.Server.JsonLinesRecord.CreatedAt.set -> void
-Tesla.Telemetry.Server.JsonLinesRecord.Fields.get -> System.Collections.Generic.IDictionary<string!, string!>!
+Tesla.Telemetry.Server.JsonLinesRecord.Fields.get -> System.Collections.Generic.IDictionary<string!, object?>!
 Tesla.Telemetry.Server.JsonLinesRecord.Fields.set -> void
 Tesla.Telemetry.Server.JsonLinesRecord.JsonLinesRecord() -> void
 Tesla.Telemetry.Server.JsonLinesRecord.Kind.get -> string!

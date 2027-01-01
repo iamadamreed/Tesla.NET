@@ -8,7 +8,7 @@ public static class RecordedFixtures
     /// <summary>Vehicle list response.</summary>
     public const string VehicleListJson =
         """
-        {"response":[{"id":1001,"vehicle_id":2002,"vin":"5YJ3E1EA0KF000001","display_name":"Roadster","state":"online","color":"Red","access_type":"OWNER","in_service":false,"api_version":71,"granular_access":{"hide_private":false}}],"count":1}
+        {"response":[{"id":1001,"vehicle_id":2002,"vin":"5YJ3E1EA0KF000001","display_name":"Roadster","state":"online","color":"Red","access_type":"OWNER","in_service":false,"api_version":71,"granular_access":{"hide_private":false},"user_id":3003,"tokens":["token-a","token-b"],"id_s":"1001","calendar_enabled":true,"backseat_token":null,"backseat_token_updated_at":null,"option_codes":"ADPX2,RENA"}],"count":1}
         """;
 
     /// <summary>Partner token response.</summary>

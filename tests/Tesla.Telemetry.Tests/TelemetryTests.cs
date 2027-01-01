@@ -30,6 +30,21 @@ public sealed class TelemetryTests
         await Assert.That(config.Fields.ContainsKey("Soc")).IsTrue();
         await Assert.That(config.Fields["VehicleSpeed"].IncludeFields).Contains("Gear");
         await Assert.That(FleetTelemetryConfigBuilder.RequiresLocationScope("Location")).IsTrue();
+        await Assert.That(FleetTelemetryConfigBuilder.RequiresLocationScope("GpsAccuracyMeters")).IsTrue();
+    }
+
+    [Test]
+    public async Task Builder_Rejects_Invalid_Include_Fields_And_SelfDriving_Delta()
+    {
+        FleetTelemetryConfigBuilder missingDelta = new FleetTelemetryConfigBuilder()
+            .WithHostname("telemetry.example.com")
+            .WithCertificateAuthority("ca");
+        await Assert.That(() => missingDelta.AddField(Field.SelfDrivingMilesSinceReset, 60)).Throws<Tesla.Abstractions.Errors.TeslaException>();
+
+        FleetTelemetryConfigBuilder badInclude = new FleetTelemetryConfigBuilder()
+            .WithHostname("telemetry.example.com")
+            .WithCertificateAuthority("ca");
+        await Assert.That(() => badInclude.AddField(Field.VehicleSpeed, new FleetTelemetryFieldOptions { IntervalSeconds = 10, IncludeFields = ["MilesSinceReset"] })).Throws<Tesla.Abstractions.Errors.TeslaException>();
     }
 
     [Test]
