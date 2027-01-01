@@ -50,6 +50,7 @@ static void ApplyEnvironmentOverrides(TeslaTelemetryServerOptions options)
         options.AllowTunnelPayloadFallback = bool.TryParse(value, out bool parsed) && parsed);
     SetIfPresent("TESLA_TELEMETRY_ALLOW_NON_LOOPBACK", value =>
         options.AllowNonLoopbackBind = bool.TryParse(value, out bool parsed) && parsed);
+    SetIfPresent("TESLA_TELEMETRY_RAW_CAPTURE_DIR", value => options.RawCaptureDirectory = value);
 }
 
 static void SetIfPresent(string name, Action<string> apply)
@@ -79,6 +80,7 @@ static void Copy(TeslaTelemetryServerOptions source, TeslaTelemetryServerOptions
     destination.AllowedVins = source.AllowedVins;
     destination.AllowNonLoopbackBind = source.AllowNonLoopbackBind;
     destination.JsonLinesDirectory = source.JsonLinesDirectory;
+    destination.RawCaptureDirectory = source.RawCaptureDirectory;
     destination.MaxMessageBytes = source.MaxMessageBytes;
     destination.RateLimitMessages = source.RateLimitMessages;
     destination.RateLimitWindow = source.RateLimitWindow;
