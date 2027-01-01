@@ -49,6 +49,8 @@ Tesla.Telemetry.Server.FleetTelemetryStreamMessage.Txid.get -> byte[]!
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.Txid.init -> void
 Tesla.Telemetry.Server.ITelemetryCrossCheck
 Tesla.Telemetry.Server.ITelemetryCrossCheck.CheckAsync(Tesla.Telemetry.Server.TelemetrySinkRecord! record, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
+Tesla.Telemetry.Server.ITelemetryRawFrameSink
+Tesla.Telemetry.Server.ITelemetryRawFrameSink.WriteRawFrameAsync(Tesla.Telemetry.Server.TelemetryRawFrame! frame, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Tesla.Telemetry.Server.ITelemetrySink
 Tesla.Telemetry.Server.ITelemetrySink.WriteAsync(Tesla.Telemetry.Server.TelemetrySinkRecord! record, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Tesla.Telemetry.Server.JsonLinesFileTelemetrySink
@@ -70,6 +72,15 @@ Tesla.Telemetry.Server.JsonLinesRecord.Vin.set -> void
 Tesla.Telemetry.Server.LoggingTelemetrySink
 Tesla.Telemetry.Server.LoggingTelemetrySink.LoggingTelemetrySink(Microsoft.Extensions.Logging.ILogger<Tesla.Telemetry.Server.LoggingTelemetrySink!>! logger) -> void
 Tesla.Telemetry.Server.LoggingTelemetrySink.WriteAsync(Tesla.Telemetry.Server.TelemetrySinkRecord! record, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Telemetry.Server.SqliteTelemetrySink
+Tesla.Telemetry.Server.SqliteTelemetrySink.DatabasePath.get -> string!
+Tesla.Telemetry.Server.SqliteTelemetrySink.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Tesla.Telemetry.Server.SqliteTelemetrySink.FlushAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Telemetry.Server.SqliteTelemetrySink.SqliteTelemetrySink(string! path, System.TimeProvider! timeProvider) -> void
+Tesla.Telemetry.Server.SqliteTelemetrySink.SqliteTelemetrySink(Tesla.Telemetry.Server.TeslaTelemetryServerOptions! options, System.TimeProvider! timeProvider) -> void
+Tesla.Telemetry.Server.SqliteTelemetrySink.SqliteTelemetrySink(string! path, System.TimeProvider! timeProvider, int busyTimeoutMilliseconds, int batchSize, System.TimeSpan flushInterval) -> void
+Tesla.Telemetry.Server.SqliteTelemetrySink.WriteAsync(Tesla.Telemetry.Server.TelemetrySinkRecord! record, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Tesla.Telemetry.Server.SqliteTelemetrySink.WriteRawFrameAsync(Tesla.Telemetry.Server.TelemetryRawFrame! frame, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 Tesla.Telemetry.Server.Rfc9440CertificateParser
 Tesla.Telemetry.Server.TelemetrySanityChecker
 Tesla.Telemetry.Server.TelemetrySanityChecker.Check(string! vin, Telemetry.VehicleData.Payload! payload) -> System.Collections.Generic.IReadOnlyList<string!>!
@@ -77,12 +88,53 @@ Tesla.Telemetry.Server.TelemetrySanityChecker.TelemetrySanityChecker(Tesla.Telem
 Tesla.Telemetry.Server.TelemetrySinkRecord
 Tesla.Telemetry.Server.TelemetrySinkRecord.Anomalies.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Tesla.Telemetry.Server.TelemetrySinkRecord.Anomalies.init -> void
+Tesla.Telemetry.Server.TelemetryImportResult
+Tesla.Telemetry.Server.TelemetryImportResult.RawFramesInserted.get -> int
+Tesla.Telemetry.Server.TelemetryImportResult.RawFramesInserted.init -> void
+Tesla.Telemetry.Server.TelemetryImportResult.RawFramesSkipped.get -> int
+Tesla.Telemetry.Server.TelemetryImportResult.RawFramesSkipped.init -> void
+Tesla.Telemetry.Server.TelemetryImportResult.RecordsInserted.get -> int
+Tesla.Telemetry.Server.TelemetryImportResult.RecordsInserted.init -> void
+Tesla.Telemetry.Server.TelemetryImportResult.RecordsSkipped.get -> int
+Tesla.Telemetry.Server.TelemetryImportResult.RecordsSkipped.init -> void
+Tesla.Telemetry.Server.TelemetryImportResult.TelemetryImportResult() -> void
+Tesla.Telemetry.Server.TelemetryJsonLinesImporter
+Tesla.Telemetry.Server.TelemetryJsonLinesImporter.Dispose() -> void
+Tesla.Telemetry.Server.TelemetryJsonLinesImporter.ImportAsync(string? telemetryJsonLinesPath, string? rawFramesJsonLinesPath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Tesla.Telemetry.Server.TelemetryImportResult!>!
+Tesla.Telemetry.Server.TelemetryJsonLinesImporter.TelemetryJsonLinesImporter(string! databasePath, System.TimeProvider! timeProvider) -> void
+Tesla.Telemetry.Server.TelemetryJsonLinesImporter.TelemetryJsonLinesImporter(string! databasePath, System.TimeProvider! timeProvider, int busyTimeoutMilliseconds) -> void
+Tesla.Telemetry.Server.TelemetryRawFrame
+Tesla.Telemetry.Server.TelemetryRawFrame.CreatedAtUnix.get -> uint?
+Tesla.Telemetry.Server.TelemetryRawFrame.CreatedAtUnix.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.DeliveredAtEpochMs.get -> ulong?
+Tesla.Telemetry.Server.TelemetryRawFrame.DeliveredAtEpochMs.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.DeviceId.get -> string?
+Tesla.Telemetry.Server.TelemetryRawFrame.DeviceId.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.DeviceType.get -> string?
+Tesla.Telemetry.Server.TelemetryRawFrame.DeviceType.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.MessageType.get -> byte?
+Tesla.Telemetry.Server.TelemetryRawFrame.MessageType.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.Payload.get -> byte[]!
+Tesla.Telemetry.Server.TelemetryRawFrame.Payload.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.ReceivedAt.get -> System.DateTimeOffset
+Tesla.Telemetry.Server.TelemetryRawFrame.ReceivedAt.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.SenderId.get -> string?
+Tesla.Telemetry.Server.TelemetryRawFrame.SenderId.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.TelemetryRawFrame() -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.Topic.get -> string?
+Tesla.Telemetry.Server.TelemetryRawFrame.Topic.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.TxidHex.get -> string?
+Tesla.Telemetry.Server.TelemetryRawFrame.TxidHex.init -> void
+Tesla.Telemetry.Server.TelemetryRawFrame.Vin.get -> string?
+Tesla.Telemetry.Server.TelemetryRawFrame.Vin.init -> void
 Tesla.Telemetry.Server.TelemetrySinkRecord.CreatedAt.get -> System.DateTimeOffset?
 Tesla.Telemetry.Server.TelemetrySinkRecord.CreatedAt.init -> void
 Tesla.Telemetry.Server.TelemetrySinkRecord.Fields.get -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
 Tesla.Telemetry.Server.TelemetrySinkRecord.Fields.init -> void
 Tesla.Telemetry.Server.TelemetrySinkRecord.Kind.get -> string!
 Tesla.Telemetry.Server.TelemetrySinkRecord.Kind.init -> void
+Tesla.Telemetry.Server.TelemetrySinkRecord.ReceivedAt.get -> System.DateTimeOffset?
+Tesla.Telemetry.Server.TelemetrySinkRecord.ReceivedAt.init -> void
 Tesla.Telemetry.Server.TelemetrySinkRecord.TelemetrySinkRecord() -> void
 Tesla.Telemetry.Server.TelemetrySinkRecord.Vin.get -> string!
 Tesla.Telemetry.Server.TelemetrySinkRecord.Vin.init -> void
@@ -93,7 +145,7 @@ Tesla.Telemetry.Server.TeslaTelemetryAuthMode.TunnelPayload = 1 -> Tesla.Telemet
 Tesla.Telemetry.Server.TeslaTelemetryServer
 Tesla.Telemetry.Server.TeslaTelemetryServer.DisposeAsync() -> System.Threading.Tasks.ValueTask
 Tesla.Telemetry.Server.TeslaTelemetryServer.HandleAsync(Microsoft.AspNetCore.Http.HttpContext! context) -> System.Threading.Tasks.Task!
-Tesla.Telemetry.Server.TeslaTelemetryServer.TeslaTelemetryServer(Tesla.Telemetry.Server.TeslaTelemetryServerOptions! options, Tesla.Telemetry.Server.VehicleCertificateValidator! validator, Tesla.Telemetry.Server.ITelemetrySink! sink, Tesla.Telemetry.Server.TelemetrySanityChecker! sanityChecker, Microsoft.Extensions.Logging.ILogger<Tesla.Telemetry.Server.TeslaTelemetryServer!>! logger, System.TimeProvider! timeProvider, Tesla.Telemetry.Server.ITelemetryCrossCheck? crossCheck = null) -> void
+Tesla.Telemetry.Server.TeslaTelemetryServer.TeslaTelemetryServer(Tesla.Telemetry.Server.TeslaTelemetryServerOptions! options, Tesla.Telemetry.Server.VehicleCertificateValidator! validator, Tesla.Telemetry.Server.ITelemetrySink! sink, Tesla.Telemetry.Server.TelemetrySanityChecker! sanityChecker, Microsoft.Extensions.Logging.ILogger<Tesla.Telemetry.Server.TeslaTelemetryServer!>! logger, System.TimeProvider! timeProvider, Tesla.Telemetry.Server.ITelemetryCrossCheck? crossCheck = null, System.Collections.Generic.IEnumerable<Tesla.Telemetry.Server.ITelemetryRawFrameSink!>? rawFrameSinks = null) -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.AccessClientCertificateHeaderName.get -> string!
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.AccessClientCertificateHeaderName.set -> void
@@ -111,6 +163,8 @@ Tesla.Telemetry.Server.TeslaTelemetryServerOptions.ClientCertificateHeaderName.g
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.ClientCertificateHeaderName.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.JsonLinesDirectory.get -> string?
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.JsonLinesDirectory.set -> void
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.JsonLinesEnabled.get -> bool
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.JsonLinesEnabled.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.ListenAddress.get -> string!
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.ListenAddress.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.MaxLocationDeltaMiles.get -> double
@@ -137,6 +191,16 @@ Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SharedSecret.get -> string?
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SharedSecret.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SharedSecretHeaderName.get -> string!
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SharedSecretHeaderName.set -> void
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteBatchSize.get -> int
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteBatchSize.set -> void
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteBusyTimeoutMilliseconds.get -> int
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteBusyTimeoutMilliseconds.set -> void
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteEnabled.get -> bool
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteEnabled.set -> void
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteFlushInterval.get -> System.TimeSpan
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqliteFlushInterval.set -> void
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqlitePath.get -> string?
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.SqlitePath.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.TeslaTelemetryServerOptions() -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.UseEngineeringCa.get -> bool
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.UseEngineeringCa.set -> void

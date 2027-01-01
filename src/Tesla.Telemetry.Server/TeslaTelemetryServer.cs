@@ -25,6 +25,7 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
     private readonly ILogger<TeslaTelemetryServer> _logger;
     private readonly TimeProvider _timeProvider;
     private readonly TelemetryRawFrameCapture? _rawCapture;
+    private readonly ITelemetryRawFrameSink[] _rawFrameSinks;
 
     /// <summary>Initializes the server.</summary>
     public TeslaTelemetryServer(
@@ -34,7 +35,8 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
         TelemetrySanityChecker sanityChecker,
         ILogger<TeslaTelemetryServer> logger,
         TimeProvider timeProvider,
-        ITelemetryCrossCheck? crossCheck = null)
+        ITelemetryCrossCheck? crossCheck = null,
+        IEnumerable<ITelemetryRawFrameSink>? rawFrameSinks = null)
     {
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(validator);
@@ -49,6 +51,7 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
         _logger = logger;
         _timeProvider = timeProvider;
         _crossCheck = crossCheck;
+        _rawFrameSinks = rawFrameSinks is null ? [] : [.. rawFrameSinks];
         _rawCapture = string.IsNullOrWhiteSpace(options.RawCaptureDirectory)
             ? null
             : new TelemetryRawFrameCapture(options.RawCaptureDirectory, timeProvider);
@@ -96,7 +99,7 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
         }
 
         using WebSocket socket = await context.WebSockets.AcceptWebSocketAsync().ConfigureAwait(false);
-        await ProcessSocketAsync(socket, auth, context.RequestAborted).ConfigureAwait(false);
+        await ProcessSocketAsync(socket, auth, FormatRemote(context), context.RequestAborted).ConfigureAwait(false);
     }
 
     private async Task WriteStatusAsync(HttpContext context)
@@ -116,18 +119,19 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
             context.RequestAborted).ConfigureAwait(false);
     }
 
-    private async Task ProcessSocketAsync(WebSocket socket, AuthenticationResult auth, CancellationToken cancellationToken)
+    private async Task ProcessSocketAsync(WebSocket socket, AuthenticationResult auth, string remoteInfo, CancellationToken cancellationToken)
     {
         string connectionId = Guid.NewGuid().ToString("N");
         string? sessionVin = auth.Identity?.DeviceId;
+        string? closeReason = null;
         if (sessionVin is not null)
         {
-            await WriteConnectivityAsync(sessionVin, connectionId, ConnectivityEvent.Connected, cancellationToken).ConfigureAwait(false);
+            await WriteConnectivityAsync(sessionVin, connectionId, ConnectivityEvent.Connected, remoteInfo, closeReason: null, cancellationToken).ConfigureAwait(false);
         }
 
         try
         {
-            sessionVin = await ReceiveLoopAsync(socket, auth, sessionVin, connectionId, cancellationToken).ConfigureAwait(false);
+            (sessionVin, closeReason) = await ReceiveLoopAsync(socket, auth, sessionVin, connectionId, remoteInfo, cancellationToken).ConfigureAwait(false);
         }
         finally
         {
@@ -138,16 +142,18 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
 
             if (sessionVin is not null)
             {
-                await WriteConnectivityAsync(sessionVin, connectionId, ConnectivityEvent.Disconnected, CancellationToken.None).ConfigureAwait(false);
+                closeReason ??= FormatCloseReason(socket.CloseStatus, socket.CloseStatusDescription);
+                await WriteConnectivityAsync(sessionVin, connectionId, ConnectivityEvent.Disconnected, remoteInfo, closeReason, CancellationToken.None).ConfigureAwait(false);
             }
         }
     }
 
-    private async Task<string?> ReceiveLoopAsync(
+    private async Task<(string? SessionVin, string? CloseReason)> ReceiveLoopAsync(
         WebSocket socket,
         AuthenticationResult auth,
         string? sessionVin,
         string connectionId,
+        string remoteInfo,
         CancellationToken cancellationToken)
     {
         ConnectionRateLimiter limiter = new(_options.RateLimitMessages, _options.RateLimitWindow, _timeProvider);
@@ -159,7 +165,7 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
             if (result.MessageType == WebSocketMessageType.Close)
             {
                 await CompleteCloseAsync(socket, result, cancellationToken).ConfigureAwait(false);
-                break;
+                return (sessionVin, FormatCloseReason(result.CloseStatus, result.CloseStatusDescription));
             }
 
             if (result.MessageType != WebSocketMessageType.Binary)
@@ -181,17 +187,17 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
 
             byte[] frame = assembled.ToArray();
             assembled.SetLength(0);
-            await CaptureFrameAsync(frame, cancellationToken).ConfigureAwait(false);
+            await CaptureFrameAsync(frame, sessionVin, cancellationToken).ConfigureAwait(false);
             if (!limiter.TryAcquire())
             {
                 continue;
             }
 
             string? acceptedVin = await ProcessFrameAsync(socket, auth, frame, cancellationToken).ConfigureAwait(false);
-            sessionVin = await EnsurePayloadSessionAsync(auth, acceptedVin, sessionVin, connectionId, cancellationToken).ConfigureAwait(false);
+            sessionVin = await EnsurePayloadSessionAsync(auth, acceptedVin, sessionVin, connectionId, remoteInfo, cancellationToken).ConfigureAwait(false);
         }
 
-        return sessionVin;
+        return (sessionVin, FormatCloseReason(socket.CloseStatus, socket.CloseStatusDescription));
     }
 
     private static async Task CompleteCloseAsync(WebSocket socket, WebSocketReceiveResult? closeResult, CancellationToken cancellationToken)
@@ -262,6 +268,7 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
         string? acceptedVin,
         string? sessionVin,
         string connectionId,
+        string remoteInfo,
         CancellationToken cancellationToken)
     {
         if (sessionVin is not null || !auth.IdentifyByPayloadVin || string.IsNullOrWhiteSpace(acceptedVin))
@@ -269,24 +276,78 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
             return sessionVin;
         }
 
-        await WriteConnectivityAsync(acceptedVin, connectionId, ConnectivityEvent.Connected, cancellationToken).ConfigureAwait(false);
+        await WriteConnectivityAsync(acceptedVin, connectionId, ConnectivityEvent.Connected, remoteInfo, closeReason: null, cancellationToken).ConfigureAwait(false);
         return acceptedVin;
     }
 
-    private async Task CaptureFrameAsync(byte[] frame, CancellationToken cancellationToken)
+    private async Task CaptureFrameAsync(byte[] frame, string? sessionVin, CancellationToken cancellationToken)
     {
-        if (_rawCapture is null)
+        if (_rawCapture is not null)
+        {
+            try
+            {
+                await _rawCapture.WriteAsync(frame, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                LogRawCaptureFailed(_logger, ex);
+            }
+        }
+
+        if (_rawFrameSinks.Length == 0)
         {
             return;
         }
 
+        TelemetryRawFrame captured = CreateRawFrame(frame, sessionVin);
+        foreach (ITelemetryRawFrameSink sink in _rawFrameSinks)
+        {
+            try
+            {
+                await sink.WriteRawFrameAsync(captured, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                LogRawCaptureFailed(_logger, ex);
+            }
+        }
+    }
+
+    private TelemetryRawFrame CreateRawFrame(byte[] frame, string? sessionVin)
+    {
+        DateTimeOffset receivedAt = _timeProvider.GetUtcNow();
         try
         {
-            await _rawCapture.WriteAsync(frame, cancellationToken).ConfigureAwait(false);
+            FleetTelemetryStreamMessage message = FleetTelemetryStreamCodec.Decode(frame);
+            string? vin = sessionVin;
+            if (string.IsNullOrWhiteSpace(vin) && !string.IsNullOrWhiteSpace(message.DeviceId))
+            {
+                vin = message.DeviceId;
+            }
+
+            return new TelemetryRawFrame
+            {
+                ReceivedAt = receivedAt,
+                Payload = frame,
+                Vin = vin,
+                Topic = message.Topic,
+                TxidHex = Convert.ToHexString(message.Txid),
+                SenderId = message.SenderId,
+                DeviceId = message.DeviceId,
+                DeviceType = message.DeviceType,
+                CreatedAtUnix = message.CreatedAt,
+                DeliveredAtEpochMs = message.DeliveredAtEpochMs,
+                MessageType = message.MessageType,
+            };
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is InvalidDataException or ArgumentException)
         {
-            LogRawCaptureFailed(_logger, ex);
+            return new TelemetryRawFrame
+            {
+                ReceivedAt = receivedAt,
+                Payload = frame,
+                Vin = sessionVin,
+            };
         }
     }
 
@@ -301,19 +362,29 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
             anomalies.AddRange(_sanityChecker.Check(vin, parsed.VehicleData));
         }
 
-        TelemetrySinkRecord record = TelemetryRecordFactory.FromParsed(parsed, vin, anomalies);
+        TelemetrySinkRecord record = StampReceivedAt(TelemetryRecordFactory.FromParsed(parsed, vin, anomalies));
         if (_crossCheck is not null)
         {
             IReadOnlyList<string> extra = await _crossCheck.CheckAsync(record, cancellationToken).ConfigureAwait(false);
             if (extra.Count > 0)
             {
                 anomalies.AddRange(extra);
-                record = TelemetryRecordFactory.FromParsed(parsed, vin, anomalies);
+                record = StampReceivedAt(TelemetryRecordFactory.FromParsed(parsed, vin, anomalies));
             }
         }
 
         await _sink.WriteAsync(record, cancellationToken).ConfigureAwait(false);
     }
+
+    private TelemetrySinkRecord StampReceivedAt(TelemetrySinkRecord record) => new()
+    {
+        Vin = record.Vin,
+        CreatedAt = record.CreatedAt,
+        ReceivedAt = _timeProvider.GetUtcNow(),
+        Kind = record.Kind,
+        Fields = record.Fields,
+        Anomalies = record.Anomalies,
+    };
 
     private string? ResolveVin(AuthenticationResult auth, string? payloadVin, FleetTelemetryStreamMessage message)
     {
@@ -374,20 +445,54 @@ public sealed partial class TeslaTelemetryServer : IAsyncDisposable
         return vin;
     }
 
-    private async Task WriteConnectivityAsync(string vin, string connectionId, ConnectivityEvent status, CancellationToken cancellationToken)
+    private async Task WriteConnectivityAsync(
+        string vin,
+        string connectionId,
+        ConnectivityEvent status,
+        string remoteInfo,
+        string? closeReason,
+        CancellationToken cancellationToken)
     {
+        DateTimeOffset now = _timeProvider.GetUtcNow();
+        Dictionary<string, object?> fields = new(StringComparer.Ordinal)
+        {
+            ["status"] = status.ToString(),
+            ["connection_id"] = connectionId,
+            ["auth_mode"] = _options.Mode.ToString(),
+            ["remote_info"] = remoteInfo,
+        };
+        if (!string.IsNullOrWhiteSpace(closeReason))
+        {
+            fields["close_reason"] = closeReason;
+        }
+
         TelemetrySinkRecord record = new()
         {
             Vin = vin,
-            CreatedAt = _timeProvider.GetUtcNow(),
+            CreatedAt = now,
+            ReceivedAt = now,
             Kind = "Connectivity",
-            Fields = new Dictionary<string, object?>(StringComparer.Ordinal)
-            {
-                ["status"] = status.ToString(),
-                ["connection_id"] = connectionId,
-            },
+            Fields = fields,
         };
         await _sink.WriteAsync(record, cancellationToken).ConfigureAwait(false);
+    }
+
+    private static string FormatRemote(HttpContext context)
+    {
+        string address = context.Connection.RemoteIpAddress?.ToString() ?? string.Empty;
+        int port = context.Connection.RemotePort;
+        return port > 0 ? address + ":" + port.ToString(System.Globalization.CultureInfo.InvariantCulture) : address;
+    }
+
+    private static string? FormatCloseReason(WebSocketCloseStatus? status, string? description)
+    {
+        if (status is null && string.IsNullOrWhiteSpace(description))
+        {
+            return null;
+        }
+
+        string statusText = status?.ToString() ?? "Unknown";
+        return string.IsNullOrWhiteSpace(description) ? statusText : statusText + ": " + description;
     }
 
     private static async Task SendAsync(WebSocket socket, byte[] payload, CancellationToken cancellationToken)

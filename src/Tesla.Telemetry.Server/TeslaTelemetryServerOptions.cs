@@ -61,6 +61,33 @@ public sealed class TeslaTelemetryServerOptions
     public string? JsonLinesDirectory { get; set; }
 
     /// <summary>
+    /// Gets or sets whether the JSON Lines sink is registered when <see cref="JsonLinesDirectory"/> is set.
+    /// Defaults to <see langword="true"/> so existing directory-based configuration keeps writing JSON Lines.
+    /// </summary>
+    public bool JsonLinesEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the SQLite database path. When empty, the SQLite sink is not registered.
+    /// Sample and Compose defaults use <c>/data/db/telemetry.db</c>.
+    /// </summary>
+    public string? SqlitePath { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the SQLite sink is registered when <see cref="SqlitePath"/> is set.
+    /// Defaults to <see langword="true"/>.
+    /// </summary>
+    public bool SqliteEnabled { get; set; } = true;
+
+    /// <summary>Gets or sets the SQLite busy timeout in milliseconds. Defaults to 5000.</summary>
+    public int SqliteBusyTimeoutMilliseconds { get; set; } = 5000;
+
+    /// <summary>Gets or sets the maximum number of queued SQLite writes committed in one transaction.</summary>
+    public int SqliteBatchSize { get; set; } = 64;
+
+    /// <summary>Gets or sets how long the SQLite writer waits to fill a batch.</summary>
+    public TimeSpan SqliteFlushInterval { get; set; } = TimeSpan.FromMilliseconds(25);
+
+    /// <summary>
     /// Gets or sets an optional directory for raw WebSocket frame capture.
     /// When set, each received binary frame is appended as JSON Lines with a timestamp and base64 payload.
     /// </summary>

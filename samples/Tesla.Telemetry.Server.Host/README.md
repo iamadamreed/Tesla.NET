@@ -6,9 +6,14 @@ Self-contained Docker Compose stack for an Ubuntu 22.04 host that already runs D
 
 - `tesla-telemetry`: the receiver in `TunnelClientCert` mode, listening on the private compose network
 - `cloudflared`: a remotely-managed Cloudflare Tunnel using `TUNNEL_TOKEN` from `.env`
-- JSON Lines output on the named volume `telemetry-jsonl`
+- JSON Lines output on the existing named volume `telemetry-jsonl` mounted at `/data/jsonl`
+- SQLite at `/data/db/telemetry.db` on the named volume `telemetry-db`
 
-To write JSON Lines to a host directory instead, replace the named volume with a bind mount such as `./jsonl:/data/jsonl`.
+The JSON Lines volume name and mount stay `telemetry-jsonl:/data/jsonl`, so an existing deployment keeps its captured JSONL and raw frames. SQLite uses a separate volume so a rebuild does not hide that history. To persist on the host instead, replace the named volumes with bind mounts such as `./jsonl:/data/jsonl` and `./db:/data/db`. JSON Lines and SQLite can be disabled independently with `TESLA_TELEMETRY_JSONL_ENABLED=false` or `TESLA_TELEMETRY_SQLITE_ENABLED=false`.
+
+### Upgrade an existing Compose deployment
+
+Leave `telemetry-jsonl:/data/jsonl` unchanged. Pull this revision and run `docker compose up -d --build`. Compose creates the new `telemetry-db` volume and mounts it at `/data/db`. Existing JSONL and raw frames remain visible under `/data/jsonl`. Backfill SQLite with the import command below.
 
 ## Deploy
 
@@ -43,3 +48,13 @@ The default bind is `127.0.0.1:8080`.
 Set `TESLA_TELEMETRY_ALLOW_PAYLOAD_FALLBACK=true` only when the tunnel cannot forward a client certificate. In that mode the receiver binds VIN from the FlatBuffers envelope `DeviceId` when the protobuf `vin` is empty, and still enforces `TESLA_TELEMETRY_ALLOWED_VINS`.
 
 Set `TESLA_TELEMETRY_RAW_CAPTURE_DIR` to a writable directory to record each received binary frame as JSON Lines (`received_at`, `frame_base64`). Leave it unset unless you are collecting fixtures.
+
+SQLite persistence is enabled by default at `TESLA_TELEMETRY_SQLITE_PATH` (`telemetry.db` locally, `/data/db/telemetry.db` in Compose). The receiver creates the database directory if it is missing. See [docs/07-telemetry-server.md](../../docs/07-telemetry-server.md) for schema, import, and example queries.
+
+Backfill SQLite from existing JSON Lines files:
+
+```bash
+dotnet run --project samples/Tesla.Telemetry.Server.Host -f net10.0 -- import \
+  --db telemetry.db \
+  --jsonl jsonl/telemetry.jsonl
+```

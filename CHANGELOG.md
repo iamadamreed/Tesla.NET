@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `Tesla.Telemetry.Server` self-hosted Fleet Telemetry receiver with `TunnelClientCert`, `TunnelPayload`, and `DirectMtls`, plus a Docker Compose sample for cloudflared.
 - Opt-in raw Fleet Telemetry frame capture through `RawCaptureDirectory` / `TESLA_TELEMETRY_RAW_CAPTURE_DIR`.
 - Forensic Fleet Telemetry field catalog, typed value converter, proto pin hashes, and `docs/data-model-audit.md`.
+- Durable SQLite persistence for `Tesla.Telemetry.Server` with WAL, schema migrations, JSON Lines import for legacy and structured records, and a Compose `telemetry-db` volume at `/data/db`.
 
 ### Changed
 

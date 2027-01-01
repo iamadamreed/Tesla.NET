@@ -142,7 +142,7 @@ Install only what you need. Dependencies point inward.
 | [04 · Fleet API](docs/04-fleet-api.md) | Endpoints, errors, and safety |
 | [06 · Fleet Telemetry](docs/06-fleet-telemetry.md) | Protobufs, config fields, JWS signing, record parsing |
 | [Data-model audit](docs/data-model-audit.md) | Field, enum, and REST model audit against Tesla wire contracts |
-| [07 · Telemetry Server](docs/07-telemetry-server.md) | Receiver modes, Cloudflare Tunnel setups, and Compose deploy |
+| [07 · Telemetry Server](docs/07-telemetry-server.md) | Receiver modes, Cloudflare Tunnel setups, Compose deploy, and SQLite storage |
 | [09 · Developer tooling](docs/09-dev-tooling-and-best-practices.md) | Build, test, and packaging conventions |
 | [Changelog](CHANGELOG.md) | Release summaries |
 

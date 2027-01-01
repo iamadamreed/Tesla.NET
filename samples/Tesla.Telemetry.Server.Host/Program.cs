@@ -1,5 +1,10 @@
 using Tesla.Telemetry.Server;
 
+if (args.Length > 0 && string.Equals(args[0], "import", StringComparison.OrdinalIgnoreCase))
+{
+    return await RunImportAsync(args).ConfigureAwait(false);
+}
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseSetting("urls", string.Empty);
 builder.Configuration.AddEnvironmentVariables(prefix: "TESLA_TELEMETRY_");
@@ -18,6 +23,52 @@ builder.WebHost.ConfigureKestrel(kestrel => kestrel.ConfigureTeslaTelemetryKestr
 WebApplication app = builder.Build();
 app.MapTeslaTelemetryServer();
 await app.RunAsync().ConfigureAwait(false);
+return 0;
+
+static async Task<int> RunImportAsync(string[] args)
+{
+    string? jsonl = ReadOption(args, "--jsonl") ??
+                    Environment.GetEnvironmentVariable("TESLA_TELEMETRY_JSONL_FILE") ??
+                    CombineIfDirectory(Environment.GetEnvironmentVariable("TESLA_TELEMETRY_JSONL_DIR"), "telemetry.jsonl");
+    string? raw = ReadOption(args, "--raw") ??
+                  Environment.GetEnvironmentVariable("TESLA_TELEMETRY_RAW_CAPTURE_FILE") ??
+                  CombineIfDirectory(Environment.GetEnvironmentVariable("TESLA_TELEMETRY_RAW_CAPTURE_DIR"), "raw-frames.jsonl");
+    string database = ReadOption(args, "--db") ??
+                      Environment.GetEnvironmentVariable("TESLA_TELEMETRY_SQLITE_PATH") ??
+                      "/data/db/telemetry.db";
+
+    if (string.IsNullOrWhiteSpace(jsonl) && string.IsNullOrWhiteSpace(raw))
+    {
+        await Console.Error.WriteLineAsync(
+            "Usage: import --db /data/db/telemetry.db --jsonl /data/jsonl/telemetry.jsonl [--raw /data/jsonl/raw/raw-frames.jsonl]").ConfigureAwait(false);
+        return 1;
+    }
+
+    using TelemetryJsonLinesImporter importer = new(database, TimeProvider.System);
+    TelemetryImportResult result = await importer.ImportAsync(jsonl, raw).ConfigureAwait(false);
+    await Console.Out.WriteLineAsync(
+        "Imported records=" + result.RecordsInserted.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+        " skipped=" + result.RecordsSkipped.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+        " raw_frames=" + result.RawFramesInserted.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+        " raw_skipped=" + result.RawFramesSkipped.ToString(System.Globalization.CultureInfo.InvariantCulture)).ConfigureAwait(false);
+    return 0;
+}
+
+static string? ReadOption(string[] args, string name)
+{
+    for (int i = 0; i < args.Length - 1; i++)
+    {
+        if (string.Equals(args[i], name, StringComparison.OrdinalIgnoreCase))
+        {
+            return args[i + 1];
+        }
+    }
+
+    return null;
+}
+
+static string? CombineIfDirectory(string? directory, string fileName) =>
+    string.IsNullOrWhiteSpace(directory) ? null : Path.Combine(directory, fileName);
 
 static void ApplyEnvironmentOverrides(TeslaTelemetryServerOptions options)
 {
@@ -44,6 +95,20 @@ static void ApplyEnvironmentOverrides(TeslaTelemetryServerOptions options)
     SetIfPresent("TESLA_TELEMETRY_SHARED_SECRET_HEADER", value => options.SharedSecretHeaderName = value);
     SetIfPresent("TESLA_TELEMETRY_SHARED_SECRET", value => options.SharedSecret = value);
     SetIfPresent("TESLA_TELEMETRY_JSONL_DIR", value => options.JsonLinesDirectory = value);
+    SetIfPresent("TESLA_TELEMETRY_JSONL_ENABLED", value =>
+        options.JsonLinesEnabled = !string.Equals(value, "false", StringComparison.OrdinalIgnoreCase) &&
+                                   !string.Equals(value, "0", StringComparison.Ordinal));
+    SetIfPresent("TESLA_TELEMETRY_SQLITE_PATH", value => options.SqlitePath = value);
+    SetIfPresent("TESLA_TELEMETRY_SQLITE_ENABLED", value =>
+        options.SqliteEnabled = !string.Equals(value, "false", StringComparison.OrdinalIgnoreCase) &&
+                                !string.Equals(value, "0", StringComparison.Ordinal));
+    SetIfPresent("TESLA_TELEMETRY_SQLITE_BUSY_TIMEOUT_MS", value =>
+    {
+        if (int.TryParse(value, System.Globalization.CultureInfo.InvariantCulture, out int timeout))
+        {
+            options.SqliteBusyTimeoutMilliseconds = timeout;
+        }
+    });
     SetIfPresent("TESLA_TELEMETRY_ALLOWED_VINS", value =>
         options.AllowedVins = [.. value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)]);
     SetIfPresent("TESLA_TELEMETRY_ALLOW_PAYLOAD_FALLBACK", value =>
@@ -80,6 +145,12 @@ static void Copy(TeslaTelemetryServerOptions source, TeslaTelemetryServerOptions
     destination.AllowedVins = source.AllowedVins;
     destination.AllowNonLoopbackBind = source.AllowNonLoopbackBind;
     destination.JsonLinesDirectory = source.JsonLinesDirectory;
+    destination.JsonLinesEnabled = source.JsonLinesEnabled;
+    destination.SqlitePath = source.SqlitePath;
+    destination.SqliteEnabled = source.SqliteEnabled;
+    destination.SqliteBusyTimeoutMilliseconds = source.SqliteBusyTimeoutMilliseconds;
+    destination.SqliteBatchSize = source.SqliteBatchSize;
+    destination.SqliteFlushInterval = source.SqliteFlushInterval;
     destination.RawCaptureDirectory = source.RawCaptureDirectory;
     destination.MaxMessageBytes = source.MaxMessageBytes;
     destination.RateLimitMessages = source.RateLimitMessages;

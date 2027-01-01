@@ -92,5 +92,8 @@ public sealed class TelemetryServerDependencyInjectionTests
         destination.Port = source.Port;
         destination.SharedSecret = source.SharedSecret;
         destination.JsonLinesDirectory = source.JsonLinesDirectory;
+        destination.JsonLinesEnabled = source.JsonLinesEnabled;
+        destination.SqlitePath = source.SqlitePath;
+        destination.SqliteEnabled = source.SqliteEnabled;
     }
 }

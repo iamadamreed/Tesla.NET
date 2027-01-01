@@ -15,6 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Include="Ca/prod_ca.crt" />
     <EmbeddedResource Include="Ca/eng_ca.crt" />
     <None Include="Ca/*.crt" Pack="true" PackagePath="ca/" />
