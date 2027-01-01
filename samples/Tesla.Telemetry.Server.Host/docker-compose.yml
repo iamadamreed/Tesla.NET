@@ -11,14 +11,15 @@ services:
       TESLA_TELEMETRY_ALLOW_NON_LOOPBACK: "true"
       TESLA_TELEMETRY_JSONL_DIR: /data/jsonl
       TESLA_TELEMETRY_JSONL_ENABLED: ${TESLA_TELEMETRY_JSONL_ENABLED:-true}
-      TESLA_TELEMETRY_SQLITE_PATH: /data/telemetry.db
+      TESLA_TELEMETRY_SQLITE_PATH: /data/db/telemetry.db
       TESLA_TELEMETRY_SQLITE_ENABLED: ${TESLA_TELEMETRY_SQLITE_ENABLED:-true}
       TESLA_TELEMETRY_SHARED_SECRET: ${TESLA_TELEMETRY_SHARED_SECRET}
       TESLA_TELEMETRY_ALLOWED_VINS: ${TESLA_TELEMETRY_ALLOWED_VINS:-}
       TESLA_TELEMETRY_ALLOW_PAYLOAD_FALLBACK: ${TESLA_TELEMETRY_ALLOW_PAYLOAD_FALLBACK:-false}
       TESLA_TELEMETRY_RAW_CAPTURE_DIR: ${TESLA_TELEMETRY_RAW_CAPTURE_DIR:-}
     volumes:
-      - telemetry-data:/data
+      - telemetry-jsonl:/data/jsonl
+      - telemetry-db:/data/db
     networks:
       - telemetry
     expose:
@@ -40,4 +41,5 @@ networks:
     driver: bridge
 
 volumes:
-  telemetry-data:
+  telemetry-jsonl:
+  telemetry-db:

@@ -12,6 +12,42 @@ public sealed class SqliteTelemetryStoreTests
     private const string SampleVin = "5YJ3E1EA0KF000001";
 
     [Test]
+    public async Task Sink_Creates_Missing_Database_Directory()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "tesla-sqlite-dir-" + Guid.NewGuid().ToString("N"), "db");
+        string path = Path.Combine(directory, "telemetry.db");
+        try
+        {
+            await Assert.That(Directory.Exists(directory)).IsFalse();
+            SqliteTelemetrySink sink = new(path, TimeProvider.System);
+            try
+            {
+                await Assert.That(Directory.Exists(directory)).IsTrue();
+                await Assert.That(File.Exists(path)).IsTrue();
+            }
+            finally
+            {
+                await sink.DisposeAsync().ConfigureAwait(false);
+            }
+        }
+        finally
+        {
+            DeleteDb(path);
+            try
+            {
+                string? parent = Path.GetDirectoryName(directory);
+                if (parent is not null && Directory.Exists(parent))
+                {
+                    Directory.Delete(parent, recursive: true);
+                }
+            }
+            catch (IOException)
+            {
+            }
+        }
+    }
+
+    [Test]
     public async Task Migration_Creates_Schema_And_Is_Idempotent()
     {
         string path = CreateTempDbPath();

@@ -35,12 +35,12 @@ static async Task<int> RunImportAsync(string[] args)
                   CombineIfDirectory(Environment.GetEnvironmentVariable("TESLA_TELEMETRY_RAW_CAPTURE_DIR"), "raw-frames.jsonl");
     string database = ReadOption(args, "--db") ??
                       Environment.GetEnvironmentVariable("TESLA_TELEMETRY_SQLITE_PATH") ??
-                      "/data/telemetry.db";
+                      "/data/db/telemetry.db";
 
     if (string.IsNullOrWhiteSpace(jsonl) && string.IsNullOrWhiteSpace(raw))
     {
         await Console.Error.WriteLineAsync(
-            "Usage: import --db /data/telemetry.db --jsonl /data/jsonl/telemetry.jsonl [--raw /data/jsonl/raw/raw-frames.jsonl]").ConfigureAwait(false);
+            "Usage: import --db /data/db/telemetry.db --jsonl /data/jsonl/telemetry.jsonl [--raw /data/jsonl/raw/raw-frames.jsonl]").ConfigureAwait(false);
         return 1;
     }
 

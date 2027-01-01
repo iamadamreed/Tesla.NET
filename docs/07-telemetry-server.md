@@ -48,7 +48,9 @@ JSON Lines and SQLite are independently enable-able. JSON Lines stays on as a ba
 
 ## Storage
 
-`SqliteTelemetrySink` opens `TESLA_TELEMETRY_SQLITE_PATH` (default `/data/telemetry.db` in the Compose sample), enables WAL, sets a busy timeout, and commits batched inserts in a transaction. Graceful shutdown flushes queued writes before the process exits.
+`SqliteTelemetrySink` opens `TESLA_TELEMETRY_SQLITE_PATH` (default `/data/db/telemetry.db` in the Compose sample), enables WAL, sets a busy timeout, and commits batched inserts in a transaction. The sink creates the database directory if it is missing. Graceful shutdown flushes queued writes before the process exits.
+
+Compose keeps the existing `telemetry-jsonl:/data/jsonl` volume and adds `telemetry-db:/data/db`. Upgrading an existing deployment does not remount or hide previously captured JSONL or raw frames. After upgrade, import those files into `/data/db/telemetry.db`.
 
 Schema version is stored in `PRAGMA user_version`. Version 1 creates:
 
@@ -65,7 +67,7 @@ Indexes on `(vin, created_at)` and `(field, created_at)` support trip and mileag
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `TESLA_TELEMETRY_SQLITE_PATH` | `/data/telemetry.db` in Compose | SQLite database file |
+| `TESLA_TELEMETRY_SQLITE_PATH` | `/data/db/telemetry.db` in Compose | SQLite database file |
 | `TESLA_TELEMETRY_SQLITE_ENABLED` | `true` | Set `false` to disable the SQLite sink |
 | `TESLA_TELEMETRY_JSONL_DIR` | `/data/jsonl` in Compose | JSON Lines directory |
 | `TESLA_TELEMETRY_JSONL_ENABLED` | `true` | Set `false` to disable the JSON Lines sink |
@@ -77,16 +79,16 @@ The sample host can backfill SQLite from existing JSON Lines files. Import accep
 
 ```bash
 dotnet run --project samples/Tesla.Telemetry.Server.Host -f net10.0 -- import \
-  --db /data/telemetry.db \
+  --db /data/db/telemetry.db \
   --jsonl /data/jsonl/telemetry.jsonl \
   --raw /data/jsonl/raw/raw-frames.jsonl
 ```
 
-Inside Compose, after the `/data` volume is mounted:
+Inside Compose, with the JSON Lines and SQLite volumes mounted:
 
 ```bash
 docker compose exec tesla-telemetry dotnet Tesla.Telemetry.Server.Host.dll import \
-  --db /data/telemetry.db \
+  --db /data/db/telemetry.db \
   --jsonl /data/jsonl/telemetry.jsonl
 ```
 
@@ -207,4 +209,4 @@ Set `TESLA_TELEMETRY_RAW_CAPTURE_DIR` (or `RawCaptureDirectory`) to append every
 
 ## Docker Compose
 
-See [samples/Tesla.Telemetry.Server.Host/README.md](../samples/Tesla.Telemetry.Server.Host/README.md).
+See [samples/Tesla.Telemetry.Server.Host/README.md](../samples/Tesla.Telemetry.Server.Host/README.md). Existing deployments keep `telemetry-jsonl:/data/jsonl`. SQLite is stored on the separate `telemetry-db:/data/db` volume.

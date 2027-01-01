@@ -68,7 +68,7 @@ public sealed class TeslaTelemetryServerOptions
 
     /// <summary>
     /// Gets or sets the SQLite database path. When empty, the SQLite sink is not registered.
-    /// Sample and Compose defaults use <c>/data/telemetry.db</c>.
+    /// Sample and Compose defaults use <c>/data/db/telemetry.db</c>.
     /// </summary>
     public string? SqlitePath { get; set; }
 
