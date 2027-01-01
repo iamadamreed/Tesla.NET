@@ -28,7 +28,19 @@ public static class FleetTelemetryStreamCodec
         string senderId,
         string deviceId,
         uint createdAt,
-        ReadOnlySpan<byte> messageId)
+        ReadOnlySpan<byte> messageId) =>
+        EncodeStream(txid, topic, payload, senderId, deviceId, createdAt, messageId, deliveredAtEpochMs: 0);
+
+    /// <summary>Encodes a stream frame, including <c>delivered_at_epoch_ms</c> when it is non-zero.</summary>
+    public static byte[] EncodeStream(
+        ReadOnlySpan<byte> txid,
+        string topic,
+        ReadOnlySpan<byte> payload,
+        string senderId,
+        string deviceId,
+        uint createdAt,
+        ReadOnlySpan<byte> messageId,
+        ulong deliveredAtEpochMs)
     {
         FlatBufferBuilder builder = new();
         int sender = builder.CreateString(Encoding.UTF8.GetBytes(senderId));
@@ -47,6 +59,12 @@ public static class FleetTelemetryStreamCodec
         builder.Slot(3);
         builder.AddOffset(device);
         builder.Slot(4);
+        if (deliveredAtEpochMs != 0)
+        {
+            builder.AddULong(deliveredAtEpochMs);
+            builder.Slot(5);
+        }
+
         int stream = builder.EndObject();
         return FinishEnvelope(builder, txid, topic, stream, messageId, MessageFlatbuffersStream);
     }
@@ -91,7 +109,9 @@ public static class FleetTelemetryStreamCodec
             CreatedAt = stream.GetUInt(4),
             SenderId = stream.GetString(6),
             Payload = stream.GetByteVector(8),
+            DeviceType = stream.GetString(10),
             DeviceId = stream.GetString(12),
+            DeliveredAtEpochMs = stream.GetULong(14),
         };
     }
 

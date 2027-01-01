@@ -106,6 +106,7 @@ internal sealed class TelemetryTestHost : IAsyncDisposable
         destination.AllowedVins = source.AllowedVins;
         destination.AllowNonLoopbackBind = source.AllowNonLoopbackBind;
         destination.JsonLinesDirectory = source.JsonLinesDirectory;
+        destination.RawCaptureDirectory = source.RawCaptureDirectory;
         destination.MaxMessageBytes = source.MaxMessageBytes;
         destination.RateLimitMessages = source.RateLimitMessages;
         destination.RateLimitWindow = source.RateLimitWindow;

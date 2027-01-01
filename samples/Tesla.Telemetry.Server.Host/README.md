@@ -39,3 +39,7 @@ dotnet run --project samples/Tesla.Telemetry.Server.Host -f net10.0
 ```
 
 The default bind is `127.0.0.1:8080`.
+
+Set `TESLA_TELEMETRY_ALLOW_PAYLOAD_FALLBACK=true` only when the tunnel cannot forward a client certificate. In that mode the receiver binds VIN from the FlatBuffers envelope `DeviceId` when the protobuf `vin` is empty, and still enforces `TESLA_TELEMETRY_ALLOWED_VINS`.
+
+Set `TESLA_TELEMETRY_RAW_CAPTURE_DIR` to a writable directory to record each received binary frame as JSON Lines (`received_at`, `frame_base64`). Leave it unset unless you are collecting fixtures.

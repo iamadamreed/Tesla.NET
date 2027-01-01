@@ -15,7 +15,7 @@ namespace Tesla.Telemetry.Server;
 /// <c>server/streaming/server.go</c>, <c>server/streaming/socket.go</c>,
 /// <c>telemetry/serializer.go</c>, and <c>messages/identity.go</c>.
 /// </remarks>
-public sealed partial class TeslaTelemetryServer
+public sealed partial class TeslaTelemetryServer : IAsyncDisposable
 {
     private readonly TeslaTelemetryServerOptions _options;
     private readonly TeslaTelemetryRequestAuthenticator _authenticator;
@@ -24,6 +24,7 @@ public sealed partial class TeslaTelemetryServer
     private readonly ITelemetryCrossCheck? _crossCheck;
     private readonly ILogger<TeslaTelemetryServer> _logger;
     private readonly TimeProvider _timeProvider;
+    private readonly TelemetryRawFrameCapture? _rawCapture;
 
     /// <summary>Initializes the server.</summary>
     public TeslaTelemetryServer(
@@ -48,6 +49,18 @@ public sealed partial class TeslaTelemetryServer
         _logger = logger;
         _timeProvider = timeProvider;
         _crossCheck = crossCheck;
+        _rawCapture = string.IsNullOrWhiteSpace(options.RawCaptureDirectory)
+            ? null
+            : new TelemetryRawFrameCapture(options.RawCaptureDirectory, timeProvider);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask DisposeAsync()
+    {
+        if (_rawCapture is not null)
+        {
+            await _rawCapture.DisposeAsync().ConfigureAwait(false);
+        }
     }
 
     /// <summary>Handles <c>/status</c> and the vehicle WebSocket on <c>/</c>.</summary>
@@ -168,13 +181,14 @@ public sealed partial class TeslaTelemetryServer
 
             byte[] frame = assembled.ToArray();
             assembled.SetLength(0);
+            await CaptureFrameAsync(frame, cancellationToken).ConfigureAwait(false);
             if (!limiter.TryAcquire())
             {
                 continue;
             }
 
-            await ProcessFrameAsync(socket, auth, frame, cancellationToken).ConfigureAwait(false);
-            sessionVin = await EnsurePayloadSessionAsync(auth, frame, sessionVin, connectionId, cancellationToken).ConfigureAwait(false);
+            string? acceptedVin = await ProcessFrameAsync(socket, auth, frame, cancellationToken).ConfigureAwait(false);
+            sessionVin = await EnsurePayloadSessionAsync(auth, acceptedVin, sessionVin, connectionId, cancellationToken).ConfigureAwait(false);
         }
 
         return sessionVin;
@@ -192,12 +206,12 @@ public sealed partial class TeslaTelemetryServer
         await socket.CloseAsync(status, description, cancellationToken).ConfigureAwait(false);
     }
 
-    private async Task ProcessFrameAsync(WebSocket socket, AuthenticationResult auth, byte[] frame, CancellationToken cancellationToken)
+    private async Task<string?> ProcessFrameAsync(WebSocket socket, AuthenticationResult auth, byte[] frame, CancellationToken cancellationToken)
     {
         if (frame.Length > _options.MaxMessageBytes)
         {
             await SendAsync(socket, FleetTelemetryStreamCodec.EncodeError([], "incorrect message format"), cancellationToken).ConfigureAwait(false);
-            return;
+            return null;
         }
 
         FleetTelemetryStreamMessage message;
@@ -209,14 +223,14 @@ public sealed partial class TeslaTelemetryServer
         {
             LogUnknownMessage(_logger, ex);
             await SendAsync(socket, FleetTelemetryStreamCodec.EncodeAck([], string.Empty, []), cancellationToken).ConfigureAwait(false);
-            return;
+            return null;
         }
 
         FleetTelemetryRecordKind kind = FleetTelemetryRecordParser.ParseTopic(string.IsNullOrEmpty(message.Topic) ? "V" : message.Topic);
         if (kind == FleetTelemetryRecordKind.Unknown)
         {
-            await SendAsync(socket, FleetTelemetryStreamCodec.EncodeAck(message.Txid, message.Topic, message.MessageId), cancellationToken).ConfigureAwait(false);
-            return;
+            await AckAsync(socket, message, cancellationToken).ConfigureAwait(false);
+            return null;
         }
 
         FleetTelemetryRecord parsed;
@@ -228,40 +242,56 @@ public sealed partial class TeslaTelemetryServer
         {
             LogUnexpectedRecord(_logger, ex);
             await SendAsync(socket, FleetTelemetryStreamCodec.EncodeError(message.Txid, "incorrect message format"), cancellationToken).ConfigureAwait(false);
-            return;
+            return null;
         }
 
         string? vin = ResolveVin(auth, TelemetryRecordFactory.ReadPayloadVin(parsed), message);
         if (vin is null)
         {
-            await SendAsync(socket, FleetTelemetryStreamCodec.EncodeAck(message.Txid, message.Topic, message.MessageId), cancellationToken).ConfigureAwait(false);
-            return;
+            await AckAsync(socket, message, cancellationToken).ConfigureAwait(false);
+            return null;
         }
 
         await WriteParsedRecordAsync(parsed, vin, cancellationToken).ConfigureAwait(false);
-        await SendAsync(socket, FleetTelemetryStreamCodec.EncodeAck(message.Txid, message.Topic, message.MessageId), cancellationToken).ConfigureAwait(false);
+        await AckAsync(socket, message, cancellationToken).ConfigureAwait(false);
+        return vin;
     }
 
     private async Task<string?> EnsurePayloadSessionAsync(
         AuthenticationResult auth,
-        byte[] frame,
+        string? acceptedVin,
         string? sessionVin,
         string connectionId,
         CancellationToken cancellationToken)
     {
-        if (sessionVin is not null || !auth.IdentifyByPayloadVin)
+        if (sessionVin is not null || !auth.IdentifyByPayloadVin || string.IsNullOrWhiteSpace(acceptedVin))
         {
             return sessionVin;
         }
 
-        sessionVin = TryPeekVin(frame);
-        if (sessionVin is not null)
+        await WriteConnectivityAsync(acceptedVin, connectionId, ConnectivityEvent.Connected, cancellationToken).ConfigureAwait(false);
+        return acceptedVin;
+    }
+
+    private async Task CaptureFrameAsync(byte[] frame, CancellationToken cancellationToken)
+    {
+        if (_rawCapture is null)
         {
-            await WriteConnectivityAsync(sessionVin, connectionId, ConnectivityEvent.Connected, cancellationToken).ConfigureAwait(false);
+            return;
         }
 
-        return sessionVin;
+        try
+        {
+            await _rawCapture.WriteAsync(frame, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            LogRawCaptureFailed(_logger, ex);
+        }
     }
+
+    private static Task AckAsync(WebSocket socket, FleetTelemetryStreamMessage message, CancellationToken cancellationToken) =>
+        SendAsync(socket, FleetTelemetryStreamCodec.EncodeAck(message.Txid, message.Topic, []), cancellationToken);
 
     private async Task WriteParsedRecordAsync(FleetTelemetryRecord parsed, string vin, CancellationToken cancellationToken)
     {
@@ -287,6 +317,9 @@ public sealed partial class TeslaTelemetryServer
 
     private string? ResolveVin(AuthenticationResult auth, string? payloadVin, FleetTelemetryStreamMessage message)
     {
+        string? payload = TelemetryVinResolver.NormalizePayloadVin(payloadVin);
+        string? envelopeVin = TelemetryVinResolver.ReadEnvelopeVin(message);
+
         if (auth.Identity is not null)
         {
             if (!string.IsNullOrEmpty(message.SenderId) &&
@@ -297,57 +330,48 @@ public sealed partial class TeslaTelemetryServer
                 return null;
             }
 
-            if (!string.IsNullOrEmpty(payloadVin) &&
-                !string.Equals(NormalizeVin(payloadVin), NormalizeVin(auth.Identity.DeviceId), StringComparison.OrdinalIgnoreCase))
+            if (payload is not null && !TelemetryVinResolver.SameVin(payload, auth.Identity.DeviceId))
             {
-                LogVinMismatch(_logger, payloadVin, auth.Identity.DeviceId);
+                LogVinMismatch(_logger, payload, auth.Identity.DeviceId);
+                return null;
+            }
+
+            if (!string.IsNullOrWhiteSpace(message.DeviceId) &&
+                !TelemetryVinResolver.SameVin(message.DeviceId, auth.Identity.DeviceId))
+            {
+                LogVinMismatch(_logger, message.DeviceId, auth.Identity.DeviceId);
                 return null;
             }
 
             return auth.Identity.DeviceId;
         }
 
-        if (string.IsNullOrWhiteSpace(payloadVin))
+        if (payload is not null && envelopeVin is not null && !TelemetryVinResolver.SameVin(payload, envelopeVin))
+        {
+            LogVinMismatch(_logger, payload, envelopeVin);
+            return null;
+        }
+
+        string? vin = envelopeVin ?? payload;
+        if (vin is null)
         {
             LogMissingVin(_logger);
             return null;
         }
 
-        if (_options.AllowedVins.Count > 0 &&
-            !_options.AllowedVins.Contains(payloadVin, StringComparer.OrdinalIgnoreCase))
-        {
-            LogVinNotAllowed(_logger, payloadVin);
-            return null;
-        }
-
         if (_options.AllowedVins.Count == 0)
         {
-            LogEmptyAllowList(_logger, payloadVin);
+            LogEmptyAllowList(_logger, vin);
             return null;
         }
 
-        return payloadVin;
-    }
-
-    private static string NormalizeVin(string vin) => vin.Replace(".", "-", StringComparison.Ordinal);
-
-    private static string? TryPeekVin(byte[] frame)
-    {
-        try
+        if (!TelemetryVinResolver.IsAllowed(_options.AllowedVins, vin))
         {
-            FleetTelemetryStreamMessage message = FleetTelemetryStreamCodec.Decode(frame);
-            FleetTelemetryRecordKind kind = FleetTelemetryRecordParser.ParseTopic(string.IsNullOrEmpty(message.Topic) ? "V" : message.Topic);
-            if (kind == FleetTelemetryRecordKind.Unknown)
-            {
-                return null;
-            }
-
-            return FleetTelemetryRecordParser.ParseProtobuf(kind, message.Payload).Vin;
-        }
-        catch (Exception)
-        {
+            LogVinNotAllowed(_logger, vin);
             return null;
         }
+
+        return vin;
     }
 
     private async Task WriteConnectivityAsync(string vin, string connectionId, ConnectivityEvent status, CancellationToken cancellationToken)
@@ -394,4 +418,7 @@ public sealed partial class TeslaTelemetryServer
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "dropping telemetry for VIN {Vin}; TunnelPayload allow-list is empty")]
     private static partial void LogEmptyAllowList(ILogger logger, string vin);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "raw_frame_capture_failed")]
+    private static partial void LogRawCaptureFailed(ILogger logger, Exception exception);
 }

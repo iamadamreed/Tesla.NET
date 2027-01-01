@@ -5,6 +5,7 @@ static Tesla.Telemetry.Server.FleetTelemetryStreamCodec.Decode(System.ReadOnlySp
 static Tesla.Telemetry.Server.FleetTelemetryStreamCodec.EncodeAck(System.ReadOnlySpan<byte> txid, string! topic, System.ReadOnlySpan<byte> messageId) -> byte[]!
 static Tesla.Telemetry.Server.FleetTelemetryStreamCodec.EncodeError(System.ReadOnlySpan<byte> txid, string! error) -> byte[]!
 static Tesla.Telemetry.Server.FleetTelemetryStreamCodec.EncodeStream(System.ReadOnlySpan<byte> txid, string! topic, System.ReadOnlySpan<byte> payload, string! senderId, string! deviceId, uint createdAt, System.ReadOnlySpan<byte> messageId) -> byte[]!
+static Tesla.Telemetry.Server.FleetTelemetryStreamCodec.EncodeStream(System.ReadOnlySpan<byte> txid, string! topic, System.ReadOnlySpan<byte> payload, string! senderId, string! deviceId, uint createdAt, System.ReadOnlySpan<byte> messageId, ulong deliveredAtEpochMs) -> byte[]!
 static Tesla.Telemetry.Server.FleetTelemetryStreamCodec.ReadMessageType(System.ReadOnlySpan<byte> frame) -> byte
 static Tesla.Telemetry.Server.Rfc9440CertificateParser.ParseAccessDerBase64(string! headerValue) -> System.Security.Cryptography.X509Certificates.X509Certificate2!
 static Tesla.Telemetry.Server.Rfc9440CertificateParser.ParseLeaf(string! headerValue) -> System.Security.Cryptography.X509Certificates.X509Certificate2!
@@ -27,8 +28,12 @@ Tesla.Telemetry.Server.FleetTelemetryStreamCodec
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.CreatedAt.get -> uint
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.CreatedAt.init -> void
+Tesla.Telemetry.Server.FleetTelemetryStreamMessage.DeliveredAtEpochMs.get -> ulong
+Tesla.Telemetry.Server.FleetTelemetryStreamMessage.DeliveredAtEpochMs.init -> void
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.DeviceId.get -> string!
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.DeviceId.init -> void
+Tesla.Telemetry.Server.FleetTelemetryStreamMessage.DeviceType.get -> string!
+Tesla.Telemetry.Server.FleetTelemetryStreamMessage.DeviceType.init -> void
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.FleetTelemetryStreamMessage() -> void
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.MessageId.get -> byte[]!
 Tesla.Telemetry.Server.FleetTelemetryStreamMessage.MessageId.init -> void
@@ -86,6 +91,7 @@ Tesla.Telemetry.Server.TeslaTelemetryAuthMode.DirectMtls = 2 -> Tesla.Telemetry.
 Tesla.Telemetry.Server.TeslaTelemetryAuthMode.TunnelClientCert = 0 -> Tesla.Telemetry.Server.TeslaTelemetryAuthMode
 Tesla.Telemetry.Server.TeslaTelemetryAuthMode.TunnelPayload = 1 -> Tesla.Telemetry.Server.TeslaTelemetryAuthMode
 Tesla.Telemetry.Server.TeslaTelemetryServer
+Tesla.Telemetry.Server.TeslaTelemetryServer.DisposeAsync() -> System.Threading.Tasks.ValueTask
 Tesla.Telemetry.Server.TeslaTelemetryServer.HandleAsync(Microsoft.AspNetCore.Http.HttpContext! context) -> System.Threading.Tasks.Task!
 Tesla.Telemetry.Server.TeslaTelemetryServer.TeslaTelemetryServer(Tesla.Telemetry.Server.TeslaTelemetryServerOptions! options, Tesla.Telemetry.Server.VehicleCertificateValidator! validator, Tesla.Telemetry.Server.ITelemetrySink! sink, Tesla.Telemetry.Server.TelemetrySanityChecker! sanityChecker, Microsoft.Extensions.Logging.ILogger<Tesla.Telemetry.Server.TeslaTelemetryServer!>! logger, System.TimeProvider! timeProvider, Tesla.Telemetry.Server.ITelemetryCrossCheck? crossCheck = null) -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions
@@ -117,6 +123,8 @@ Tesla.Telemetry.Server.TeslaTelemetryServerOptions.Mode.get -> Tesla.Telemetry.S
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.Mode.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.Port.get -> int
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.Port.set -> void
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.RawCaptureDirectory.get -> string?
+Tesla.Telemetry.Server.TeslaTelemetryServerOptions.RawCaptureDirectory.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.RateLimitMessages.get -> int
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.RateLimitMessages.set -> void
 Tesla.Telemetry.Server.TeslaTelemetryServerOptions.RateLimitWindow.get -> System.TimeSpan
