@@ -37,7 +37,7 @@ Decoded records can be written to:
 
 - `ChannelTelemetrySink` for in-process consumers
 - `LoggingTelemetrySink`
-- `JsonLinesFileTelemetrySink`, one JSON object per line: VIN, `created_at`, and field-to-value pairs
+- `JsonLinesFileTelemetrySink`, one JSON object per line: VIN, `created_at`, and field-to-value pairs. Numbers stay numeric, and `Location` stays a structured latitude/longitude object.
 
 Sanity checks flag non-monotonic `created_at`, odometer jumps, and implausible location deltas. Flagged records are still delivered.
 

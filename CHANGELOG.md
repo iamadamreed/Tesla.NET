@@ -27,3 +27,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Fleet Telemetry config JSON omits empty `include_fields` and validates Tesla include-field and Self-Driving delta rules.
 - Vehicle list models now expose `user_id`, `tokens`, `id_s`, `calendar_enabled`, backseat token fields, and `option_codes`.
 - Telemetry configuration and sink keys now use official protobuf field names such as `DCDCEnable` instead of rewritten C# identifiers.
+- JSON Lines output now keeps numeric telemetry values numeric and writes `Location` as a structured latitude/longitude object.

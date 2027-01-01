@@ -98,11 +98,42 @@ Observed envelope differences versus `messages/tesla`:
 - Decode reads `sender_id` (slot 6) and `device_id` (slot 12). It does not expose `device_type` (slot 10) or `delivered_at_epoch_ms` (slot 14).
 - Official identity prefers `device_type` + `device_id`. `sender_id` is deprecated and typically `vehicle_device.<VIN>` or similar.
 - Encode uses `StartObject(6)` for the stream table, matching generated `FlatbuffersStreamStart`.
-- VIN extraction from payload vs certificate is being fixed separately. Payload `vin` can be empty; connectivity uses `device_id` from the certificate subject.
+- VIN extraction from payload vs certificate is on PR #3. Live frames in this sample left protobuf `vin` empty and put the VIN in envelope `DeviceId`.
+
+## Live frame verification
+
+Forty-six frames captured on 2027-01-01 from a Model Y on firmware 2026.44.25, fleet telemetry client 1.3.1, user-agent Hermes/1.16.9, were decoded locally. The frames contain a real VIN and real coordinates, so they are not in this repository. Counts below omit those values. Decoding used the envelope reader from `cursor/telemetry-vin-deviceid-7c0e` (`ed4b318`, PR #3) and Tesla's Go reference `messages.StreamMessageFromBytes` plus `protos.Payload` unmarshal from fleet-telemetry `fed2634bcbc4003b614195043deefe4858cf8c4d`.
+
+| Check | Result |
+| --- | --- |
+| Frames decoded by Go and by Tesla.NET | 46 / 46, 0 errors |
+| Topic | `V` × 46 |
+| Envelope `messageType` | FlatbuffersStream (4) × 46 |
+| `DeviceType` | `vehicle_device` × 46 |
+| `DeviceId` present | 46 / 46 |
+| `SenderId` present | 46 / 46 |
+| `DeliveredAtEpochMs` | 0 on all 46 (vehicle omitted the field) |
+| Protobuf `vin` present | 0 / 46 |
+| `is_resend` | false × 46 |
+| Datums per frame | 1 × 46 |
+| Unknown `Field` numbers | 0 |
+| Go vs Tesla.NET field/oneof pairs | identical |
+
+| Field | Count | Wire oneof | Documented type |
+| --- | --- | --- | --- |
+| `Location` | 25 | `location_value` | Location |
+| `VehicleSpeed` | 16 | `double_value` | real |
+| `Odometer` | 5 | `double_value` | real |
+
+No string-vs-typed fallback appeared. The capture config did not set `prefer_typed`. Client 1.3.1 always sends typed data, which matches these frames. Recommendation: leave `prefer_typed` unset, or set it true for older firmware; do not expect string values from this client.
+
+This audit branch still does not map envelope `DeviceType` or `DeliveredAtEpochMs`. PR #3 adds those fields. Payload VIN is empty on every live frame, so VIN binding must use envelope `DeviceId`, which PR #3 implements.
+
+JSON Lines previously flattened `Location` to a `"lat,lon"` string. Sink conversion already kept structured latitude/longitude and full `double` precision for `Odometer` and `VehicleSpeed`. JSON Lines now writes numbers as JSON numbers and `Location` as `{ "latitude", "longitude" }`. A synthetic fixture with fake VIN `5YJ3E1EA0KF000001` and coordinates `37.0,-122.0` covers that path.
 
 ## Remaining unknowns
 
-- Live vehicle payloads were not captured in this audit. Typed oneof expectations come from Available Data plus the proto, not from a car.
+- This live sample covers only `Location`, `VehicleSpeed`, and `Odometer`. Other fields were not present in the 46 frames.
 - Firmware can change a field's oneof. The converter accepts whichever oneof is present.
 - Exact `vehicle_data` JSON types for `sentry_mode`, `shift_state` nullability, and some nested objects vary by firmware. Official Fleet API pages omit full response schemas.
 - `RouteLastUpdated` is documented as broken.
