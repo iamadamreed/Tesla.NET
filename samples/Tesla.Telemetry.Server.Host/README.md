@@ -6,9 +6,9 @@ Self-contained Docker Compose stack for an Ubuntu 22.04 host that already runs D
 
 - `tesla-telemetry`: the receiver in `TunnelClientCert` mode, listening on the private compose network
 - `cloudflared`: a remotely-managed Cloudflare Tunnel using `TUNNEL_TOKEN` from `.env`
-- JSON Lines output on the named volume `telemetry-jsonl`
+- JSON Lines output under `/data/jsonl` and SQLite at `/data/telemetry.db` on the named volume `telemetry-data`
 
-To write JSON Lines to a host directory instead, replace the named volume with a bind mount such as `./jsonl:/data/jsonl`.
+The `/data` volume keeps both the JSON Lines backup and the SQLite database across image rebuilds. To persist on the host instead, replace the named volume with a bind mount such as `./data:/data`. JSON Lines and SQLite can be disabled independently with `TESLA_TELEMETRY_JSONL_ENABLED=false` or `TESLA_TELEMETRY_SQLITE_ENABLED=false`.
 
 ## Deploy
 
@@ -43,3 +43,13 @@ The default bind is `127.0.0.1:8080`.
 Set `TESLA_TELEMETRY_ALLOW_PAYLOAD_FALLBACK=true` only when the tunnel cannot forward a client certificate. In that mode the receiver binds VIN from the FlatBuffers envelope `DeviceId` when the protobuf `vin` is empty, and still enforces `TESLA_TELEMETRY_ALLOWED_VINS`.
 
 Set `TESLA_TELEMETRY_RAW_CAPTURE_DIR` to a writable directory to record each received binary frame as JSON Lines (`received_at`, `frame_base64`). Leave it unset unless you are collecting fixtures.
+
+SQLite persistence is enabled by default at `TESLA_TELEMETRY_SQLITE_PATH` (`telemetry.db` locally, `/data/telemetry.db` in Compose). See [docs/07-telemetry-server.md](../../docs/07-telemetry-server.md) for schema, import, and example queries.
+
+Backfill SQLite from existing JSON Lines files:
+
+```bash
+dotnet run --project samples/Tesla.Telemetry.Server.Host -f net10.0 -- import \
+  --db telemetry.db \
+  --jsonl jsonl/telemetry.jsonl
+```

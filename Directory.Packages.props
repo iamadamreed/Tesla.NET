@@ -23,6 +23,9 @@
     <PackageVersion Include="Google.Protobuf" Version="3.37.1" />
     <PackageVersion Include="Grpc.Tools" Version="2.86.0" />
 
+    <!-- SQLite persistence for the telemetry receiver -->
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+
     <!-- Microsoft.Extensions (note: Abstractions bundled in net11.0 shared framework; guard PackageReference with Condition="'$(TargetFramework)' != 'net11.0'") -->
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />

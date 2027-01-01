@@ -26,6 +26,6 @@ Tesla.NET/
 - `Tesla.Auth`, `Tesla.FleetApi`, and `Tesla.Telemetry` reference only Abstractions.
 - `Tesla.Extensions.DependencyInjection` registers auth, token storage, and the narrow Fleet API client.
 - `Tesla.Telemetry` owns protobuf generation and telemetry-config signing.
-- `Tesla.Telemetry.Server` references Abstractions and Telemetry and hosts the vehicle WebSocket.
+- `Tesla.Telemetry.Server` references Abstractions and Telemetry and hosts the vehicle WebSocket. JSON Lines and SQLite sinks are optional and independently enable-able.
 
 These rules are enforced by `ProjectGraphTests`.

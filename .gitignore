@@ -37,3 +37,9 @@ Thumbs.db
 .env.*
 !.env.example
 tokens.json
+
+# Local telemetry databases
+*.db
+*.db-wal
+*.db-shm
+jsonl/

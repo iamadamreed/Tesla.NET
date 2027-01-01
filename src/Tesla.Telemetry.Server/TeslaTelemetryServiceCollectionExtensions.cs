@@ -48,7 +48,8 @@ public static class TeslaTelemetryServiceCollectionExtensions
             sp.GetRequiredService<TelemetrySanityChecker>(),
             sp.GetRequiredService<ILogger<TeslaTelemetryServer>>(),
             sp.GetRequiredService<TimeProvider>(),
-            sp.GetService<ITelemetryCrossCheck>()));
+            sp.GetService<ITelemetryCrossCheck>(),
+            sp.GetServices<ITelemetryRawFrameSink>()));
         return services;
     }
 
@@ -95,15 +96,26 @@ public static class TeslaTelemetryServiceCollectionExtensions
         services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, LoggingTelemetrySink>(
             static sp => sp.GetRequiredService<LoggingTelemetrySink>()));
 
-        if (string.IsNullOrWhiteSpace(options.JsonLinesDirectory))
+        if (options.JsonLinesEnabled && !string.IsNullOrWhiteSpace(options.JsonLinesDirectory))
+        {
+            string directory = options.JsonLinesDirectory;
+            services.TryAddSingleton(_ => new JsonLinesFileTelemetrySink(directory));
+            services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, JsonLinesFileTelemetrySink>(
+                static sp => sp.GetRequiredService<JsonLinesFileTelemetrySink>()));
+        }
+
+        if (!options.SqliteEnabled || string.IsNullOrWhiteSpace(options.SqlitePath))
         {
             return;
         }
 
-        string directory = options.JsonLinesDirectory;
-        services.TryAddSingleton(_ => new JsonLinesFileTelemetrySink(directory));
-        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, JsonLinesFileTelemetrySink>(
-            static sp => sp.GetRequiredService<JsonLinesFileTelemetrySink>()));
+        services.TryAddSingleton(static sp => new SqliteTelemetrySink(
+            sp.GetRequiredService<TeslaTelemetryServerOptions>(),
+            sp.GetRequiredService<TimeProvider>()));
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetrySink, SqliteTelemetrySink>(
+            static sp => sp.GetRequiredService<SqliteTelemetrySink>()));
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<ITelemetryRawFrameSink, SqliteTelemetrySink>(
+            static sp => sp.GetRequiredService<SqliteTelemetrySink>()));
     }
 
     private static X509Certificate2 LoadServerCertificate(string certificatePath, string keyPath)

@@ -106,6 +106,12 @@ internal sealed class TelemetryTestHost : IAsyncDisposable
         destination.AllowedVins = source.AllowedVins;
         destination.AllowNonLoopbackBind = source.AllowNonLoopbackBind;
         destination.JsonLinesDirectory = source.JsonLinesDirectory;
+        destination.JsonLinesEnabled = source.JsonLinesEnabled;
+        destination.SqlitePath = source.SqlitePath;
+        destination.SqliteEnabled = source.SqliteEnabled;
+        destination.SqliteBusyTimeoutMilliseconds = source.SqliteBusyTimeoutMilliseconds;
+        destination.SqliteBatchSize = source.SqliteBatchSize;
+        destination.SqliteFlushInterval = source.SqliteFlushInterval;
         destination.RawCaptureDirectory = source.RawCaptureDirectory;
         destination.MaxMessageBytes = source.MaxMessageBytes;
         destination.RateLimitMessages = source.RateLimitMessages;

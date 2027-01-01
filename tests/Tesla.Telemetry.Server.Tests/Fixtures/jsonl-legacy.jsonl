@@ -1,0 +1,5 @@
+{"vin":"5YJ3E1EA0KF000001","created_at":"2027-01-01T00:00:00.0000000Z","kind":"VehicleData","fields":{"Location":"37.0,-122.0","Odometer":"100.5","Gear":"ShiftStateD","VehicleSpeed":"12.5","Soc":"80"}}
+{"vin":"5YJ3E1EA0KF000001","created_at":"2027-01-01T00:10:00.0000000Z","kind":"VehicleData","fields":{"Location":"37.01,-122.01","Odometer":"108.25","Gear":"ShiftStateP","VehicleSpeed":"0","Soc":"79"}}
+{"vin":"5YJ3E1EA0KF000001","created_at":"2027-01-01T00:00:00.0000000Z","kind":"Connectivity","fields":{"status":"Connected","connection_id":"conn-legacy"}}
+{"vin":"5YJ3E1EA0KF000001","created_at":"2027-01-01T00:11:00.0000000Z","kind":"Alerts","fields":{"alerts":[{"name":"SyntheticAlert","audiences":["Customer"],"started_at":"2027-01-01T00:11:00.0000000Z","ended_at":null}]}}
+{"vin":"5YJ3E1EA0KF000001","created_at":"2027-01-01T00:12:00.0000000Z","kind":"Errors","fields":{"errors":[{"name":"SyntheticError","body":"example","created_at":"2027-01-01T00:12:00.0000000Z","tags":{"code":"1"}}]}}

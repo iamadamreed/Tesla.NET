@@ -42,8 +42,98 @@ Decoded records can be written to:
 - `ChannelTelemetrySink` for in-process consumers
 - `LoggingTelemetrySink`
 - `JsonLinesFileTelemetrySink`, one JSON object per line: VIN, `created_at`, and field-to-value pairs. Numbers stay numeric, and `Location` stays a structured latitude/longitude object.
+- `SqliteTelemetrySink`, a durable SQLite database that runs alongside JSON Lines
 
-Sanity checks flag non-monotonic `created_at`, odometer jumps, and implausible location deltas. Flagged records are still delivered.
+JSON Lines and SQLite are independently enable-able. JSON Lines stays on as a backup when its directory is set. Sanity checks flag non-monotonic `created_at`, odometer jumps, and implausible location deltas. Flagged records are still delivered.
+
+## Storage
+
+`SqliteTelemetrySink` opens `TESLA_TELEMETRY_SQLITE_PATH` (default `/data/telemetry.db` in the Compose sample), enables WAL, sets a busy timeout, and commits batched inserts in a transaction. Graceful shutdown flushes queued writes before the process exits.
+
+Schema version is stored in `PRAGMA user_version`. Version 1 creates:
+
+| Table | Contents |
+|---|---|
+| `records` | VIN, `created_at`, `received_at`, kind/topic, anomalies |
+| `signals` | One row per datum: field name, `value_real` / `value_integer` / `value_text` / `value_bool`, `latitude` / `longitude` for location fields, `value_json` for complex values |
+| `raw_frames` | Receive time, VIN, blob and base64 payload, envelope metadata |
+| `connections` | Connect/disconnect, auth mode, VIN, remote info, close reason |
+| `alerts` | Alert name, audiences, start/end |
+| `errors` | Error name, body, tags |
+
+Indexes on `(vin, created_at)` and `(field, created_at)` support trip and mileage queries.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TESLA_TELEMETRY_SQLITE_PATH` | `/data/telemetry.db` in Compose | SQLite database file |
+| `TESLA_TELEMETRY_SQLITE_ENABLED` | `true` | Set `false` to disable the SQLite sink |
+| `TESLA_TELEMETRY_JSONL_DIR` | `/data/jsonl` in Compose | JSON Lines directory |
+| `TESLA_TELEMETRY_JSONL_ENABLED` | `true` | Set `false` to disable the JSON Lines sink |
+| `TESLA_TELEMETRY_RAW_CAPTURE_DIR` | unset | Optional JSON Lines raw-frame backup |
+
+### JSON Lines import
+
+The sample host can backfill SQLite from existing JSON Lines files. Import accepts both the legacy string shape (`Location` as `"lat,lon"`, numbers as strings) and the structured shape from PR #4. Re-running import skips rows that were already written.
+
+```bash
+dotnet run --project samples/Tesla.Telemetry.Server.Host -f net10.0 -- import \
+  --db /data/telemetry.db \
+  --jsonl /data/jsonl/telemetry.jsonl \
+  --raw /data/jsonl/raw/raw-frames.jsonl
+```
+
+Inside Compose, after the `/data` volume is mounted:
+
+```bash
+docker compose exec tesla-telemetry dotnet Tesla.Telemetry.Server.Host.dll import \
+  --db /data/telemetry.db \
+  --jsonl /data/jsonl/telemetry.jsonl
+```
+
+### Example queries
+
+Latest odometer:
+
+```sql
+SELECT vin, created_at, value_real AS odometer_miles
+FROM signals
+WHERE field = 'Odometer'
+ORDER BY created_at DESC
+LIMIT 1;
+```
+
+Daily driven miles:
+
+```sql
+SELECT vin,
+       date(created_at) AS day,
+       MAX(value_real) - MIN(value_real) AS miles
+FROM signals
+WHERE field = 'Odometer'
+GROUP BY vin, date(created_at)
+ORDER BY day;
+```
+
+Trips by Gear transitions into Park (`ShiftStateP`):
+
+```sql
+WITH gear AS (
+  SELECT vin,
+         created_at,
+         value_text AS gear,
+         LAG(value_text) OVER (PARTITION BY vin ORDER BY created_at) AS previous_gear
+  FROM signals
+  WHERE field = 'Gear'
+)
+SELECT vin, created_at AS parked_at, previous_gear
+FROM gear
+WHERE gear IN ('ShiftStateP', 'P')
+  AND previous_gear IS NOT NULL
+  AND previous_gear NOT IN ('ShiftStateP', 'P')
+ORDER BY created_at;
+```
+
+Use synthetic identifiers in examples. Do not paste real VINs, coordinates, or odometer readings into tickets or fixtures.
 
 ## Cloudflare setup A · zone client certificates and Transform Rules
 
