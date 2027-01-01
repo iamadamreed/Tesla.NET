@@ -14,7 +14,7 @@ The default cloudflared mode is `TunnelClientCert`. That mode matches the refere
 | Mode | When to use | Identity |
 |---|---|---|
 | `TunnelClientCert` | Default behind cloudflared | VIN from the forwarded Tesla vehicle certificate |
-| `TunnelPayload` | Explicit fallback when the Cloudflare plan does not populate client-certificate fields | VIN inside each protobuf record, plus a VIN allow-list |
+| `TunnelPayload` | Explicit fallback when the Cloudflare plan does not populate client-certificate fields | VIN from envelope `DeviceId` (then protobuf `vin`), plus a VIN allow-list |
 | `DirectMtls` | Origin reachable with mutual TLS, no tunnel | VIN from the TLS client certificate |
 
 `TunnelClientCert` requires:
@@ -23,9 +23,13 @@ The default cloudflared mode is `TunnelClientCert`. That mode matches the refere
 - Optional `Client-Cert-Chain`
 - The Cloudflare-injected shared-secret header `X-Tesla-Telemetry-Proxy-Secret`
 - Full chain validation against Tesla's vehicle CA, including expiry, client-auth EKU, and digital-signature key usage
-- Every payload VIN to match the certificate VIN
+- Every payload VIN and envelope `DeviceId` to match the certificate VIN when those fields are present
 
 If no certificate is present, the server rejects the request unless `AllowTunnelPayloadFallback` is set.
+
+Vehicles send FlatBuffers `FlatbuffersStream` frames. The VIN is the envelope `DeviceId` (certificate subject CN). Deprecated `SenderId` is `vehicle_device.{VIN}`. The protobuf `vin` field is often empty; Tesla's reference receiver stamps VIN from the authenticated device id (`telemetry/serializer.go`, `telemetry/record.go`). Topics are `V`, `alerts`, `errors`, and `connectivity`. After each frame the server writes a `FlatbuffersStreamAck` with the same `txid` and topic so the vehicle keeps streaming.
+
+When `TunnelPayload` or payload fallback is active, the server binds VIN from envelope `DeviceId`, then protobuf `vin`, then `SenderId`, and still requires a non-empty allow-list match.
 
 The server never trusts Cloudflare's `cert_verified` verdict. Tesla vehicle certificates are issued by Tesla, not by Cloudflare's managed client CA.
 
@@ -101,7 +105,11 @@ If setup B rejects the synthetic self-test certificate at the edge, that is expe
 
 ## TunnelPayload fallback
 
-`TunnelPayload` is weaker than the reference server. Anyone who can reach the origin can claim any allow-listed VIN. Use it only when the deployed hostname cannot forward a client certificate. Bind privately, require the shared secret, and keep the VIN allow-list non-empty.
+`TunnelPayload` is weaker than the reference server. Anyone who can reach the origin can claim any allow-listed VIN. Use it only when the deployed hostname cannot forward a client certificate. Bind privately, require the shared secret, and keep the VIN allow-list non-empty. Fallback identity comes from the FlatBuffers envelope `DeviceId` when the protobuf `vin` is empty.
+
+## Raw frame capture
+
+Set `TESLA_TELEMETRY_RAW_CAPTURE_DIR` (or `RawCaptureDirectory`) to append every received binary WebSocket frame to `raw-frames.jsonl`. Each line is `received_at` plus `frame_base64`. Capture is off unless that directory is set.
 
 ## Vehicle configuration
 

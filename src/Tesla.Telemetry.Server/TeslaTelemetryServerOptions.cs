@@ -60,6 +60,12 @@ public sealed class TeslaTelemetryServerOptions
     /// <summary>Gets or sets the JSON Lines output directory. When empty, the file sink is not registered by the sample defaults.</summary>
     public string? JsonLinesDirectory { get; set; }
 
+    /// <summary>
+    /// Gets or sets an optional directory for raw WebSocket frame capture.
+    /// When set, each received binary frame is appended as JSON Lines with a timestamp and base64 payload.
+    /// </summary>
+    public string? RawCaptureDirectory { get; set; }
+
     /// <summary>Gets or sets the maximum accepted WebSocket frame size. Matches fleet-telemetry's 1 MiB limit.</summary>
     public int MaxMessageBytes { get; set; } = 1_000_000;
 

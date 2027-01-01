@@ -43,8 +43,54 @@ public sealed class FleetTelemetryStreamCodecTests
         await Assert.That(message.Topic).IsEqualTo("V");
         await Assert.That(message.SenderId).IsEqualTo("vehicle_device.5YJ3E1EA0KF000001");
         await Assert.That(message.DeviceId).IsEqualTo("5YJ3E1EA0KF000001");
+        await Assert.That(message.DeviceType).IsEqualTo("vehicle_device");
+        await Assert.That(message.DeliveredAtEpochMs).IsEqualTo(0UL);
         await Assert.That(message.CreatedAt).IsEqualTo(1700000000u);
         await Assert.That(Convert.ToHexString(message.Payload).ToLowerInvariant()).IsEqualTo("0a03010203");
         await Assert.That(System.Text.Encoding.UTF8.GetString(message.MessageId)).IsEqualTo("msg-1");
+    }
+
+    [Test]
+    public async Task Decode_Reads_Go_Frame_With_Empty_Payload_Vin_And_DeviceId()
+    {
+        FleetTelemetryStreamMessage message = FleetTelemetryStreamCodec.Decode(Convert.FromHexString(TeslaGoFrames.EmptyPayloadVin));
+        await Assert.That(message.Topic).IsEqualTo("V");
+        await Assert.That(message.DeviceType).IsEqualTo("vehicle_device");
+        await Assert.That(message.DeviceId).IsEqualTo("5YJ3E1EA0KF000001");
+        await Assert.That(message.SenderId).IsEqualTo("vehicle_device.5YJ3E1EA0KF000001");
+        await Assert.That(Convert.ToHexString(message.Payload).ToLowerInvariant()).IsEqualTo(TeslaGoFrames.VehicleDataPayload);
+        await Assert.That(string.IsNullOrEmpty(Tesla.Telemetry.FleetTelemetryRecordParser.ParseProtobuf(
+            Tesla.Telemetry.FleetTelemetryRecordKind.VehicleData,
+            message.Payload).Vin)).IsTrue();
+    }
+
+    [Test]
+    public async Task Decode_Reads_Go_DeliveredAtEpochMs()
+    {
+        FleetTelemetryStreamMessage message = FleetTelemetryStreamCodec.Decode(Convert.FromHexString(TeslaGoFrames.DeliveredAt));
+        await Assert.That(message.DeviceId).IsEqualTo("5YJ3E1EA0KF000001");
+        await Assert.That(message.DeliveredAtEpochMs).IsEqualTo(1700000000123UL);
+    }
+
+    [Test]
+    public async Task EncodeAck_Without_MessageId_Matches_FleetTelemetry_Serializer()
+    {
+        byte[] encoded = FleetTelemetryStreamCodec.EncodeAck("txid-1"u8, "V", []);
+        await Assert.That(Convert.ToHexString(encoded).ToLowerInvariant()).IsEqualTo(TeslaGoFrames.AckNoMessageId);
+    }
+
+    [Test]
+    public async Task EncodeStream_With_DeliveredAt_Matches_Go_Bytes()
+    {
+        byte[] encoded = FleetTelemetryStreamCodec.EncodeStream(
+            "txid-1"u8,
+            "V",
+            Convert.FromHexString(TeslaGoFrames.VehicleDataPayload),
+            "vehicle_device.5YJ3E1EA0KF000001",
+            "5YJ3E1EA0KF000001",
+            1700000000,
+            "msg-1"u8,
+            1700000000123UL);
+        await Assert.That(Convert.ToHexString(encoded).ToLowerInvariant()).IsEqualTo(TeslaGoFrames.DeliveredAt);
     }
 }
